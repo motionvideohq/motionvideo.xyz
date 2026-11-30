@@ -27,6 +27,9 @@ export const ROUTES = {
   CHANGELOG_RSS: "/changelog/rss.xml",
   CHANGELOG_ENTRY: "/changelog/$slug",
   COLOR: "/color/$color",
+  // MotionVideo next to another product, e.g. `/compare/refs`.
+  COMPARE: "/compare",
+  COMPARE_PAGE: "/compare/$slug",
   CHECKOUT: "/checkout",
   CONSENT: "/consent",
   CONTACT: "/contact",
@@ -172,6 +175,7 @@ export const registryItemPath = (name: string) => `/r/${name}.json`;
 /** A gallery video's page, e.g. for feeds, JSON-LD and the sitemap. */
 export const videoPath = (slug: string) => `/videos/${slug}`;
 export const categoryPath = (category: string) => `/category/${category}`;
+export const comparePath = (slug: string) => `/compare/${slug}`;
 export const modelPath = (model: string) => `/model/${model}`;
 export const typePath = (type: string) => `/type/${type}`;
 export const colorPath = (color: string) => `/color/${color}`;

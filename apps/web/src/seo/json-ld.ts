@@ -306,3 +306,48 @@ export const moveJsonLd = (move: Move, locale?: string) =>
     termCode: move.slug,
     url: absoluteUrl(localizedPath(movePath(move), resolveLocale(locale))),
   });
+
+/**
+ * A page in the page's language, part of that locale's site node (see
+ * `websiteJsonLd`). `lastReviewed` (ISO date) is when its facts were last
+ * checked, e.g. a comparison page's sources.
+ */
+export const webPageJsonLd = (
+  page: {
+    path: string;
+    name: string;
+    description: string;
+    lastReviewed?: string;
+  },
+  locale?: string
+) => {
+  const resolved = resolveLocale(locale);
+  return jsonLdScript({
+    "@type": "WebPage",
+    description: page.description,
+    inLanguage: resolved,
+    isPartOf: {
+      "@id": `${absoluteUrl(localizedPath("/", resolved))}#website`,
+    },
+    name: page.name,
+    publisher: { "@id": ORGANIZATION_ID },
+    url: absoluteUrl(localizedPath(page.path, resolved)),
+    ...(page.lastReviewed && { lastReviewed: page.lastReviewed }),
+  });
+};
+
+/** An index page's entries, in the order the page lists them. */
+export const itemListJsonLd = (
+  items: { name: string; path: string }[],
+  locale?: string
+) =>
+  jsonLdScript({
+    "@type": "ItemList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      name: item.name,
+      position: index + 1,
+      url: absoluteUrl(localizedPath(item.path, resolveLocale(locale))),
+    })),
+    numberOfItems: items.length,
+  });

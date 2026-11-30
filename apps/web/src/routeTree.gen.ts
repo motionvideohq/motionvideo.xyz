@@ -145,6 +145,8 @@ import { Route as Char123LocaleChar125GalleryTypeTypeRouteImport } from './route
 import { Route as Char123LocaleChar125GalleryVideosSlugRouteImport } from './routes/{-$locale}/_gallery/videos.$slug'
 import { Route as Char123LocaleChar125PagesChangelogIndexRouteImport } from './routes/{-$locale}/_pages/changelog/index'
 import { Route as Char123LocaleChar125PagesChangelogSlugRouteImport } from './routes/{-$locale}/_pages/changelog/$slug'
+import { Route as Char123LocaleChar125PagesCompareIndexRouteImport } from './routes/{-$locale}/_pages/compare/index'
+import { Route as Char123LocaleChar125PagesCompareSlugRouteImport } from './routes/{-$locale}/_pages/compare/$slug'
 import { Route as Char123LocaleChar125BlogCategoryTagRouteImport } from './routes/{-$locale}/blog/category.$tag'
 import { Route as Char123LocaleChar125DashboardJobsPostRouteImport } from './routes/{-$locale}/dashboard/jobs/post'
 import { Route as Char123LocaleChar125DashboardSponsorshipsIndexRouteImport } from './routes/{-$locale}/dashboard/sponsorships/index'
@@ -951,6 +953,18 @@ const Char123LocaleChar125PagesChangelogSlugRoute =
     path: '/changelog/$slug',
     getParentRoute: () => Char123LocaleChar125PagesRoute,
   } as any)
+const Char123LocaleChar125PagesCompareIndexRoute =
+  Char123LocaleChar125PagesCompareIndexRouteImport.update({
+    id: '/compare/',
+    path: '/compare/',
+    getParentRoute: () => Char123LocaleChar125PagesRoute,
+  } as any)
+const Char123LocaleChar125PagesCompareSlugRoute =
+  Char123LocaleChar125PagesCompareSlugRouteImport.update({
+    id: '/compare/$slug',
+    path: '/compare/$slug',
+    getParentRoute: () => Char123LocaleChar125PagesRoute,
+  } as any)
 const Char123LocaleChar125BlogCategoryTagRoute =
   Char123LocaleChar125BlogCategoryTagRouteImport.update({
     id: '/blog/category/$tag',
@@ -1215,6 +1229,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/type/$type': typeof Char123LocaleChar125GalleryTypeTypeRouteWithChildren
   '/{-$locale}/videos/$slug': typeof Char123LocaleChar125GalleryVideosSlugRoute
   '/{-$locale}/changelog/$slug': typeof Char123LocaleChar125PagesChangelogSlugRoute
+  '/{-$locale}/compare/$slug': typeof Char123LocaleChar125PagesCompareSlugRoute
   '/{-$locale}/blog/category/$tag': typeof Char123LocaleChar125BlogCategoryTagRoute
   '/{-$locale}/dashboard/jobs/post': typeof Char123LocaleChar125DashboardJobsPostRoute
   '/{-$locale}/dashboard/sponsorships/new': typeof Char123LocaleChar125DashboardSponsorshipsNewRoute
@@ -1225,6 +1240,7 @@ export interface FileRoutesByFullPath {
   '/api/mcp/moves/': typeof ApiMcpMovesIndexRoute
   '/api/pro/skills/': typeof ApiProSkillsIndexRoute
   '/{-$locale}/changelog/': typeof Char123LocaleChar125PagesChangelogIndexRoute
+  '/{-$locale}/compare/': typeof Char123LocaleChar125PagesCompareIndexRoute
   '/{-$locale}/dashboard/sponsorships/': typeof Char123LocaleChar125DashboardSponsorshipsIndexRoute
   '/{-$locale}/design/components/': typeof Char123LocaleChar125DesignComponentsIndexRoute
   '/{-$locale}/moves/$family/': typeof Char123LocaleChar125MovesFamilyIndexRoute
@@ -1354,6 +1370,7 @@ export interface FileRoutesByTo {
   '/api/pro/skills/$file': typeof ApiProSkillsFileRoute
   '/{-$locale}/videos/$slug': typeof Char123LocaleChar125GalleryVideosSlugRoute
   '/{-$locale}/changelog/$slug': typeof Char123LocaleChar125PagesChangelogSlugRoute
+  '/{-$locale}/compare/$slug': typeof Char123LocaleChar125PagesCompareSlugRoute
   '/{-$locale}/blog/category/$tag': typeof Char123LocaleChar125BlogCategoryTagRoute
   '/{-$locale}/dashboard/jobs/post': typeof Char123LocaleChar125DashboardJobsPostRoute
   '/{-$locale}/dashboard/sponsorships/new': typeof Char123LocaleChar125DashboardSponsorshipsNewRoute
@@ -1364,6 +1381,7 @@ export interface FileRoutesByTo {
   '/api/mcp/moves': typeof ApiMcpMovesIndexRoute
   '/api/pro/skills': typeof ApiProSkillsIndexRoute
   '/{-$locale}/changelog': typeof Char123LocaleChar125PagesChangelogIndexRoute
+  '/{-$locale}/compare': typeof Char123LocaleChar125PagesCompareIndexRoute
   '/{-$locale}/dashboard/sponsorships': typeof Char123LocaleChar125DashboardSponsorshipsIndexRoute
   '/{-$locale}/design/components': typeof Char123LocaleChar125DesignComponentsIndexRoute
   '/{-$locale}/moves/$family': typeof Char123LocaleChar125MovesFamilyIndexRoute
@@ -1515,6 +1533,7 @@ export interface FileRoutesById {
   '/{-$locale}/_gallery/type/$type': typeof Char123LocaleChar125GalleryTypeTypeRouteWithChildren
   '/{-$locale}/_gallery/videos/$slug': typeof Char123LocaleChar125GalleryVideosSlugRoute
   '/{-$locale}/_pages/changelog/$slug': typeof Char123LocaleChar125PagesChangelogSlugRoute
+  '/{-$locale}/_pages/compare/$slug': typeof Char123LocaleChar125PagesCompareSlugRoute
   '/{-$locale}/blog/category/$tag': typeof Char123LocaleChar125BlogCategoryTagRoute
   '/{-$locale}/dashboard/jobs/post': typeof Char123LocaleChar125DashboardJobsPostRoute
   '/{-$locale}/dashboard/sponsorships/new': typeof Char123LocaleChar125DashboardSponsorshipsNewRoute
@@ -1525,6 +1544,7 @@ export interface FileRoutesById {
   '/api/mcp/moves/': typeof ApiMcpMovesIndexRoute
   '/api/pro/skills/': typeof ApiProSkillsIndexRoute
   '/{-$locale}/_pages/changelog/': typeof Char123LocaleChar125PagesChangelogIndexRoute
+  '/{-$locale}/_pages/compare/': typeof Char123LocaleChar125PagesCompareIndexRoute
   '/{-$locale}/dashboard/sponsorships/': typeof Char123LocaleChar125DashboardSponsorshipsIndexRoute
   '/{-$locale}/design/components/': typeof Char123LocaleChar125DesignComponentsIndexRoute
   '/{-$locale}/moves/$family/': typeof Char123LocaleChar125MovesFamilyIndexRoute
@@ -1675,6 +1695,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/type/$type'
     | '/{-$locale}/videos/$slug'
     | '/{-$locale}/changelog/$slug'
+    | '/{-$locale}/compare/$slug'
     | '/{-$locale}/blog/category/$tag'
     | '/{-$locale}/dashboard/jobs/post'
     | '/{-$locale}/dashboard/sponsorships/new'
@@ -1685,6 +1706,7 @@ export interface FileRouteTypes {
     | '/api/mcp/moves/'
     | '/api/pro/skills/'
     | '/{-$locale}/changelog/'
+    | '/{-$locale}/compare/'
     | '/{-$locale}/dashboard/sponsorships/'
     | '/{-$locale}/design/components/'
     | '/{-$locale}/moves/$family/'
@@ -1814,6 +1836,7 @@ export interface FileRouteTypes {
     | '/api/pro/skills/$file'
     | '/{-$locale}/videos/$slug'
     | '/{-$locale}/changelog/$slug'
+    | '/{-$locale}/compare/$slug'
     | '/{-$locale}/blog/category/$tag'
     | '/{-$locale}/dashboard/jobs/post'
     | '/{-$locale}/dashboard/sponsorships/new'
@@ -1824,6 +1847,7 @@ export interface FileRouteTypes {
     | '/api/mcp/moves'
     | '/api/pro/skills'
     | '/{-$locale}/changelog'
+    | '/{-$locale}/compare'
     | '/{-$locale}/dashboard/sponsorships'
     | '/{-$locale}/design/components'
     | '/{-$locale}/moves/$family'
@@ -1974,6 +1998,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/_gallery/type/$type'
     | '/{-$locale}/_gallery/videos/$slug'
     | '/{-$locale}/_pages/changelog/$slug'
+    | '/{-$locale}/_pages/compare/$slug'
     | '/{-$locale}/blog/category/$tag'
     | '/{-$locale}/dashboard/jobs/post'
     | '/{-$locale}/dashboard/sponsorships/new'
@@ -1984,6 +2009,7 @@ export interface FileRouteTypes {
     | '/api/mcp/moves/'
     | '/api/pro/skills/'
     | '/{-$locale}/_pages/changelog/'
+    | '/{-$locale}/_pages/compare/'
     | '/{-$locale}/dashboard/sponsorships/'
     | '/{-$locale}/design/components/'
     | '/{-$locale}/moves/$family/'
@@ -2995,6 +3021,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125PagesChangelogSlugRouteImport
       parentRoute: typeof Char123LocaleChar125PagesRoute
     }
+    '/{-$locale}/_pages/compare/': {
+      id: '/{-$locale}/_pages/compare/'
+      path: '/compare'
+      fullPath: '/{-$locale}/compare/'
+      preLoaderRoute: typeof Char123LocaleChar125PagesCompareIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125PagesRoute
+    }
+    '/{-$locale}/_pages/compare/$slug': {
+      id: '/{-$locale}/_pages/compare/$slug'
+      path: '/compare/$slug'
+      fullPath: '/{-$locale}/compare/$slug'
+      preLoaderRoute: typeof Char123LocaleChar125PagesCompareSlugRouteImport
+      parentRoute: typeof Char123LocaleChar125PagesRoute
+    }
     '/{-$locale}/blog/category/$tag': {
       id: '/{-$locale}/blog/category/$tag'
       path: '/blog/category/$tag'
@@ -3282,7 +3322,9 @@ interface Char123LocaleChar125PagesRouteChildren {
   Char123LocaleChar125PagesSubprocessorsRoute: typeof Char123LocaleChar125PagesSubprocessorsRoute
   Char123LocaleChar125PagesTermsRoute: typeof Char123LocaleChar125PagesTermsRoute
   Char123LocaleChar125PagesChangelogSlugRoute: typeof Char123LocaleChar125PagesChangelogSlugRoute
+  Char123LocaleChar125PagesCompareSlugRoute: typeof Char123LocaleChar125PagesCompareSlugRoute
   Char123LocaleChar125PagesChangelogIndexRoute: typeof Char123LocaleChar125PagesChangelogIndexRoute
+  Char123LocaleChar125PagesCompareIndexRoute: typeof Char123LocaleChar125PagesCompareIndexRoute
 }
 
 const Char123LocaleChar125PagesRouteChildren: Char123LocaleChar125PagesRouteChildren =
@@ -3302,8 +3344,12 @@ const Char123LocaleChar125PagesRouteChildren: Char123LocaleChar125PagesRouteChil
     Char123LocaleChar125PagesTermsRoute: Char123LocaleChar125PagesTermsRoute,
     Char123LocaleChar125PagesChangelogSlugRoute:
       Char123LocaleChar125PagesChangelogSlugRoute,
+    Char123LocaleChar125PagesCompareSlugRoute:
+      Char123LocaleChar125PagesCompareSlugRoute,
     Char123LocaleChar125PagesChangelogIndexRoute:
       Char123LocaleChar125PagesChangelogIndexRoute,
+    Char123LocaleChar125PagesCompareIndexRoute:
+      Char123LocaleChar125PagesCompareIndexRoute,
   }
 
 const Char123LocaleChar125PagesRouteWithChildren =

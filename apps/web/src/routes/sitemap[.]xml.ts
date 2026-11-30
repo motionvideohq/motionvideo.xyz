@@ -7,6 +7,7 @@ import { DEFAULT_LOCALE, LOCALES, localizedPath } from "@/constants/locales";
 import {
   categoryPath,
   colorPath,
+  comparePath,
   creatorPath,
   launchFilmPath,
   modelPath,
@@ -18,6 +19,7 @@ import {
 import { absoluteUrl } from "@/constants/url";
 import catalog from "@/data/motion-catalog.json";
 import { CHANGELOG_ENTRIES } from "@/lib/changelog";
+import { COMPETITORS } from "@/lib/compare";
 import { DESIGN_COMPONENT_PAGES, DESIGN_FOUNDATIONS } from "@/lib/design";
 import { DIRECTORY_CATEGORIES } from "@/lib/directories";
 import { LAUNCH_FILMS } from "@/lib/launch-catalog";
@@ -90,6 +92,12 @@ const PAGES: { lastmod?: string; path: string }[] = [
   { path: ROUTES.PRO },
   { path: ROUTES.MOTIONVIDEO_SKILL },
   { path: ROUTES.MOTIONVIDEO_MCP },
+  // Comparisons carry the date their sources were checked.
+  { path: ROUTES.COMPARE },
+  ...COMPETITORS.map((competitor) => ({
+    lastmod: competitor.checkedOn,
+    path: comparePath(competitor.slug),
+  })),
   { path: ROUTES.MOVES },
   ...MOVE_FAMILIES.map((family) => ({
     path: `${ROUTES.MOVES}/${family}`,
