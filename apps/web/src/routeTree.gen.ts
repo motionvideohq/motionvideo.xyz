@@ -109,6 +109,7 @@ import { Route as Char123LocaleChar125ExtrasCategoryRouteImport } from './routes
 import { Route as Char123LocaleChar125JobsIndexRouteImport } from './routes/{-$locale}/jobs/index'
 import { Route as Char123LocaleChar125JobsTypeRouteImport } from './routes/{-$locale}/jobs/$type'
 import { Route as Char123LocaleChar125JobsPostRouteImport } from './routes/{-$locale}/jobs/post'
+import { Route as Char123LocaleChar125KitBrandRouteImport } from './routes/{-$locale}/kit/brand'
 import { Route as Char123LocaleChar125LaunchVideosIndexRouteImport } from './routes/{-$locale}/launch-videos/index'
 import { Route as Char123LocaleChar125LaunchVideosFilmRouteImport } from './routes/{-$locale}/launch-videos/$film'
 import { Route as Char123LocaleChar125LaunchVideosComposeRouteImport } from './routes/{-$locale}/launch-videos/compose'
@@ -730,6 +731,12 @@ const Char123LocaleChar125JobsPostRoute =
     path: '/jobs/post',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125KitBrandRoute =
+  Char123LocaleChar125KitBrandRouteImport.update({
+    id: '/kit/brand',
+    path: '/kit/brand',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 const Char123LocaleChar125LaunchVideosIndexRoute =
   Char123LocaleChar125LaunchVideosIndexRouteImport.update({
     id: '/',
@@ -1102,6 +1109,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/extras/$category': typeof Char123LocaleChar125ExtrasCategoryRoute
   '/{-$locale}/jobs/$type': typeof Char123LocaleChar125JobsTypeRoute
   '/{-$locale}/jobs/post': typeof Char123LocaleChar125JobsPostRoute
+  '/{-$locale}/kit/brand': typeof Char123LocaleChar125KitBrandRoute
   '/{-$locale}/launch-videos/$film': typeof Char123LocaleChar125LaunchVideosFilmRoute
   '/{-$locale}/launch-videos/compose': typeof Char123LocaleChar125LaunchVideosComposeRoute
   '/{-$locale}/moves/$family': typeof Char123LocaleChar125MovesFamilyRouteWithChildren
@@ -1239,6 +1247,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/extras/$category': typeof Char123LocaleChar125ExtrasCategoryRoute
   '/{-$locale}/jobs/$type': typeof Char123LocaleChar125JobsTypeRoute
   '/{-$locale}/jobs/post': typeof Char123LocaleChar125JobsPostRoute
+  '/{-$locale}/kit/brand': typeof Char123LocaleChar125KitBrandRoute
   '/{-$locale}/launch-videos/$film': typeof Char123LocaleChar125LaunchVideosFilmRoute
   '/{-$locale}/launch-videos/compose': typeof Char123LocaleChar125LaunchVideosComposeRoute
   '/{-$locale}/skills/$category': typeof Char123LocaleChar125SkillsCategoryRoute
@@ -1383,6 +1392,7 @@ export interface FileRoutesById {
   '/{-$locale}/extras/$category': typeof Char123LocaleChar125ExtrasCategoryRoute
   '/{-$locale}/jobs/$type': typeof Char123LocaleChar125JobsTypeRoute
   '/{-$locale}/jobs/post': typeof Char123LocaleChar125JobsPostRoute
+  '/{-$locale}/kit/brand': typeof Char123LocaleChar125KitBrandRoute
   '/{-$locale}/launch-videos/$film': typeof Char123LocaleChar125LaunchVideosFilmRoute
   '/{-$locale}/launch-videos/compose': typeof Char123LocaleChar125LaunchVideosComposeRoute
   '/{-$locale}/moves/$family': typeof Char123LocaleChar125MovesFamilyRouteWithChildren
@@ -1533,6 +1543,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/extras/$category'
     | '/{-$locale}/jobs/$type'
     | '/{-$locale}/jobs/post'
+    | '/{-$locale}/kit/brand'
     | '/{-$locale}/launch-videos/$film'
     | '/{-$locale}/launch-videos/compose'
     | '/{-$locale}/moves/$family'
@@ -1670,6 +1681,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/extras/$category'
     | '/{-$locale}/jobs/$type'
     | '/{-$locale}/jobs/post'
+    | '/{-$locale}/kit/brand'
     | '/{-$locale}/launch-videos/$film'
     | '/{-$locale}/launch-videos/compose'
     | '/{-$locale}/skills/$category'
@@ -1813,6 +1825,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/extras/$category'
     | '/{-$locale}/jobs/$type'
     | '/{-$locale}/jobs/post'
+    | '/{-$locale}/kit/brand'
     | '/{-$locale}/launch-videos/$film'
     | '/{-$locale}/launch-videos/compose'
     | '/{-$locale}/moves/$family'
@@ -2612,6 +2625,13 @@ declare module '@tanstack/react-router' {
       path: '/jobs/post'
       fullPath: '/{-$locale}/jobs/post'
       preLoaderRoute: typeof Char123LocaleChar125JobsPostRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/kit/brand': {
+      id: '/{-$locale}/kit/brand'
+      path: '/kit/brand'
+      fullPath: '/{-$locale}/kit/brand'
+      preLoaderRoute: typeof Char123LocaleChar125KitBrandRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/launch-videos/': {
@@ -3424,6 +3444,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125DocsSplatRoute: typeof Char123LocaleChar125DocsSplatRoute
   Char123LocaleChar125JobsTypeRoute: typeof Char123LocaleChar125JobsTypeRoute
   Char123LocaleChar125JobsPostRoute: typeof Char123LocaleChar125JobsPostRoute
+  Char123LocaleChar125KitBrandRoute: typeof Char123LocaleChar125KitBrandRoute
   Char123LocaleChar125SponsorshipsNewRoute: typeof Char123LocaleChar125SponsorshipsNewRoute
   Char123LocaleChar125BlogIndexRoute: typeof Char123LocaleChar125BlogIndexRoute
   Char123LocaleChar125CreatorsIndexRoute: typeof Char123LocaleChar125CreatorsIndexRoute
@@ -3481,6 +3502,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125DocsSplatRoute: Char123LocaleChar125DocsSplatRoute,
     Char123LocaleChar125JobsTypeRoute: Char123LocaleChar125JobsTypeRoute,
     Char123LocaleChar125JobsPostRoute: Char123LocaleChar125JobsPostRoute,
+    Char123LocaleChar125KitBrandRoute: Char123LocaleChar125KitBrandRoute,
     Char123LocaleChar125SponsorshipsNewRoute:
       Char123LocaleChar125SponsorshipsNewRoute,
     Char123LocaleChar125BlogIndexRoute: Char123LocaleChar125BlogIndexRoute,
