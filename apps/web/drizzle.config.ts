@@ -13,6 +13,7 @@ export default defineConfig({
     "./src/server/db/job-schema.ts",
     "./src/server/db/plan-schema.ts",
     "./src/server/db/brand-schema.ts",
+    "./src/server/db/taste-schema.ts",
   ],
   out: "./drizzle",
 });

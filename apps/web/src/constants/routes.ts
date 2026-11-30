@@ -94,6 +94,10 @@ export const ROUTES = {
   SKILLS: "/skills",
   SPONSOR: "/sponsor",
   TEMPLATES: "/templates",
+  /** The swipe session that builds a Taste Profile. */
+  TASTE: "/taste",
+  /** A Taste Profile's public share page: `params={{ sessionId }}`. */
+  TASTE_RESULT: "/taste/$sessionId",
   TEMPLATE: "/templates/$templateId",
   TEMPLATE_CUSTOMIZE: "/templates/$templateId/customize",
   TERMS: "/terms",
