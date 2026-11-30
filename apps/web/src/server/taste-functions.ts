@@ -25,6 +25,7 @@ import type {
 } from "@/lib/taste";
 
 import { getCurrentSession } from "./auth";
+import { addItemsToBoard } from "./boards";
 import { tasteSessions, tasteSwipes } from "./db/taste-schema";
 
 // SAFETY: scripts/check-* keep the catalog to the MotionVideo shape; JSON
@@ -325,12 +326,14 @@ export const getMyLatestTasteSession = createServerFn({
 
 export type SaveTasteToBoardResult =
   | { ok: true; boardId: string }
-  | { ok: false; error: "unauthorized" | "not-found" | "boards-unavailable" };
+  | { ok: false; error: "unauthorized" | "not-found" };
+
+/** The board every taste session of a user files its liked videos into. */
+const TASTE_BOARD_NAME = "Motion taste";
 
 /**
- * Saves a session's loved and wanted videos to a board. Boards are not
- * available yet: once they are, this calls their `addItemsToBoard` with
- * the profile's `loved` and `liked` slugs.
+ * Saves a session's loved, then wanted, videos to the user's "Motion taste"
+ * board, creating it on first use. Videos already on it are skipped.
  */
 export const saveTasteToBoard = createServerFn({ method: "POST" })
   .validator(z.object({ sessionId: sessionIdSchema }))
@@ -340,7 +343,7 @@ export const saveTasteToBoard = createServerFn({ method: "POST" })
       return { error: "unauthorized", ok: false };
     }
     const row = await drizzle(env.DB)
-      .select({ id: tasteSessions.id })
+      .select({ profile: tasteSessions.profile })
       .from(tasteSessions)
       .where(
         and(
@@ -352,5 +355,13 @@ export const saveTasteToBoard = createServerFn({ method: "POST" })
     if (!row) {
       return { error: "not-found", ok: false };
     }
-    return { error: "boards-unavailable", ok: false };
+    const { boardId } = await addItemsToBoard(
+      session.user.id,
+      { name: TASTE_BOARD_NAME },
+      [...row.profile.loved, ...row.profile.liked].map((id) => ({
+        id,
+        kind: "video" as const,
+      }))
+    );
+    return { boardId, ok: true };
   });

@@ -128,7 +128,7 @@ const Loading = () => {
   );
 };
 
-type BoardStatus = "idle" | "saving" | "saved" | "unavailable" | "failed";
+type BoardStatus = "idle" | "saving" | "saved" | "failed";
 
 interface ResultScreenProps {
   session: LocalTasteSession;
@@ -173,7 +173,6 @@ const ResultScreen = ({
   const boardMessages: Partial<Record<BoardStatus, string>> = {
     failed: content.boardFailed.value,
     saved: content.boardSaved.value,
-    unavailable: content.boardUnavailable.value,
   };
 
   const saveToBoard = async (id: string) => {
@@ -184,13 +183,7 @@ const ResultScreen = ({
     setBoardStatus("saving");
     try {
       const response = await saveTasteToBoard({ data: { sessionId: id } });
-      if (response.ok) {
-        setBoardStatus("saved");
-      } else {
-        setBoardStatus(
-          response.error === "boards-unavailable" ? "unavailable" : "failed"
-        );
-      }
+      setBoardStatus(response.ok ? "saved" : "failed");
     } catch {
       setBoardStatus("failed");
     }

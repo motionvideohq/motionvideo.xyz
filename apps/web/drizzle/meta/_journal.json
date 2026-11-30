@@ -78,6 +78,27 @@
       "when": 1795966302419,
       "tag": "0010_boards",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796036964198,
+      "tag": "0011_taste",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796036964670,
+      "tag": "0012_brands",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "6",
+      "when": 1796036965111,
+      "tag": "0013_personal_tokens",
+      "breakpoints": true
     }
   ]
 }

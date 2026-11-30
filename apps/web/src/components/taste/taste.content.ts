@@ -391,17 +391,6 @@ export default {
       pt: "Guardar favoritos num quadro",
       ru: "Сохранить понравившееся на доску",
     }),
-    boardUnavailable: t({
-      en: "Boards aren’t available yet. Your liked videos stay in this profile.",
-      es: "Los tableros aún no están disponibles. Tus favoritos se quedan en este perfil.",
-      fr: "Les tableaux ne sont pas encore disponibles. Vos favoris restent dans ce profil.",
-      zh: "看板功能尚未开放。你喜欢的视频会保留在此档案中。",
-      ko: "보드는 아직 사용할 수 없습니다. 좋아한 영상은 이 프로필에 남아 있습니다.",
-      ja: "ボードはまだ利用できません。お気に入りはこのプロフィールに残ります。",
-      de: "Boards sind noch nicht verfügbar. Deine Favoriten bleiben in diesem Profil.",
-      pt: "Os quadros ainda não estão disponíveis. Os teus favoritos ficam neste perfil.",
-      ru: "Доски пока недоступны. Понравившиеся видео останутся в этом профиле.",
-    }),
     boardSaved: t({
       en: "Saved your liked videos to a board.",
       es: "Tus favoritos se han guardado en un tablero.",
