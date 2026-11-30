@@ -1,10 +1,11 @@
 import catalog from "@/data/motion-catalog.json";
-import type { BookmarkKind } from "@/lib/bookmark-items";
 import { DIRECTORY_ENTRIES } from "@/lib/directories";
 import type { DirectoryEntry, DirectoryKind } from "@/lib/directories";
 import type { MotionVideo } from "@/lib/motion-catalog";
 
-// Kept apart from bookmark-items.ts so the bookmark store and buttons, which
+// Gallery videos and directory entries by id, for featured submissions and
+// board items (src/server/board-catalog.ts covers the other board kinds).
+// Kept apart from board-items.ts so the bookmark store and buttons, which
 // load on every page, don't pull the gallery catalog into the shared bundle.
 
 export type BookmarkItem =
@@ -25,9 +26,14 @@ const entries: Record<DirectoryKind, Map<string, DirectoryEntry>> = {
   extra: byId(DIRECTORY_ENTRIES.extra),
 };
 
+/** Gallery videos and directory entries: the kinds `findBookmarkItem` looks up. */
+export const isBookmarkItemKind = (
+  kind: string
+): kind is BookmarkItem["kind"] => kind === "video" || kind in entries;
+
 /** The catalog item a bookmark points at; `undefined` once it is removed. */
 export const findBookmarkItem = (
-  kind: BookmarkKind,
+  kind: BookmarkItem["kind"],
   id: string
 ): BookmarkItem | undefined => {
   if (kind === "video") {

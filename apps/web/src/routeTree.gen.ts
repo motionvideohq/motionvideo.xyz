@@ -30,6 +30,7 @@ import { Route as Char123LocaleChar125SplatRouteImport } from './routes/{-$local
 import { Route as Char123LocaleChar125GalleryRouteImport } from './routes/{-$locale}/_gallery'
 import { Route as Char123LocaleChar125PagesRouteImport } from './routes/{-$locale}/_pages'
 import { Route as Char123LocaleChar125AdminRouteImport } from './routes/{-$locale}/admin'
+import { Route as Char123LocaleChar125BoardsRouteImport } from './routes/{-$locale}/boards'
 import { Route as Char123LocaleChar125BookmarksRouteImport } from './routes/{-$locale}/bookmarks'
 import { Route as Char123LocaleChar125BrandRouteImport } from './routes/{-$locale}/brand'
 import { Route as Char123LocaleChar125CheckoutRouteImport } from './routes/{-$locale}/checkout'
@@ -82,6 +83,8 @@ import { Route as Char123LocaleChar125AdminSponsorshipsRouteImport } from './rou
 import { Route as Char123LocaleChar125AdminSubmissionsRouteImport } from './routes/{-$locale}/admin/submissions'
 import { Route as Char123LocaleChar125BlogIndexRouteImport } from './routes/{-$locale}/blog/index'
 import { Route as Char123LocaleChar125BlogSlugRouteImport } from './routes/{-$locale}/blog/$slug'
+import { Route as Char123LocaleChar125BoardsIndexRouteImport } from './routes/{-$locale}/boards.index'
+import { Route as Char123LocaleChar125BoardsBoardIdRouteImport } from './routes/{-$locale}/boards.$boardId'
 import { Route as Char123LocaleChar125CreativesIndexRouteImport } from './routes/{-$locale}/creatives/index'
 import { Route as Char123LocaleChar125CreativesCategoryRouteImport } from './routes/{-$locale}/creatives/$category'
 import { Route as Char123LocaleChar125CreatorsIndexRouteImport } from './routes/{-$locale}/creators.index'
@@ -264,6 +267,12 @@ const Char123LocaleChar125AdminRoute =
   Char123LocaleChar125AdminRouteImport.update({
     id: '/admin',
     path: '/admin',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125BoardsRoute =
+  Char123LocaleChar125BoardsRouteImport.update({
+    id: '/boards',
+    path: '/boards',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
 const Char123LocaleChar125BookmarksRoute =
@@ -567,6 +576,18 @@ const Char123LocaleChar125BlogSlugRoute =
     id: '/blog/$slug',
     path: '/blog/$slug',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125BoardsIndexRoute =
+  Char123LocaleChar125BoardsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Char123LocaleChar125BoardsRoute,
+  } as any)
+const Char123LocaleChar125BoardsBoardIdRoute =
+  Char123LocaleChar125BoardsBoardIdRouteImport.update({
+    id: '/$boardId',
+    path: '/$boardId',
+    getParentRoute: () => Char123LocaleChar125BoardsRoute,
   } as any)
 const Char123LocaleChar125CreativesIndexRoute =
   Char123LocaleChar125CreativesIndexRouteImport.update({
@@ -1036,6 +1057,7 @@ export interface FileRoutesByFullPath {
   '/changelog/rss.xml': typeof ChangelogRssDotxmlRoute
   '/{-$locale}/$': typeof Char123LocaleChar125SplatRoute
   '/{-$locale}/admin': typeof Char123LocaleChar125AdminRouteWithChildren
+  '/{-$locale}/boards': typeof Char123LocaleChar125BoardsRouteWithChildren
   '/{-$locale}/bookmarks': typeof Char123LocaleChar125BookmarksRoute
   '/{-$locale}/brand': typeof Char123LocaleChar125BrandRoute
   '/{-$locale}/checkout': typeof Char123LocaleChar125CheckoutRoute
@@ -1083,6 +1105,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/admin/sponsorships': typeof Char123LocaleChar125AdminSponsorshipsRoute
   '/{-$locale}/admin/submissions': typeof Char123LocaleChar125AdminSubmissionsRoute
   '/{-$locale}/blog/$slug': typeof Char123LocaleChar125BlogSlugRoute
+  '/{-$locale}/boards/$boardId': typeof Char123LocaleChar125BoardsBoardIdRoute
   '/{-$locale}/creatives/$category': typeof Char123LocaleChar125CreativesCategoryRoute
   '/{-$locale}/customize/$slug': typeof Char123LocaleChar125CustomizeSlugRoute
   '/{-$locale}/dashboard/billing': typeof Char123LocaleChar125DashboardBillingRoute
@@ -1113,6 +1136,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/': typeof Char123LocaleChar125GalleryIndexRoute
   '/{-$locale}/admin/': typeof Char123LocaleChar125AdminIndexRoute
   '/{-$locale}/blog/': typeof Char123LocaleChar125BlogIndexRoute
+  '/{-$locale}/boards/': typeof Char123LocaleChar125BoardsIndexRoute
   '/{-$locale}/creatives/': typeof Char123LocaleChar125CreativesIndexRoute
   '/{-$locale}/creators/': typeof Char123LocaleChar125CreatorsIndexRoute
   '/{-$locale}/customize/': typeof Char123LocaleChar125CustomizeIndexRoute
@@ -1220,6 +1244,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/admin/sponsorships': typeof Char123LocaleChar125AdminSponsorshipsRoute
   '/{-$locale}/admin/submissions': typeof Char123LocaleChar125AdminSubmissionsRoute
   '/{-$locale}/blog/$slug': typeof Char123LocaleChar125BlogSlugRoute
+  '/{-$locale}/boards/$boardId': typeof Char123LocaleChar125BoardsBoardIdRoute
   '/{-$locale}/creatives/$category': typeof Char123LocaleChar125CreativesCategoryRoute
   '/{-$locale}/customize/$slug': typeof Char123LocaleChar125CustomizeSlugRoute
   '/{-$locale}/dashboard/billing': typeof Char123LocaleChar125DashboardBillingRoute
@@ -1248,6 +1273,7 @@ export interface FileRoutesByTo {
   '/api/moves': typeof ApiMovesIndexRoute
   '/{-$locale}/admin': typeof Char123LocaleChar125AdminIndexRoute
   '/{-$locale}/blog': typeof Char123LocaleChar125BlogIndexRoute
+  '/{-$locale}/boards': typeof Char123LocaleChar125BoardsIndexRoute
   '/{-$locale}/creatives': typeof Char123LocaleChar125CreativesIndexRoute
   '/{-$locale}/creators': typeof Char123LocaleChar125CreatorsIndexRoute
   '/{-$locale}/customize': typeof Char123LocaleChar125CustomizeIndexRoute
@@ -1317,6 +1343,7 @@ export interface FileRoutesById {
   '/{-$locale}/_gallery': typeof Char123LocaleChar125GalleryRouteWithChildren
   '/{-$locale}/_pages': typeof Char123LocaleChar125PagesRouteWithChildren
   '/{-$locale}/admin': typeof Char123LocaleChar125AdminRouteWithChildren
+  '/{-$locale}/boards': typeof Char123LocaleChar125BoardsRouteWithChildren
   '/{-$locale}/bookmarks': typeof Char123LocaleChar125BookmarksRoute
   '/{-$locale}/brand': typeof Char123LocaleChar125BrandRoute
   '/{-$locale}/checkout': typeof Char123LocaleChar125CheckoutRoute
@@ -1364,6 +1391,7 @@ export interface FileRoutesById {
   '/{-$locale}/admin/sponsorships': typeof Char123LocaleChar125AdminSponsorshipsRoute
   '/{-$locale}/admin/submissions': typeof Char123LocaleChar125AdminSubmissionsRoute
   '/{-$locale}/blog/$slug': typeof Char123LocaleChar125BlogSlugRoute
+  '/{-$locale}/boards/$boardId': typeof Char123LocaleChar125BoardsBoardIdRoute
   '/{-$locale}/creatives/$category': typeof Char123LocaleChar125CreativesCategoryRoute
   '/{-$locale}/customize/$slug': typeof Char123LocaleChar125CustomizeSlugRoute
   '/{-$locale}/dashboard/billing': typeof Char123LocaleChar125DashboardBillingRoute
@@ -1394,6 +1422,7 @@ export interface FileRoutesById {
   '/{-$locale}/_gallery/': typeof Char123LocaleChar125GalleryIndexRoute
   '/{-$locale}/admin/': typeof Char123LocaleChar125AdminIndexRoute
   '/{-$locale}/blog/': typeof Char123LocaleChar125BlogIndexRoute
+  '/{-$locale}/boards/': typeof Char123LocaleChar125BoardsIndexRoute
   '/{-$locale}/creatives/': typeof Char123LocaleChar125CreativesIndexRoute
   '/{-$locale}/creators/': typeof Char123LocaleChar125CreatorsIndexRoute
   '/{-$locale}/customize/': typeof Char123LocaleChar125CustomizeIndexRoute
@@ -1467,6 +1496,7 @@ export interface FileRouteTypes {
     | '/changelog/rss.xml'
     | '/{-$locale}/$'
     | '/{-$locale}/admin'
+    | '/{-$locale}/boards'
     | '/{-$locale}/bookmarks'
     | '/{-$locale}/brand'
     | '/{-$locale}/checkout'
@@ -1514,6 +1544,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/admin/sponsorships'
     | '/{-$locale}/admin/submissions'
     | '/{-$locale}/blog/$slug'
+    | '/{-$locale}/boards/$boardId'
     | '/{-$locale}/creatives/$category'
     | '/{-$locale}/customize/$slug'
     | '/{-$locale}/dashboard/billing'
@@ -1544,6 +1575,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/'
     | '/{-$locale}/admin/'
     | '/{-$locale}/blog/'
+    | '/{-$locale}/boards/'
     | '/{-$locale}/creatives/'
     | '/{-$locale}/creators/'
     | '/{-$locale}/customize/'
@@ -1651,6 +1683,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/admin/sponsorships'
     | '/{-$locale}/admin/submissions'
     | '/{-$locale}/blog/$slug'
+    | '/{-$locale}/boards/$boardId'
     | '/{-$locale}/creatives/$category'
     | '/{-$locale}/customize/$slug'
     | '/{-$locale}/dashboard/billing'
@@ -1679,6 +1712,7 @@ export interface FileRouteTypes {
     | '/api/moves'
     | '/{-$locale}/admin'
     | '/{-$locale}/blog'
+    | '/{-$locale}/boards'
     | '/{-$locale}/creatives'
     | '/{-$locale}/creators'
     | '/{-$locale}/customize'
@@ -1747,6 +1781,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/_gallery'
     | '/{-$locale}/_pages'
     | '/{-$locale}/admin'
+    | '/{-$locale}/boards'
     | '/{-$locale}/bookmarks'
     | '/{-$locale}/brand'
     | '/{-$locale}/checkout'
@@ -1794,6 +1829,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/admin/sponsorships'
     | '/{-$locale}/admin/submissions'
     | '/{-$locale}/blog/$slug'
+    | '/{-$locale}/boards/$boardId'
     | '/{-$locale}/creatives/$category'
     | '/{-$locale}/customize/$slug'
     | '/{-$locale}/dashboard/billing'
@@ -1824,6 +1860,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/_gallery/'
     | '/{-$locale}/admin/'
     | '/{-$locale}/blog/'
+    | '/{-$locale}/boards/'
     | '/{-$locale}/creatives/'
     | '/{-$locale}/creators/'
     | '/{-$locale}/customize/'
@@ -2059,6 +2096,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/{-$locale}/admin'
       preLoaderRoute: typeof Char123LocaleChar125AdminRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/boards': {
+      id: '/{-$locale}/boards'
+      path: '/boards'
+      fullPath: '/{-$locale}/boards'
+      preLoaderRoute: typeof Char123LocaleChar125BoardsRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/bookmarks': {
@@ -2424,6 +2468,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/{-$locale}/blog/$slug'
       preLoaderRoute: typeof Char123LocaleChar125BlogSlugRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/boards/': {
+      id: '/{-$locale}/boards/'
+      path: '/'
+      fullPath: '/{-$locale}/boards/'
+      preLoaderRoute: typeof Char123LocaleChar125BoardsIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125BoardsRoute
+    }
+    '/{-$locale}/boards/$boardId': {
+      id: '/{-$locale}/boards/$boardId'
+      path: '/$boardId'
+      fullPath: '/{-$locale}/boards/$boardId'
+      preLoaderRoute: typeof Char123LocaleChar125BoardsBoardIdRouteImport
+      parentRoute: typeof Char123LocaleChar125BoardsRoute
     }
     '/{-$locale}/creatives/': {
       id: '/{-$locale}/creatives/'
@@ -3137,6 +3195,23 @@ const Char123LocaleChar125AdminRouteWithChildren =
     Char123LocaleChar125AdminRouteChildren,
   )
 
+interface Char123LocaleChar125BoardsRouteChildren {
+  Char123LocaleChar125BoardsBoardIdRoute: typeof Char123LocaleChar125BoardsBoardIdRoute
+  Char123LocaleChar125BoardsIndexRoute: typeof Char123LocaleChar125BoardsIndexRoute
+}
+
+const Char123LocaleChar125BoardsRouteChildren: Char123LocaleChar125BoardsRouteChildren =
+  {
+    Char123LocaleChar125BoardsBoardIdRoute:
+      Char123LocaleChar125BoardsBoardIdRoute,
+    Char123LocaleChar125BoardsIndexRoute: Char123LocaleChar125BoardsIndexRoute,
+  }
+
+const Char123LocaleChar125BoardsRouteWithChildren =
+  Char123LocaleChar125BoardsRoute._addFileChildren(
+    Char123LocaleChar125BoardsRouteChildren,
+  )
+
 interface Char123LocaleChar125CreativesRouteChildren {
   Char123LocaleChar125CreativesCategoryRoute: typeof Char123LocaleChar125CreativesCategoryRoute
   Char123LocaleChar125CreativesIndexRoute: typeof Char123LocaleChar125CreativesIndexRoute
@@ -3393,6 +3468,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125GalleryRoute: typeof Char123LocaleChar125GalleryRouteWithChildren
   Char123LocaleChar125PagesRoute: typeof Char123LocaleChar125PagesRouteWithChildren
   Char123LocaleChar125AdminRoute: typeof Char123LocaleChar125AdminRouteWithChildren
+  Char123LocaleChar125BoardsRoute: typeof Char123LocaleChar125BoardsRouteWithChildren
   Char123LocaleChar125BookmarksRoute: typeof Char123LocaleChar125BookmarksRoute
   Char123LocaleChar125BrandRoute: typeof Char123LocaleChar125BrandRoute
   Char123LocaleChar125CheckoutRoute: typeof Char123LocaleChar125CheckoutRoute
@@ -3440,6 +3516,8 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
       Char123LocaleChar125GalleryRouteWithChildren,
     Char123LocaleChar125PagesRoute: Char123LocaleChar125PagesRouteWithChildren,
     Char123LocaleChar125AdminRoute: Char123LocaleChar125AdminRouteWithChildren,
+    Char123LocaleChar125BoardsRoute:
+      Char123LocaleChar125BoardsRouteWithChildren,
     Char123LocaleChar125BookmarksRoute: Char123LocaleChar125BookmarksRoute,
     Char123LocaleChar125BrandRoute: Char123LocaleChar125BrandRoute,
     Char123LocaleChar125CheckoutRoute: Char123LocaleChar125CheckoutRoute,

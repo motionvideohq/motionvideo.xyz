@@ -114,7 +114,7 @@ const Dashboard = () => {
           description={content.featuredBody}
         />
         <HubCard
-          to={ROUTES.DASHBOARD_BOOKMARKS}
+          to={ROUTES.BOARDS}
           icon={<SectionIcon section="bookmarks" />}
           title={sections.bookmarks}
           description={content.bookmarksBody}
