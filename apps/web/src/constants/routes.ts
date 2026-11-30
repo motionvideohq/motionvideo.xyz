@@ -65,6 +65,8 @@ export const ROUTES = {
   HOME: "/",
   JOBS: "/jobs",
   JOBS_TYPE: "/jobs/$type",
+  /** Brand ingest, the first block of the Motion Kit; signed-in only. */
+  KIT_BRAND: "/kit/brand",
   LAUNCH_VIDEOS: "/launch-videos",
   LAUNCH_VIDEO_FILM: "/launch-videos/$film",
   LAUNCH_VIDEOS_COMPOSE: "/launch-videos/compose",
@@ -117,6 +119,7 @@ export const ACCOUNT_PAGES: ReadonlySet<string> = new Set([
   ROUTES.DASHBOARD_SPONSORSHIPS,
   ROUTES.DASHBOARD_SPONSORSHIPS_NEW,
   ROUTES.DASHBOARD_SUBMIT,
+  ROUTES.KIT_BRAND,
 ]);
 
 // Content pages with no per-request data: rendered to HTML at build time
