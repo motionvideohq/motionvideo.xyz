@@ -11,6 +11,8 @@ export const ROUTES = {
   BOARDS: "/boards",
   /** One board: its owner's editor, or a read-only shared link. */
   BOARD: "/boards/$boardId",
+  /** What the gallery's videos have in common, computed from the catalog. */
+  BENCHMARKS: "/benchmarks",
   BLOG: "/blog",
   // A blog topic's page, e.g. `/blog/category/prompting`.
   BLOG_CATEGORY: "/blog/category/$tag",
@@ -65,6 +67,10 @@ export const ROUTES = {
   DOCS_PLANS: "/docs/plans",
   DOCS_SKILL: "/docs/skill",
   DOCS_TEMPLATES: "/docs/templates",
+  /** Collection pages built from catalog facets (lib/example-collections.ts). */
+  EXAMPLES: "/examples",
+  /** One collection: `params={{ slug: "looping-animation" }}`. */
+  EXAMPLE: "/examples/$slug",
   EXTRAS: "/extras",
   HOME: "/",
   JOBS: "/jobs",
@@ -180,6 +186,7 @@ export const modelPath = (model: string) => `/model/${model}`;
 export const typePath = (type: string) => `/type/${type}`;
 export const colorPath = (color: string) => `/color/${color}`;
 export const creatorPath = (handle: string) => `/creators/${handle}`;
+export const examplePath = (slug: string) => `/examples/${slug}`;
 /** A launch film's page; `scene` (a scene slug) opens it on that chapter. */
 export const launchFilmPath = (film: string, scene?: string) =>
   `/launch-videos/${film}${scene ? `?scene=${encodeURIComponent(scene)}` : ""}`;

@@ -100,12 +100,16 @@ const joined = (values: string[]) =>
   values.length > 0 ? values.join(",") : undefined;
 
 // The router hands over whatever the URL held (numbers, too); each param
-// falls back to unset unless it parses.
+// falls back to unset unless it parses. `.optional()` lets the key be absent:
+// zod rejects a missing key whose schema is a bare transform.
 const lenient = <T extends z.ZodType>(schema: T) =>
-  z.unknown().transform((value): z.output<T> | undefined => {
-    const parsed = schema.safeParse(value);
-    return parsed.success ? parsed.data : undefined;
-  });
+  z
+    .unknown()
+    .transform((value): z.output<T> | undefined => {
+      const parsed = schema.safeParse(value);
+      return parsed.success ? parsed.data : undefined;
+    })
+    .optional();
 const param = lenient(z.coerce.string().max(200).optional());
 export const RAW_LAUNCH_SEARCH = z.object({
   view: param,

@@ -137,18 +137,98 @@ export const planJsonLd = (locale?: string, prices?: LocalPrices | null) => {
   );
 };
 
-// The skill page's FAQ, in the language the page shows it in: FAQ markup
-// must match the visible questions and answers.
-export const faqJsonLd = (locale?: string) =>
+// A FAQ in the language the page shows it in: FAQ markup must match the
+// visible questions and answers.
+export const faqPageJsonLd = (
+  faqs: readonly { question: string; answer: string }[],
+  locale?: string
+) =>
   jsonLdScript({
     "@type": "FAQPage",
     inLanguage: resolveLocale(locale),
-    mainEntity: getIntlayer("faqs", resolveLocale(locale)).faqs.map((faq) => ({
+    mainEntity: faqs.map((faq) => ({
       "@type": "Question",
       acceptedAnswer: { "@type": "Answer", text: faq.answer },
       name: faq.question,
     })),
   });
+
+// The skill page's FAQ.
+export const faqJsonLd = (locale?: string) =>
+  faqPageJsonLd(getIntlayer("faqs", resolveLocale(locale)).faqs, locale);
+
+/**
+ * A collection of gallery videos (an /examples page): the page, part of the
+ * site in its language, and its videos in the order shown, each at its
+ * canonical video page.
+ */
+export const collectionPageJsonLd = (
+  page: {
+    path: string;
+    name: string;
+    description: string;
+    videos: readonly Pick<MotionVideo, "slug" | "title">[];
+  },
+  locale?: string
+) => {
+  const resolved = resolveLocale(locale);
+  const url = absoluteUrl(localizedPath(page.path, resolved));
+  return jsonLdScript({
+    "@id": url,
+    "@type": "CollectionPage",
+    description: page.description,
+    inLanguage: resolved,
+    isPartOf: { "@id": `${absoluteUrl(localizedPath("/", resolved))}#website` },
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: page.videos.map((video, index) => ({
+        "@type": "ListItem",
+        name: video.title,
+        position: index + 1,
+        url: absoluteUrl(localizedPath(videoPath(video.slug), resolved)),
+      })),
+      numberOfItems: page.videos.length,
+    },
+    name: page.name,
+    publisher: { "@id": ORGANIZATION_ID },
+    url,
+  });
+};
+
+/**
+ * The /benchmarks figures as a Dataset: computed from the gallery catalog,
+ * whose JSON (the public catalog API) is the downloadable distribution.
+ */
+export const benchmarksDatasetJsonLd = (
+  page: {
+    path: string;
+    name: string;
+    description: string;
+    dateModified: string;
+    catalogUrl: string;
+  },
+  locale?: string
+) => {
+  const resolved = resolveLocale(locale);
+  const url = absoluteUrl(localizedPath(page.path, resolved));
+  return jsonLdScript({
+    "@id": url,
+    "@type": "Dataset",
+    creator: { "@id": ORGANIZATION_ID },
+    dateModified: page.dateModified,
+    description: page.description,
+    distribution: {
+      "@type": "DataDownload",
+      contentUrl: page.catalogUrl,
+      encodingFormat: "application/json",
+    },
+    inLanguage: resolved,
+    isAccessibleForFree: true,
+    name: page.name,
+    publisher: { "@id": ORGANIZATION_ID },
+    url,
+  });
+};
 
 // One blog post. Posts are written in English whichever locale serves them;
 // the URL is the page's own localized address (unprefixed in English). The

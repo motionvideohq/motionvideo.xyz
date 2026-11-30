@@ -26,10 +26,12 @@ import { Route as BlogRssDotxmlRouteImport } from './routes/blog.rss[.]xml'
 import { Route as ChangelogAtomDotxmlRouteImport } from './routes/changelog.atom[.]xml'
 import { Route as ChangelogFeedDotjsonRouteImport } from './routes/changelog.feed[.]json'
 import { Route as ChangelogRssDotxmlRouteImport } from './routes/changelog.rss[.]xml'
+import { Route as SitemapFileRouteImport } from './routes/sitemap.$file'
 import { Route as Char123LocaleChar125SplatRouteImport } from './routes/{-$locale}/$'
 import { Route as Char123LocaleChar125GalleryRouteImport } from './routes/{-$locale}/_gallery'
 import { Route as Char123LocaleChar125PagesRouteImport } from './routes/{-$locale}/_pages'
 import { Route as Char123LocaleChar125AdminRouteImport } from './routes/{-$locale}/admin'
+import { Route as Char123LocaleChar125BenchmarksRouteImport } from './routes/{-$locale}/benchmarks'
 import { Route as Char123LocaleChar125BoardsRouteImport } from './routes/{-$locale}/boards'
 import { Route as Char123LocaleChar125BookmarksRouteImport } from './routes/{-$locale}/bookmarks'
 import { Route as Char123LocaleChar125BrandRouteImport } from './routes/{-$locale}/brand'
@@ -39,6 +41,7 @@ import { Route as Char123LocaleChar125CreativesRouteImport } from './routes/{-$l
 import { Route as Char123LocaleChar125CustomizeRouteImport } from './routes/{-$locale}/customize'
 import { Route as Char123LocaleChar125DashboardRouteImport } from './routes/{-$locale}/dashboard'
 import { Route as Char123LocaleChar125DesignRouteImport } from './routes/{-$locale}/design'
+import { Route as Char123LocaleChar125ExamplesRouteImport } from './routes/{-$locale}/examples'
 import { Route as Char123LocaleChar125ExtrasRouteImport } from './routes/{-$locale}/extras'
 import { Route as Char123LocaleChar125FeaturedRouteImport } from './routes/{-$locale}/featured'
 import { Route as Char123LocaleChar125FilmRouteImport } from './routes/{-$locale}/film'
@@ -107,6 +110,8 @@ import { Route as Char123LocaleChar125DesignMotionRouteImport } from './routes/{
 import { Route as Char123LocaleChar125DesignTypographyRouteImport } from './routes/{-$locale}/design/typography'
 import { Route as Char123LocaleChar125DocsIndexRouteImport } from './routes/{-$locale}/docs/index'
 import { Route as Char123LocaleChar125DocsSplatRouteImport } from './routes/{-$locale}/docs/$'
+import { Route as Char123LocaleChar125ExamplesIndexRouteImport } from './routes/{-$locale}/examples/index'
+import { Route as Char123LocaleChar125ExamplesSlugRouteImport } from './routes/{-$locale}/examples/$slug'
 import { Route as Char123LocaleChar125ExtrasIndexRouteImport } from './routes/{-$locale}/extras/index'
 import { Route as Char123LocaleChar125ExtrasCategoryRouteImport } from './routes/{-$locale}/extras/$category'
 import { Route as Char123LocaleChar125JobsIndexRouteImport } from './routes/{-$locale}/jobs/index'
@@ -256,6 +261,11 @@ const ChangelogRssDotxmlRoute = ChangelogRssDotxmlRouteImport.update({
   path: '/changelog/rss.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapFileRoute = SitemapFileRouteImport.update({
+  id: '/sitemap/$file',
+  path: '/sitemap/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char123LocaleChar125SplatRoute =
   Char123LocaleChar125SplatRouteImport.update({
     id: '/$',
@@ -276,6 +286,12 @@ const Char123LocaleChar125AdminRoute =
   Char123LocaleChar125AdminRouteImport.update({
     id: '/admin',
     path: '/admin',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125BenchmarksRoute =
+  Char123LocaleChar125BenchmarksRouteImport.update({
+    id: '/benchmarks',
+    path: '/benchmarks',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
 const Char123LocaleChar125BoardsRoute =
@@ -330,6 +346,12 @@ const Char123LocaleChar125DesignRoute =
   Char123LocaleChar125DesignRouteImport.update({
     id: '/design',
     path: '/design',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125ExamplesRoute =
+  Char123LocaleChar125ExamplesRouteImport.update({
+    id: '/examples',
+    path: '/examples',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
 const Char123LocaleChar125ExtrasRoute =
@@ -730,6 +752,18 @@ const Char123LocaleChar125DocsSplatRoute =
     path: '/docs/$',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125ExamplesIndexRoute =
+  Char123LocaleChar125ExamplesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Char123LocaleChar125ExamplesRoute,
+  } as any)
+const Char123LocaleChar125ExamplesSlugRoute =
+  Char123LocaleChar125ExamplesSlugRouteImport.update({
+    id: '/$slug',
+    path: '/$slug',
+    getParentRoute: () => Char123LocaleChar125ExamplesRoute,
+  } as any)
 const Char123LocaleChar125ExtrasIndexRoute =
   Char123LocaleChar125ExtrasIndexRouteImport.update({
     id: '/',
@@ -1115,8 +1149,10 @@ export interface FileRoutesByFullPath {
   '/changelog/atom.xml': typeof ChangelogAtomDotxmlRoute
   '/changelog/feed.json': typeof ChangelogFeedDotjsonRoute
   '/changelog/rss.xml': typeof ChangelogRssDotxmlRoute
+  '/sitemap/$file': typeof SitemapFileRoute
   '/{-$locale}/$': typeof Char123LocaleChar125SplatRoute
   '/{-$locale}/admin': typeof Char123LocaleChar125AdminRouteWithChildren
+  '/{-$locale}/benchmarks': typeof Char123LocaleChar125BenchmarksRoute
   '/{-$locale}/boards': typeof Char123LocaleChar125BoardsRouteWithChildren
   '/{-$locale}/bookmarks': typeof Char123LocaleChar125BookmarksRoute
   '/{-$locale}/brand': typeof Char123LocaleChar125BrandRoute
@@ -1126,6 +1162,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/customize': typeof Char123LocaleChar125CustomizeRouteWithChildren
   '/{-$locale}/dashboard': typeof Char123LocaleChar125DashboardRouteWithChildren
   '/{-$locale}/design': typeof Char123LocaleChar125DesignRouteWithChildren
+  '/{-$locale}/examples': typeof Char123LocaleChar125ExamplesRouteWithChildren
   '/{-$locale}/extras': typeof Char123LocaleChar125ExtrasRouteWithChildren
   '/{-$locale}/featured': typeof Char123LocaleChar125FeaturedRoute
   '/{-$locale}/film': typeof Char123LocaleChar125FilmRoute
@@ -1182,6 +1219,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/design/motion': typeof Char123LocaleChar125DesignMotionRoute
   '/{-$locale}/design/typography': typeof Char123LocaleChar125DesignTypographyRoute
   '/{-$locale}/docs/$': typeof Char123LocaleChar125DocsSplatRoute
+  '/{-$locale}/examples/$slug': typeof Char123LocaleChar125ExamplesSlugRoute
   '/{-$locale}/extras/$category': typeof Char123LocaleChar125ExtrasCategoryRoute
   '/{-$locale}/jobs/$type': typeof Char123LocaleChar125JobsTypeRoute
   '/{-$locale}/jobs/post': typeof Char123LocaleChar125JobsPostRoute
@@ -1205,6 +1243,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/dashboard/': typeof Char123LocaleChar125DashboardIndexRoute
   '/{-$locale}/design/': typeof Char123LocaleChar125DesignIndexRoute
   '/{-$locale}/docs/': typeof Char123LocaleChar125DocsIndexRoute
+  '/{-$locale}/examples/': typeof Char123LocaleChar125ExamplesIndexRoute
   '/{-$locale}/extras/': typeof Char123LocaleChar125ExtrasIndexRoute
   '/{-$locale}/jobs/': typeof Char123LocaleChar125JobsIndexRoute
   '/{-$locale}/launch-videos/': typeof Char123LocaleChar125LaunchVideosIndexRoute
@@ -1275,7 +1314,9 @@ export interface FileRoutesByTo {
   '/changelog/atom.xml': typeof ChangelogAtomDotxmlRoute
   '/changelog/feed.json': typeof ChangelogFeedDotjsonRoute
   '/changelog/rss.xml': typeof ChangelogRssDotxmlRoute
+  '/sitemap/$file': typeof SitemapFileRoute
   '/{-$locale}/$': typeof Char123LocaleChar125SplatRoute
+  '/{-$locale}/benchmarks': typeof Char123LocaleChar125BenchmarksRoute
   '/{-$locale}/bookmarks': typeof Char123LocaleChar125BookmarksRoute
   '/{-$locale}/brand': typeof Char123LocaleChar125BrandRoute
   '/{-$locale}/checkout': typeof Char123LocaleChar125CheckoutRoute
@@ -1330,6 +1371,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/design/motion': typeof Char123LocaleChar125DesignMotionRoute
   '/{-$locale}/design/typography': typeof Char123LocaleChar125DesignTypographyRoute
   '/{-$locale}/docs/$': typeof Char123LocaleChar125DocsSplatRoute
+  '/{-$locale}/examples/$slug': typeof Char123LocaleChar125ExamplesSlugRoute
   '/{-$locale}/extras/$category': typeof Char123LocaleChar125ExtrasCategoryRoute
   '/{-$locale}/jobs/$type': typeof Char123LocaleChar125JobsTypeRoute
   '/{-$locale}/jobs/post': typeof Char123LocaleChar125JobsPostRoute
@@ -1351,6 +1393,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/dashboard': typeof Char123LocaleChar125DashboardIndexRoute
   '/{-$locale}/design': typeof Char123LocaleChar125DesignIndexRoute
   '/{-$locale}/docs': typeof Char123LocaleChar125DocsIndexRoute
+  '/{-$locale}/examples': typeof Char123LocaleChar125ExamplesIndexRoute
   '/{-$locale}/extras': typeof Char123LocaleChar125ExtrasIndexRoute
   '/{-$locale}/jobs': typeof Char123LocaleChar125JobsIndexRoute
   '/{-$locale}/launch-videos': typeof Char123LocaleChar125LaunchVideosIndexRoute
@@ -1417,10 +1460,12 @@ export interface FileRoutesById {
   '/changelog/atom.xml': typeof ChangelogAtomDotxmlRoute
   '/changelog/feed.json': typeof ChangelogFeedDotjsonRoute
   '/changelog/rss.xml': typeof ChangelogRssDotxmlRoute
+  '/sitemap/$file': typeof SitemapFileRoute
   '/{-$locale}/$': typeof Char123LocaleChar125SplatRoute
   '/{-$locale}/_gallery': typeof Char123LocaleChar125GalleryRouteWithChildren
   '/{-$locale}/_pages': typeof Char123LocaleChar125PagesRouteWithChildren
   '/{-$locale}/admin': typeof Char123LocaleChar125AdminRouteWithChildren
+  '/{-$locale}/benchmarks': typeof Char123LocaleChar125BenchmarksRoute
   '/{-$locale}/boards': typeof Char123LocaleChar125BoardsRouteWithChildren
   '/{-$locale}/bookmarks': typeof Char123LocaleChar125BookmarksRoute
   '/{-$locale}/brand': typeof Char123LocaleChar125BrandRoute
@@ -1430,6 +1475,7 @@ export interface FileRoutesById {
   '/{-$locale}/customize': typeof Char123LocaleChar125CustomizeRouteWithChildren
   '/{-$locale}/dashboard': typeof Char123LocaleChar125DashboardRouteWithChildren
   '/{-$locale}/design': typeof Char123LocaleChar125DesignRouteWithChildren
+  '/{-$locale}/examples': typeof Char123LocaleChar125ExamplesRouteWithChildren
   '/{-$locale}/extras': typeof Char123LocaleChar125ExtrasRouteWithChildren
   '/{-$locale}/featured': typeof Char123LocaleChar125FeaturedRoute
   '/{-$locale}/film': typeof Char123LocaleChar125FilmRoute
@@ -1486,6 +1532,7 @@ export interface FileRoutesById {
   '/{-$locale}/design/motion': typeof Char123LocaleChar125DesignMotionRoute
   '/{-$locale}/design/typography': typeof Char123LocaleChar125DesignTypographyRoute
   '/{-$locale}/docs/$': typeof Char123LocaleChar125DocsSplatRoute
+  '/{-$locale}/examples/$slug': typeof Char123LocaleChar125ExamplesSlugRoute
   '/{-$locale}/extras/$category': typeof Char123LocaleChar125ExtrasCategoryRoute
   '/{-$locale}/jobs/$type': typeof Char123LocaleChar125JobsTypeRoute
   '/{-$locale}/jobs/post': typeof Char123LocaleChar125JobsPostRoute
@@ -1509,6 +1556,7 @@ export interface FileRoutesById {
   '/{-$locale}/dashboard/': typeof Char123LocaleChar125DashboardIndexRoute
   '/{-$locale}/design/': typeof Char123LocaleChar125DesignIndexRoute
   '/{-$locale}/docs/': typeof Char123LocaleChar125DocsIndexRoute
+  '/{-$locale}/examples/': typeof Char123LocaleChar125ExamplesIndexRoute
   '/{-$locale}/extras/': typeof Char123LocaleChar125ExtrasIndexRoute
   '/{-$locale}/jobs/': typeof Char123LocaleChar125JobsIndexRoute
   '/{-$locale}/launch-videos/': typeof Char123LocaleChar125LaunchVideosIndexRoute
@@ -1581,8 +1629,10 @@ export interface FileRouteTypes {
     | '/changelog/atom.xml'
     | '/changelog/feed.json'
     | '/changelog/rss.xml'
+    | '/sitemap/$file'
     | '/{-$locale}/$'
     | '/{-$locale}/admin'
+    | '/{-$locale}/benchmarks'
     | '/{-$locale}/boards'
     | '/{-$locale}/bookmarks'
     | '/{-$locale}/brand'
@@ -1592,6 +1642,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/customize'
     | '/{-$locale}/dashboard'
     | '/{-$locale}/design'
+    | '/{-$locale}/examples'
     | '/{-$locale}/extras'
     | '/{-$locale}/featured'
     | '/{-$locale}/film'
@@ -1648,6 +1699,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/design/motion'
     | '/{-$locale}/design/typography'
     | '/{-$locale}/docs/$'
+    | '/{-$locale}/examples/$slug'
     | '/{-$locale}/extras/$category'
     | '/{-$locale}/jobs/$type'
     | '/{-$locale}/jobs/post'
@@ -1671,6 +1723,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/dashboard/'
     | '/{-$locale}/design/'
     | '/{-$locale}/docs/'
+    | '/{-$locale}/examples/'
     | '/{-$locale}/extras/'
     | '/{-$locale}/jobs/'
     | '/{-$locale}/launch-videos/'
@@ -1741,7 +1794,9 @@ export interface FileRouteTypes {
     | '/changelog/atom.xml'
     | '/changelog/feed.json'
     | '/changelog/rss.xml'
+    | '/sitemap/$file'
     | '/{-$locale}/$'
+    | '/{-$locale}/benchmarks'
     | '/{-$locale}/bookmarks'
     | '/{-$locale}/brand'
     | '/{-$locale}/checkout'
@@ -1796,6 +1851,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/design/motion'
     | '/{-$locale}/design/typography'
     | '/{-$locale}/docs/$'
+    | '/{-$locale}/examples/$slug'
     | '/{-$locale}/extras/$category'
     | '/{-$locale}/jobs/$type'
     | '/{-$locale}/jobs/post'
@@ -1817,6 +1873,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/dashboard'
     | '/{-$locale}/design'
     | '/{-$locale}/docs'
+    | '/{-$locale}/examples'
     | '/{-$locale}/extras'
     | '/{-$locale}/jobs'
     | '/{-$locale}/launch-videos'
@@ -1882,10 +1939,12 @@ export interface FileRouteTypes {
     | '/changelog/atom.xml'
     | '/changelog/feed.json'
     | '/changelog/rss.xml'
+    | '/sitemap/$file'
     | '/{-$locale}/$'
     | '/{-$locale}/_gallery'
     | '/{-$locale}/_pages'
     | '/{-$locale}/admin'
+    | '/{-$locale}/benchmarks'
     | '/{-$locale}/boards'
     | '/{-$locale}/bookmarks'
     | '/{-$locale}/brand'
@@ -1895,6 +1954,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/customize'
     | '/{-$locale}/dashboard'
     | '/{-$locale}/design'
+    | '/{-$locale}/examples'
     | '/{-$locale}/extras'
     | '/{-$locale}/featured'
     | '/{-$locale}/film'
@@ -1951,6 +2011,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/design/motion'
     | '/{-$locale}/design/typography'
     | '/{-$locale}/docs/$'
+    | '/{-$locale}/examples/$slug'
     | '/{-$locale}/extras/$category'
     | '/{-$locale}/jobs/$type'
     | '/{-$locale}/jobs/post'
@@ -1974,6 +2035,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/dashboard/'
     | '/{-$locale}/design/'
     | '/{-$locale}/docs/'
+    | '/{-$locale}/examples/'
     | '/{-$locale}/extras/'
     | '/{-$locale}/jobs/'
     | '/{-$locale}/launch-videos/'
@@ -2045,6 +2107,7 @@ export interface RootRouteChildren {
   ChangelogAtomDotxmlRoute: typeof ChangelogAtomDotxmlRoute
   ChangelogFeedDotjsonRoute: typeof ChangelogFeedDotjsonRoute
   ChangelogRssDotxmlRoute: typeof ChangelogRssDotxmlRoute
+  SitemapFileRoute: typeof SitemapFileRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiCatalogDirectoriesRoute: typeof ApiCatalogDirectoriesRoute
   ApiCatalogFacetsRoute: typeof ApiCatalogFacetsRoute
@@ -2188,6 +2251,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ChangelogRssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap/$file': {
+      id: '/sitemap/$file'
+      path: '/sitemap/$file'
+      fullPath: '/sitemap/$file'
+      preLoaderRoute: typeof SitemapFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/{-$locale}/$': {
       id: '/{-$locale}/$'
       path: '/$'
@@ -2214,6 +2284,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/{-$locale}/admin'
       preLoaderRoute: typeof Char123LocaleChar125AdminRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/benchmarks': {
+      id: '/{-$locale}/benchmarks'
+      path: '/benchmarks'
+      fullPath: '/{-$locale}/benchmarks'
+      preLoaderRoute: typeof Char123LocaleChar125BenchmarksRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/boards': {
@@ -2277,6 +2354,13 @@ declare module '@tanstack/react-router' {
       path: '/design'
       fullPath: '/{-$locale}/design'
       preLoaderRoute: typeof Char123LocaleChar125DesignRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/examples': {
+      id: '/{-$locale}/examples'
+      path: '/examples'
+      fullPath: '/{-$locale}/examples'
+      preLoaderRoute: typeof Char123LocaleChar125ExamplesRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/extras': {
@@ -2754,6 +2838,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/{-$locale}/docs/$'
       preLoaderRoute: typeof Char123LocaleChar125DocsSplatRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/examples/': {
+      id: '/{-$locale}/examples/'
+      path: '/'
+      fullPath: '/{-$locale}/examples/'
+      preLoaderRoute: typeof Char123LocaleChar125ExamplesIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125ExamplesRoute
+    }
+    '/{-$locale}/examples/$slug': {
+      id: '/{-$locale}/examples/$slug'
+      path: '/$slug'
+      fullPath: '/{-$locale}/examples/$slug'
+      preLoaderRoute: typeof Char123LocaleChar125ExamplesSlugRouteImport
+      parentRoute: typeof Char123LocaleChar125ExamplesRoute
     }
     '/{-$locale}/extras/': {
       id: '/{-$locale}/extras/'
@@ -3516,6 +3614,24 @@ const Char123LocaleChar125DesignRouteWithChildren =
     Char123LocaleChar125DesignRouteChildren,
   )
 
+interface Char123LocaleChar125ExamplesRouteChildren {
+  Char123LocaleChar125ExamplesSlugRoute: typeof Char123LocaleChar125ExamplesSlugRoute
+  Char123LocaleChar125ExamplesIndexRoute: typeof Char123LocaleChar125ExamplesIndexRoute
+}
+
+const Char123LocaleChar125ExamplesRouteChildren: Char123LocaleChar125ExamplesRouteChildren =
+  {
+    Char123LocaleChar125ExamplesSlugRoute:
+      Char123LocaleChar125ExamplesSlugRoute,
+    Char123LocaleChar125ExamplesIndexRoute:
+      Char123LocaleChar125ExamplesIndexRoute,
+  }
+
+const Char123LocaleChar125ExamplesRouteWithChildren =
+  Char123LocaleChar125ExamplesRoute._addFileChildren(
+    Char123LocaleChar125ExamplesRouteChildren,
+  )
+
 interface Char123LocaleChar125ExtrasRouteChildren {
   Char123LocaleChar125ExtrasCategoryRoute: typeof Char123LocaleChar125ExtrasCategoryRoute
   Char123LocaleChar125ExtrasIndexRoute: typeof Char123LocaleChar125ExtrasIndexRoute
@@ -3655,6 +3771,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125GalleryRoute: typeof Char123LocaleChar125GalleryRouteWithChildren
   Char123LocaleChar125PagesRoute: typeof Char123LocaleChar125PagesRouteWithChildren
   Char123LocaleChar125AdminRoute: typeof Char123LocaleChar125AdminRouteWithChildren
+  Char123LocaleChar125BenchmarksRoute: typeof Char123LocaleChar125BenchmarksRoute
   Char123LocaleChar125BoardsRoute: typeof Char123LocaleChar125BoardsRouteWithChildren
   Char123LocaleChar125BookmarksRoute: typeof Char123LocaleChar125BookmarksRoute
   Char123LocaleChar125BrandRoute: typeof Char123LocaleChar125BrandRoute
@@ -3664,6 +3781,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125CustomizeRoute: typeof Char123LocaleChar125CustomizeRouteWithChildren
   Char123LocaleChar125DashboardRoute: typeof Char123LocaleChar125DashboardRouteWithChildren
   Char123LocaleChar125DesignRoute: typeof Char123LocaleChar125DesignRouteWithChildren
+  Char123LocaleChar125ExamplesRoute: typeof Char123LocaleChar125ExamplesRouteWithChildren
   Char123LocaleChar125ExtrasRoute: typeof Char123LocaleChar125ExtrasRouteWithChildren
   Char123LocaleChar125FeaturedRoute: typeof Char123LocaleChar125FeaturedRoute
   Char123LocaleChar125FilmRoute: typeof Char123LocaleChar125FilmRoute
@@ -3706,6 +3824,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
       Char123LocaleChar125GalleryRouteWithChildren,
     Char123LocaleChar125PagesRoute: Char123LocaleChar125PagesRouteWithChildren,
     Char123LocaleChar125AdminRoute: Char123LocaleChar125AdminRouteWithChildren,
+    Char123LocaleChar125BenchmarksRoute: Char123LocaleChar125BenchmarksRoute,
     Char123LocaleChar125BoardsRoute:
       Char123LocaleChar125BoardsRouteWithChildren,
     Char123LocaleChar125BookmarksRoute: Char123LocaleChar125BookmarksRoute,
@@ -3720,6 +3839,8 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
       Char123LocaleChar125DashboardRouteWithChildren,
     Char123LocaleChar125DesignRoute:
       Char123LocaleChar125DesignRouteWithChildren,
+    Char123LocaleChar125ExamplesRoute:
+      Char123LocaleChar125ExamplesRouteWithChildren,
     Char123LocaleChar125ExtrasRoute:
       Char123LocaleChar125ExtrasRouteWithChildren,
     Char123LocaleChar125FeaturedRoute: Char123LocaleChar125FeaturedRoute,
@@ -3789,6 +3910,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChangelogAtomDotxmlRoute: ChangelogAtomDotxmlRoute,
   ChangelogFeedDotjsonRoute: ChangelogFeedDotjsonRoute,
   ChangelogRssDotxmlRoute: ChangelogRssDotxmlRoute,
+  SitemapFileRoute: SitemapFileRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiCatalogDirectoriesRoute: ApiCatalogDirectoriesRoute,
   ApiCatalogFacetsRoute: ApiCatalogFacetsRoute,
