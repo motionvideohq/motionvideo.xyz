@@ -227,7 +227,7 @@ export const AccountMenu = () => {
             {content.featured}
           </DropdownMenuLinkItem>
           <DropdownMenuLinkItem
-            render={<Link to={ROUTES.DASHBOARD_BOOKMARKS} />}
+            render={<Link to={ROUTES.BOARDS} />}
             data-bookmark-fly-target="bookmarks-item"
             className="group"
           >

@@ -24,7 +24,7 @@ export type DeleteAccountResult =
  * a renewing plan or sponsorship is still set to bill, so deleting never
  * leaves a charge nobody can cancel.
  *
- * Deleting the user cascades to sessions, sign-in accounts, bookmarks, job
+ * Deleting the user cascades to sessions, sign-in accounts, boards (and their items), job
  * posts and OAuth grants. Rows keyed by email (submissions, feedback, seat
  * invites, newsletter) are deleted here. Paid plan and sponsorship records
  * stay for accounting with `user_id` cleared (foreign key `set null`).

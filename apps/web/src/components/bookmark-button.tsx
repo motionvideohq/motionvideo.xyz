@@ -1,10 +1,17 @@
 import type { VariantProps } from "class-variance-authority";
 import { animate } from "motion";
+import { useState } from "react";
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import { useIntlayer } from "react-intlayer";
 import { Bookmark } from "reicon-react/icons/Bookmark";
 
+import { BoardPicker } from "@/components/board-picker";
 import { useSignInDialog } from "@/components/sign-in-dialog";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import {
   Tooltip,
   TooltipContent,
@@ -13,10 +20,9 @@ import {
 import type { TooltipHandle } from "@/components/ui/tooltip";
 import { track } from "@/lib/analytics";
 import { useSession } from "@/lib/auth-client";
+import type { BoardItemKind } from "@/lib/board-items";
 import { flyBookmarkToMenu } from "@/lib/bookmark-fly";
-import { bookmarkKey } from "@/lib/bookmark-items";
-import type { BookmarkKind } from "@/lib/bookmark-items";
-import { toggleBookmark, useBookmarks } from "@/lib/bookmarks";
+import { isSaved, toggleBookmark, useBookmarks } from "@/lib/bookmarks";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/registry/ui/button";
 
@@ -46,8 +52,10 @@ const popIcon = (icon: SVGSVGElement | null) => {
 };
 
 /**
- * Saves a video or directory entry to the signed-in user's bookmarks (optimistically). Signed
- * out, it opens the sign-in dialog instead.
+ * Saves an item to the signed-in user's default "Saved" board
+ * (optimistically) and opens the board picker, where it can be filed on
+ * other boards or taken off. Once saved anywhere, a click just opens the
+ * picker. Signed out, it opens the sign-in dialog instead.
  */
 export const BookmarkButton = ({
   kind,
@@ -59,8 +67,8 @@ export const BookmarkButton = ({
   tooltip,
   inDialog = false,
 }: {
-  kind: BookmarkKind;
-  /** Video slug or directory entry id. */
+  kind: BoardItemKind;
+  /** Catalog id within `kind`: video slug, directory entry id, move slug… */
   id: string;
   variant?: ButtonVariants["variant"];
   size?: ButtonVariants["size"];
@@ -77,10 +85,11 @@ export const BookmarkButton = ({
   const content = useIntlayer("bookmark-button");
   const session = useSession();
   const signInDialog = useSignInDialog();
-  const { keys } = useBookmarks();
+  const bookmarks = useBookmarks();
+  const [open, setOpen] = useState(false);
   const signedIn = Boolean(session.data);
-  const saved = signedIn && keys.has(bookmarkKey(kind, id));
-  const label = saved ? content.remove.value : content.add.value;
+  const saved = signedIn && isSaved(bookmarks, kind, id);
+  const label = saved ? content.edit.value : content.add.value;
 
   const onClick = (event: MouseEvent<HTMLButtonElement>) => {
     // Cards wrap their actions in links and hover triggers.
@@ -89,57 +98,92 @@ export const BookmarkButton = ({
     if (session.isPending) {
       return;
     }
-    if (signedIn) {
-      // Only saving flies somewhere: removing has no destination.
-      if (!saved) {
-        if (!inDialog) {
-          flyBookmarkToMenu(event.currentTarget);
-        }
-        popIcon(event.currentTarget.querySelector("svg"));
-      }
-      track("bookmark_toggle", { kind, id, saved: !saved });
-      void toggleBookmark(kind, id);
-    } else {
+    if (!signedIn) {
       signInDialog.open(content.signInReason.value);
+      return;
+    }
+    // The picker opens either way; only a first save flies somewhere.
+    if (!saved) {
+      if (!inDialog) {
+        flyBookmarkToMenu(event.currentTarget);
+      }
+      popIcon(event.currentTarget.querySelector("svg"));
+      track("bookmark_toggle", { kind, id, saved: true });
+      void toggleBookmark(kind, id);
     }
   };
 
+  const icon = (
+    <Bookmark aria-hidden="true" weight={saved ? "Filled" : "Outline"} />
+  );
+  const buttonClass = cn(buttonVariants({ variant, size }), className);
+
+  let trigger: ReactNode;
   if (inDialog) {
-    return (
+    // Signed in, the button is also the picker's trigger.
+    trigger = signedIn ? (
+      <PopoverTrigger
+        aria-label={label}
+        onClick={onClick}
+        className={buttonClass}
+        style={style}
+      >
+        {icon}
+      </PopoverTrigger>
+    ) : (
       <button
         type="button"
         aria-label={label}
-        aria-pressed={saved}
+        aria-pressed={false}
         onClick={onClick}
-        className={cn(buttonVariants({ variant, size }), className)}
+        className={buttonClass}
         style={style}
       >
-        <Bookmark aria-hidden="true" weight={saved ? "Filled" : "Outline"} />
+        {icon}
       </button>
     );
+  } else {
+    trigger = (
+      <TooltipTrigger
+        delay={200}
+        handle={tooltip}
+        // Its label changes on click (Copied, Saved…): stay open, unless the
+        // picker opens over it.
+        closeOnClick={signedIn}
+        payload={label}
+        render={
+          signedIn ? (
+            <PopoverTrigger aria-label={label} />
+          ) : (
+            <button type="button" aria-label={label} aria-pressed={false} />
+          )
+        }
+        onClick={onClick}
+        className={buttonClass}
+        style={style}
+      >
+        {icon}
+      </TooltipTrigger>
+    );
   }
-  const trigger = (
-    <TooltipTrigger
-      delay={200}
-      handle={tooltip}
-      // Its label changes on click (Copied, Remove bookmark…): stay open.
-      closeOnClick={false}
-      payload={label}
-      render={<button type="button" aria-label={label} aria-pressed={saved} />}
-      onClick={onClick}
-      className={cn(buttonVariants({ variant, size }), className)}
-      style={style}
-    >
-      <Bookmark aria-hidden="true" weight={saved ? "Filled" : "Outline"} />
-    </TooltipTrigger>
-  );
-  if (tooltip) {
-    return trigger;
+  const withTooltip =
+    inDialog || tooltip ? (
+      trigger
+    ) : (
+      <Tooltip>
+        {trigger}
+        <TooltipContent>{label}</TooltipContent>
+      </Tooltip>
+    );
+  if (!signedIn) {
+    return withTooltip;
   }
   return (
-    <Tooltip>
-      {trigger}
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
+    <Popover open={open} onOpenChange={setOpen}>
+      {withTooltip}
+      <PopoverContent align="end">
+        <BoardPicker kind={kind} id={id} />
+      </PopoverContent>
+    </Popover>
   );
 };

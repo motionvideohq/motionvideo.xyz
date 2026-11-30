@@ -1,20 +1,19 @@
 import { requireMcpAuth } from "@better-auth/mcp";
 import { createFileRoute } from "@tanstack/react-router";
-import { env } from "cloudflare:workers";
-import { desc, eq } from "drizzle-orm";
-import { drizzle } from "drizzle-orm/d1";
 
 import { DEFAULT_LOCALE, localizedPath } from "@/constants/locales";
 import { MCP_RESOURCE, MCP_SCOPE } from "@/constants/oauth";
 import { videoPath } from "@/constants/routes";
 import { absoluteUrl } from "@/constants/url";
-import { findBookmarkItem } from "@/lib/bookmark-catalog";
+import { findBookmarkItem, isBookmarkItemKind } from "@/lib/bookmark-catalog";
 import { getAuth } from "@/server/auth";
-import { bookmarks } from "@/server/db/bookmark-schema";
+import { defaultBoardItems } from "@/server/boards";
 
 // The MCP server's `list-bookmarks` tool reads through here with the access
-// token Better Auth issued for it; `sub` is the user id. Items removed from
-// the catalogs keep their rows but are not returned.
+// token Better Auth issued for it; `sub` is the user id. Bookmarks are the
+// default "Saved" board, in board order. The tool's contract covers gallery
+// videos and directory entries; other kinds and items removed from the
+// catalogs are not returned.
 const handleBookmarks = (request: Request) =>
   requireMcpAuth(
     getAuth(),
@@ -22,14 +21,11 @@ const handleBookmarks = (request: Request) =>
       if (!claims.sub) {
         return Response.json({ error: "missing_subject" }, { status: 401 });
       }
-      const rows = await drizzle(env.DB)
-        .select({ id: bookmarks.itemId, kind: bookmarks.kind })
-        .from(bookmarks)
-        .where(eq(bookmarks.userId, claims.sub))
-        .orderBy(desc(bookmarks.createdAt))
-        .all();
+      const rows = await defaultBoardItems(claims.sub);
       const items = rows.flatMap((row) => {
-        const item = findBookmarkItem(row.kind, row.id);
+        const item = isBookmarkItemKind(row.kind)
+          ? findBookmarkItem(row.kind, row.id)
+          : undefined;
         if (!item) {
           return [];
         }

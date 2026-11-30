@@ -78,7 +78,7 @@ export const KeyboardShortcutsProvider = ({
     [SHORTCUT_KEYS.extras, ROUTES.EXTRAS, header.extras],
     [SHORTCUT_KEYS.jobs, ROUTES.JOBS, header.jobs],
     [SHORTCUT_KEYS.featured, ROUTES.DASHBOARD_FEATURED, header.featured],
-    [SHORTCUT_KEYS.bookmarks, ROUTES.DASHBOARD_BOOKMARKS, header.bookmarks],
+    [SHORTCUT_KEYS.bookmarks, ROUTES.BOARDS, header.bookmarks],
     [
       SHORTCUT_KEYS.sponsorships,
       ROUTES.DASHBOARD_SPONSORSHIPS,
@@ -108,7 +108,7 @@ export const KeyboardShortcutsProvider = ({
   useHotkey(SHORTCUT_KEYS.extras, go(ROUTES.EXTRAS));
   useHotkey(SHORTCUT_KEYS.jobs, go(ROUTES.JOBS));
   useHotkey(SHORTCUT_KEYS.featured, go(ROUTES.DASHBOARD_FEATURED));
-  useHotkey(SHORTCUT_KEYS.bookmarks, go(ROUTES.DASHBOARD_BOOKMARKS));
+  useHotkey(SHORTCUT_KEYS.bookmarks, go(ROUTES.BOARDS));
   useHotkey(SHORTCUT_KEYS.sponsorships, go(ROUTES.DASHBOARD_SPONSORSHIPS));
   useHotkey(SHORTCUT_KEYS.settings, go(ROUTES.DASHBOARD_SETTINGS));
   useHotkey(SHORTCUT_KEYS.feedback, () => feedbackDialog.open());

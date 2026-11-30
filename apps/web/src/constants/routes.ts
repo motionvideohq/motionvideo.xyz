@@ -7,6 +7,10 @@ export const ROUTES = {
   ADMIN_JOBS: "/admin/jobs",
   ADMIN_SPONSORSHIPS: "/admin/sponsorships",
   ADMIN_SUBMISSIONS: "/admin/submissions",
+  /** The signed-in user's boards. */
+  BOARDS: "/boards",
+  /** One board: its owner's editor, or a read-only shared link. */
+  BOARD: "/boards/$boardId",
   BLOG: "/blog",
   // A blog topic's page, e.g. `/blog/category/prompting`.
   BLOG_CATEGORY: "/blog/category/$tag",
@@ -33,7 +37,6 @@ export const ROUTES = {
   CUSTOMIZE_PROMPT: "/customize/$slug",
   DASHBOARD: "/dashboard",
   DASHBOARD_BILLING: "/dashboard/billing",
-  DASHBOARD_BOOKMARKS: "/dashboard/bookmarks",
   DASHBOARD_FEATURED: "/dashboard/featured",
   DASHBOARD_JOBS_POST: "/dashboard/jobs/post",
   DASHBOARD_LISTINGS: "/dashboard/listings",
@@ -106,7 +109,7 @@ export const ROUTES = {
 export const ACCOUNT_PAGES: ReadonlySet<string> = new Set([
   ROUTES.DASHBOARD,
   ROUTES.DASHBOARD_BILLING,
-  ROUTES.DASHBOARD_BOOKMARKS,
+  ROUTES.BOARDS,
   ROUTES.DASHBOARD_FEATURED,
   ROUTES.DASHBOARD_JOBS_POST,
   ROUTES.DASHBOARD_LISTINGS,

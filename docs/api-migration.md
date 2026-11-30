@@ -32,7 +32,7 @@ Server functions by file:
 | File | Functions |
 | --- | --- |
 | `functions.ts` | `getLandingData`, `getOffer`, `getAccount`, `getPortalUrl`, `getCheckoutResult`, `sendContactMessage` |
-| `bookmark-functions.ts` | `getBookmarks`, `setBookmark` |
+| `board-functions.ts` | `getBoards`, `getBoard`, `getSavedState`, `createBoard`, `updateBoard`, `deleteBoard`, `setBoardShared`, `reorderBoards`, `setBoardItem`, `reorderBoardItems`, `moveBoardItem`, `setBoardItemNote` |
 | `community-functions.ts` | `getSubmitter`, `getMySubmissions`, `submitCommunityEntry` |
 | `feedback-functions.ts` | `sendFeedback`, `listFeedback`, `resolveFeedback` |
 | `job-functions.ts` | `getJobs`, `getMyJobPosts`, `saveJobPost`, `startJobCheckout`, `listJobPosts`, `reviewJobPost` |
@@ -220,7 +220,7 @@ Move one file at a time, in this order: public reads first, then signed-in write
 | Order | File | Notes |
 | --- | --- | --- |
 | 1 | `functions.ts` | `getLandingData` is on most pages; measure it before and after |
-| 2 | `bookmark-functions.ts` | small, signed-in |
+| 2 | `board-functions.ts` | signed-in, plus public shared-board reads |
 | 3 | `community-functions.ts` | Turnstile check moves to the API |
 | 4 | `feedback-functions.ts` |  |
 | 5 | `job-functions.ts` | Dodo checkout and portal URLs come from the API |
