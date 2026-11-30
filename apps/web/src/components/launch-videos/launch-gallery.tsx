@@ -15,7 +15,6 @@ import {
   CollectionToolbar,
 } from "@/components/collection-toolbar";
 import { LocalizedLink as Link } from "@/components/localized-link";
-import { Button, buttonVariants } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -29,7 +28,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import type { MasonryItem } from "@/components/virtual-masonry";
 import { ROUTES } from "@/constants/routes";
 import {
   LAUNCH_FILMS,
@@ -41,6 +39,8 @@ import type { LaunchSort } from "@/lib/launch-search";
 import { MOTION_COLORS } from "@/lib/motion-catalog";
 import { fillTemplate } from "@/lib/motion-video-route";
 import { cn } from "@/lib/utils";
+import type { MasonryItem } from "@/registry/components/virtual-masonry";
+import { Button, buttonVariants } from "@/registry/ui/button";
 
 import { useLaunchDraft } from "./draft";
 import { FilmCard, SceneCard } from "./launch-cards";

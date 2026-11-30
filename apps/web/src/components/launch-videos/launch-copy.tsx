@@ -1,3 +1,4 @@
+import { getRouteApi } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useIntlayer } from "react-intlayer";
@@ -5,7 +6,6 @@ import { AlertTriangle } from "reicon-react/icons/AlertTriangle";
 
 import { CopyIcon } from "@/components/copy-icon";
 import { LockedPrompt } from "@/components/locked-prompt";
-import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import {
   Collapsible,
@@ -30,6 +30,7 @@ import {
   RENDERER_NAMES,
 } from "@/lib/launch-videos";
 import type { LaunchFilm, LaunchScene, PublicSlot } from "@/lib/launch-videos";
+import { Button } from "@/registry/ui/button";
 import { getLaunchPrompt, getLaunchSlots } from "@/server/launch-functions";
 import type { LaunchPromptResult } from "@/server/launch-functions";
 
@@ -41,6 +42,10 @@ import {
 } from "./draft";
 
 type CompiledPrompt = Extract<LaunchPromptResult, { status: "ok" }>["prompt"];
+
+// Every Launch Videos page sits under this layout, which streams the visitor's
+// local prices for the locked prompt's price line.
+const launchLayoutApi = getRouteApi("/{-$locale}/launch-videos");
 type LockReason = Extract<LaunchPromptResult, { status: "locked" }>["reason"];
 type CompilerError = Extract<LaunchPromptResult, { status: "error" }>["error"];
 /** A compiler refusal, or `unavailable` when the request itself failed. */
@@ -519,12 +524,14 @@ export const LaunchCopyResult = ({
   errorExtra?: (error: LaunchPromptError) => ReactNode;
 }) => {
   const content = useIntlayer("launch-copy");
+  const { prices } = launchLayoutApi.useLoaderData();
   const { state } = copy;
   if (state.kind === "locked") {
     return (
       <LockedPrompt
         title={content.lockedTitle}
         signInReason={content.signInReason}
+        prices={prices}
         signedIn={state.reason !== "signed_out"}
         redirect={redirect}
         track={{

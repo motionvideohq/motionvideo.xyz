@@ -7,7 +7,6 @@ import { Clapperboard } from "reicon-react/icons/Clapperboard";
 
 import { LocalizedLink as Link } from "@/components/localized-link";
 import { DetailRow } from "@/components/motion-video";
-import { buttonVariants } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { ROUTES, launchFilmPath } from "@/constants/routes";
 import { track } from "@/lib/analytics";
@@ -21,6 +20,7 @@ import type { LaunchFilm, LaunchScene } from "@/lib/launch-videos";
 import { fillTemplate } from "@/lib/motion-video-route";
 import { findMove, movePath } from "@/lib/moves";
 import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/registry/ui/button";
 
 import { clock, frameAt, lengthLabel, sceneRange } from "./format";
 import { AddSceneButton, LaunchPoster } from "./launch-cards";

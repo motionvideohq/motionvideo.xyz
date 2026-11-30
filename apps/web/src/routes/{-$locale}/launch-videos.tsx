@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { LAUNCH_VIDEOS_LIVE } from "@/constants/launch-videos";
 import { getLandingData } from "@/server/functions";
+import { getLocalPrices } from "@/server/plan-functions";
 
 const LaunchVideosLayout = () => (
   <>
@@ -24,5 +25,10 @@ export const Route = createFileRoute("/{-$locale}/launch-videos")({
     }
   },
   component: LaunchVideosLayout,
-  loader: () => getLandingData(),
+  loader: async () => {
+    // Prices only fill the locked prompts' price line, so they stream in
+    // after the page (LockedPrompt) instead of holding it up.
+    const prices = getLocalPrices();
+    return { ...(await getLandingData()), prices };
+  },
 });

@@ -14,7 +14,6 @@ import { z } from "zod";
 
 import { CollectionEmptyState } from "@/components/collection-grid";
 import { LocalizedLink as Link } from "@/components/localized-link";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { ROUTES } from "@/constants/routes";
 import { track } from "@/lib/analytics";
@@ -23,6 +22,7 @@ import { MAX_STORYBOARD_SCENES, sceneSeconds } from "@/lib/launch-videos";
 import type { LaunchFilm, LaunchScene, SceneRole } from "@/lib/launch-videos";
 import { fillTemplate } from "@/lib/motion-video-route";
 import { cn } from "@/lib/utils";
+import { Button, buttonVariants } from "@/registry/ui/button";
 import { composeLaunchPrompt } from "@/server/launch-functions";
 
 import { draftActions, outputOptions, useLaunchDraft } from "./draft";

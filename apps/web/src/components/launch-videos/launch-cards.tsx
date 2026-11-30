@@ -6,13 +6,13 @@ import { Clapperboard } from "reicon-react/icons/Clapperboard";
 import { Plus } from "reicon-react/icons/Plus";
 
 import { LocalizedLink as Link } from "@/components/localized-link";
-import { Button } from "@/components/ui/button";
 import { ROUTES } from "@/constants/routes";
 import { useTransientStatus } from "@/hooks/use-transient-status";
 import { ratioLabel, filmSeconds, sceneSeconds } from "@/lib/launch-videos";
 import type { LaunchFilm, LaunchScene } from "@/lib/launch-videos";
 import { fillTemplate } from "@/lib/motion-video-route";
 import { cn } from "@/lib/utils";
+import { Button } from "@/registry/ui/button";
 
 import { draftActions } from "./draft";
 import { lengthLabel, sceneRange } from "./format";

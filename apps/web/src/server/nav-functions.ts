@@ -8,6 +8,7 @@ import { BLOG_POSTS } from "@/lib/blog";
 import { CHANGELOG_ENTRIES } from "@/lib/changelog";
 import { DIRECTORY_ENTRIES } from "@/lib/directories";
 import type { DirectoryEntry } from "@/lib/directories";
+import { LAUNCH_FILMS } from "@/lib/launch-catalog";
 import type { MotionVideo } from "@/lib/motion-catalog";
 import { MOVES } from "@/lib/moves";
 import { PROMPT_TEMPLATES } from "@/lib/prompt-templates";
@@ -57,6 +58,7 @@ export interface NavPreviews {
   extras: NavSection;
   jobs: { count: number; listings: NavJob[] };
   moves: NavShowcase;
+  launchVideos: NavShowcase;
   templates: NavShowcase;
   customize: NavShowcase;
   blog: NavLatest;
@@ -109,6 +111,16 @@ const STATIC_PREVIEWS = {
   extras: section(DIRECTORY_ENTRIES.extra),
   // The first move's and template's first gallery example.
   moves: { count: MOVES.length, video: videoBySlug(MOVES[0]?.examples[0]) },
+  launchVideos: {
+    count: LAUNCH_FILMS.length,
+    video: LAUNCH_FILMS[0]
+      ? {
+          title: LAUNCH_FILMS[0].title,
+          poster: LAUNCH_FILMS[0].poster,
+          preview: LAUNCH_FILMS[0].preview,
+        }
+      : null,
+  },
   templates: {
     count: PROMPT_TEMPLATES.length,
     video: videoBySlug(PROMPT_TEMPLATES[0]?.examples[0]),
