@@ -180,7 +180,7 @@ export const LaunchPreview = ({
 };
 
 /** Hover or keyboard focus anywhere in the card turns its preview on. */
-const useCardActive = () => {
+export const useCardActive = () => {
   const [active, setActive] = useState(false);
   return {
     active,

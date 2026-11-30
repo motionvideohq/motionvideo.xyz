@@ -90,6 +90,8 @@ export const ROUTES = {
   MOVES: "/moves",
   MOVE: "/moves/$family/$slug",
   MOVE_FAMILY: "/moves/$family",
+  /** The motion-layer product page; noindex until it replaces the home page. */
+  PLATFORM: "/platform",
   PRO: "/pro",
   PRIVACY: "/privacy",
   REFUNDS: "/refunds",
