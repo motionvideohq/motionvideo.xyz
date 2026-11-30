@@ -75,6 +75,7 @@ export const ROUTES = {
   HOME: "/",
   JOBS: "/jobs",
   JOBS_TYPE: "/jobs/$type",
+  KIT: "/kit",
   /** Brand ingest, the first block of the Motion Kit; signed-in only. */
   KIT_BRAND: "/kit/brand",
   LAUNCH_VIDEOS: "/launch-videos",
@@ -86,6 +87,8 @@ export const ROUTES = {
   MOVES: "/moves",
   MOVE: "/moves/$family/$slug",
   MOVE_FAMILY: "/moves/$family",
+  /** The motion-layer product page; noindex until it replaces the home page. */
+  PLATFORM: "/platform",
   PRO: "/pro",
   PRIVACY: "/privacy",
   REFUNDS: "/refunds",

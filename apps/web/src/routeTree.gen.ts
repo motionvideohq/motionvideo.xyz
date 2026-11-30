@@ -50,6 +50,7 @@ import { Route as Char123LocaleChar125ListingsRouteImport } from './routes/{-$lo
 import { Route as Char123LocaleChar125MotionvideoMcpRouteImport } from './routes/{-$locale}/motionvideo-mcp'
 import { Route as Char123LocaleChar125MotionvideoSkillRouteImport } from './routes/{-$locale}/motionvideo-skill'
 import { Route as Char123LocaleChar125MovesRouteImport } from './routes/{-$locale}/moves'
+import { Route as Char123LocaleChar125PlatformRouteImport } from './routes/{-$locale}/platform'
 import { Route as Char123LocaleChar125ProRouteImport } from './routes/{-$locale}/pro'
 import { Route as Char123LocaleChar125SettingsRouteImport } from './routes/{-$locale}/settings'
 import { Route as Char123LocaleChar125ShowcaseRouteImport } from './routes/{-$locale}/showcase'
@@ -400,6 +401,12 @@ const Char123LocaleChar125MovesRoute =
   Char123LocaleChar125MovesRouteImport.update({
     id: '/moves',
     path: '/moves',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125PlatformRoute =
+  Char123LocaleChar125PlatformRouteImport.update({
+    id: '/platform',
+    path: '/platform',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
 const Char123LocaleChar125ProRoute = Char123LocaleChar125ProRouteImport.update({
@@ -1171,6 +1178,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/motionvideo-mcp': typeof Char123LocaleChar125MotionvideoMcpRoute
   '/{-$locale}/motionvideo-skill': typeof Char123LocaleChar125MotionvideoSkillRoute
   '/{-$locale}/moves': typeof Char123LocaleChar125MovesRouteWithChildren
+  '/{-$locale}/platform': typeof Char123LocaleChar125PlatformRoute
   '/{-$locale}/pro': typeof Char123LocaleChar125ProRoute
   '/{-$locale}/settings': typeof Char123LocaleChar125SettingsRoute
   '/{-$locale}/showcase': typeof Char123LocaleChar125ShowcaseRoute
@@ -1326,6 +1334,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/listings': typeof Char123LocaleChar125ListingsRoute
   '/{-$locale}/motionvideo-mcp': typeof Char123LocaleChar125MotionvideoMcpRoute
   '/{-$locale}/motionvideo-skill': typeof Char123LocaleChar125MotionvideoSkillRoute
+  '/{-$locale}/platform': typeof Char123LocaleChar125PlatformRoute
   '/{-$locale}/pro': typeof Char123LocaleChar125ProRoute
   '/{-$locale}/settings': typeof Char123LocaleChar125SettingsRoute
   '/{-$locale}/showcase': typeof Char123LocaleChar125ShowcaseRoute
@@ -1484,6 +1493,7 @@ export interface FileRoutesById {
   '/{-$locale}/motionvideo-mcp': typeof Char123LocaleChar125MotionvideoMcpRoute
   '/{-$locale}/motionvideo-skill': typeof Char123LocaleChar125MotionvideoSkillRoute
   '/{-$locale}/moves': typeof Char123LocaleChar125MovesRouteWithChildren
+  '/{-$locale}/platform': typeof Char123LocaleChar125PlatformRoute
   '/{-$locale}/pro': typeof Char123LocaleChar125ProRoute
   '/{-$locale}/settings': typeof Char123LocaleChar125SettingsRoute
   '/{-$locale}/showcase': typeof Char123LocaleChar125ShowcaseRoute
@@ -1651,6 +1661,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/motionvideo-mcp'
     | '/{-$locale}/motionvideo-skill'
     | '/{-$locale}/moves'
+    | '/{-$locale}/platform'
     | '/{-$locale}/pro'
     | '/{-$locale}/settings'
     | '/{-$locale}/showcase'
@@ -1806,6 +1817,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/listings'
     | '/{-$locale}/motionvideo-mcp'
     | '/{-$locale}/motionvideo-skill'
+    | '/{-$locale}/platform'
     | '/{-$locale}/pro'
     | '/{-$locale}/settings'
     | '/{-$locale}/showcase'
@@ -1963,6 +1975,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/motionvideo-mcp'
     | '/{-$locale}/motionvideo-skill'
     | '/{-$locale}/moves'
+    | '/{-$locale}/platform'
     | '/{-$locale}/pro'
     | '/{-$locale}/settings'
     | '/{-$locale}/showcase'
@@ -2417,6 +2430,13 @@ declare module '@tanstack/react-router' {
       path: '/moves'
       fullPath: '/{-$locale}/moves'
       preLoaderRoute: typeof Char123LocaleChar125MovesRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/platform': {
+      id: '/{-$locale}/platform'
+      path: '/platform'
+      fullPath: '/{-$locale}/platform'
+      preLoaderRoute: typeof Char123LocaleChar125PlatformRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/pro': {
@@ -3790,6 +3810,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125MotionvideoMcpRoute: typeof Char123LocaleChar125MotionvideoMcpRoute
   Char123LocaleChar125MotionvideoSkillRoute: typeof Char123LocaleChar125MotionvideoSkillRoute
   Char123LocaleChar125MovesRoute: typeof Char123LocaleChar125MovesRouteWithChildren
+  Char123LocaleChar125PlatformRoute: typeof Char123LocaleChar125PlatformRoute
   Char123LocaleChar125ProRoute: typeof Char123LocaleChar125ProRoute
   Char123LocaleChar125SettingsRoute: typeof Char123LocaleChar125SettingsRoute
   Char123LocaleChar125ShowcaseRoute: typeof Char123LocaleChar125ShowcaseRoute
@@ -3853,6 +3874,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125MotionvideoSkillRoute:
       Char123LocaleChar125MotionvideoSkillRoute,
     Char123LocaleChar125MovesRoute: Char123LocaleChar125MovesRouteWithChildren,
+    Char123LocaleChar125PlatformRoute: Char123LocaleChar125PlatformRoute,
     Char123LocaleChar125ProRoute: Char123LocaleChar125ProRoute,
     Char123LocaleChar125SettingsRoute: Char123LocaleChar125SettingsRoute,
     Char123LocaleChar125ShowcaseRoute: Char123LocaleChar125ShowcaseRoute,
