@@ -365,3 +365,42 @@ export const saveTasteToBoard = createServerFn({ method: "POST" })
     );
     return { boardId, ok: true };
   });
+
+/** A saved session as the Motion Kit's taste picker lists it. */
+export interface TasteSessionOption {
+  id: string;
+  swipes: number;
+  updatedAt: number;
+  profile: PublicTasteProfile;
+}
+
+// Enough for a picker; older sessions keep their share links.
+const MAX_LISTED_SESSIONS = 50;
+
+/** The signed-in account's sessions, newest first; empty when signed out. */
+export const listMyTasteSessions = createServerFn({ method: "GET" }).handler(
+  async (): Promise<TasteSessionOption[]> => {
+    const session = await getCurrentSession();
+    if (!session) {
+      return [];
+    }
+    const rows = await drizzle(env.DB)
+      .select({
+        id: tasteSessions.id,
+        swipes: tasteSessions.swipeCount,
+        updatedAt: tasteSessions.updatedAt,
+        profile: tasteSessions.profile,
+      })
+      .from(tasteSessions)
+      .where(eq(tasteSessions.userId, session.user.id))
+      .orderBy(desc(tasteSessions.updatedAt))
+      .limit(MAX_LISTED_SESSIONS)
+      .all();
+    return rows.map((row) => ({
+      id: row.id,
+      swipes: row.swipes,
+      updatedAt: row.updatedAt.getTime(),
+      profile: publicTasteProfile(row.profile),
+    }));
+  }
+);

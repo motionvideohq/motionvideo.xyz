@@ -64,6 +64,7 @@ export const ROUTES = {
   DOCS_PAGE: "/docs/$",
   DOCS_MCP: "/docs/mcp",
   DOCS_MOVES: "/docs/moves",
+  DOCS_MOTION_KIT: "/docs/motion-kit",
   DOCS_PLANS: "/docs/plans",
   DOCS_SKILL: "/docs/skill",
   DOCS_TEMPLATES: "/docs/templates",
@@ -75,8 +76,11 @@ export const ROUTES = {
   HOME: "/",
   JOBS: "/jobs",
   JOBS_TYPE: "/jobs/$type",
+  KIT: "/kit",
   /** Brand ingest, the first block of the Motion Kit; signed-in only. */
   KIT_BRAND: "/kit/brand",
+  /** One Motion Kit's editor: `params={{ kitId }}`; signed-in only. */
+  KIT_EDITOR: "/kit/$kitId",
   LAUNCH_VIDEOS: "/launch-videos",
   LAUNCH_VIDEO_FILM: "/launch-videos/$film",
   LAUNCH_VIDEOS_COMPOSE: "/launch-videos/compose",
@@ -135,6 +139,7 @@ export const ACCOUNT_PAGES: ReadonlySet<string> = new Set([
   ROUTES.DASHBOARD_SPONSORSHIPS_NEW,
   ROUTES.DASHBOARD_SUBMIT,
   ROUTES.KIT_BRAND,
+  ROUTES.KIT,
 ]);
 
 // Content pages with no per-request data: rendered to HTML at build time
