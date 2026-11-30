@@ -6,7 +6,7 @@ import skill from "../../content/skill.md?raw";
 
 // The free onboarding skill: a coding agent reads it to set itself up with
 // MotionVideo (MCP server, catalog, Moves, API). Not the paid motion-design
-// skill, which lives in a private repository for Pro and Business.
+// skill packs, which Pro and Business download from the dashboard.
 export const Route = createFileRoute("/skill.md")({
   server: {
     handlers: {

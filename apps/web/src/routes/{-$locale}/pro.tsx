@@ -30,7 +30,7 @@ import type { Plan, PlanBilling } from "@/constants/plans";
 import { formatPrice } from "@/constants/pricing";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
-import { SKILL } from "@/constants/skill";
+import { SKILL, SKILL_PACKS } from "@/constants/skill";
 import { AGENTS, RENDERERS } from "@/constants/stack";
 import { cn } from "@/lib/utils";
 import { planJsonLd } from "@/seo/json-ld";
@@ -50,18 +50,8 @@ interface ProSearch {
 
 const routeApi = getRouteApi("/{-$locale}/pro");
 
-// The private skill repository's skills.
-const SKILLS = [
-  "motion-video",
-  "motion-storyboard",
-  "motion-craft",
-  "motion-system",
-  "motion-review",
-  "motion-remotion",
-  "motion-hyperframes",
-  "motion-editframe",
-  "motion-fframes",
-] as const;
+// The MotionVideo pack's skills; the GTA 6 Clip Pack comes with every plan too.
+const [{ id: SKILL_PACK, skills: SKILLS }] = SKILL_PACKS;
 
 const PREVIEW_COUNT = 4;
 
@@ -317,8 +307,10 @@ const Pro = () => {
             >
               <div aria-hidden="true" className={snippetClass}>
                 <p className="truncate">
-                  <span className="text-muted-foreground select-none">$ </span>
-                  {SKILL.INSTALL_COMMAND_SSH}
+                  <span className="text-muted-foreground select-none">
+                    &gt;{" "}
+                  </span>
+                  /plugin install {SKILL_PACK}@{SKILL.MARKETPLACE}
                 </p>
                 <ul className="text-muted-foreground grid grid-cols-2 gap-x-6 gap-y-1">
                   {SKILLS.map((skill) => (

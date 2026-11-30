@@ -215,6 +215,17 @@ export default {
       pt: "Como funciona",
       ru: "Как это работает",
     }),
+    install: t({
+      en: "Install from your dashboard",
+      es: "Instalar desde tu panel",
+      fr: "Installer depuis votre tableau de bord",
+      zh: "从控制台安装",
+      ko: "대시보드에서 설치",
+      ja: "ダッシュボードからインストール",
+      de: "Im Dashboard installieren",
+      pt: "Instalar a partir do teu painel",
+      ru: "Установить из панели управления",
+    }),
     pack: t({
       en: "What’s in the pack",
       es: "Qué incluye el paquete",

@@ -25,8 +25,8 @@ const WelcomeEmail = ({ code, firstName }: WelcomeEmailProps) => (
       Thanks for buying {SITE.NAME}. Your order is confirmed.
     </Paragraph>
     <Paragraph>
-      Sign in, open the Dodo Payments customer portal from your dashboard,
-      connect your GitHub account, and accept the private repository invite.
+      Sign in and open Skills in your dashboard to download the skill pack or
+      install it in Claude Code, Codex, Cursor and other agents.
     </Paragraph>
     <Paragraph>
       Enter the code below on the page you just paid on; it expires in 10

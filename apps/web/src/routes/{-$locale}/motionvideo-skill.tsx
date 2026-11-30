@@ -141,6 +141,13 @@ const Landing = () => {
                 </li>
               ))}
             </ol>
+            <Link
+              to={ROUTES.DASHBOARD_SKILL}
+              className={`${buttonVariants({ variant: "outline", size: "lg" })} self-start`}
+            >
+              {content.install}
+              <ArrowRight aria-hidden="true" />
+            </Link>
           </section>
 
           <section id="features" className="flex scroll-mt-8 flex-col gap-6">

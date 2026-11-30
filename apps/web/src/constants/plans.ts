@@ -39,7 +39,7 @@ export interface PlanAccess {
   /** Renewal or end date (ms) for subscriptions; null for lifetime. */
   periodEnd: number | null;
   cancelAtPeriodEnd: boolean;
-  /** Owned the retired Skill Bundle: keeps skill repo access, not Pro. */
+  /** Owned the retired Skill Bundle: keeps its skill pack, not Pro. */
   legacySkill: boolean;
 }
 

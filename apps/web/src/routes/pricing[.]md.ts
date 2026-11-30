@@ -36,7 +36,7 @@ Pro and Business unlock the same things:
 
 - Every move's copy-ready prompt (${absoluteUrl(localizedPath(ROUTES.MOVES, DEFAULT_LOCALE))})
 - Every template's full prompt, with Copy and Customize (${absoluteUrl(localizedPath(ROUTES.TEMPLATES, DEFAULT_LOCALE))})
-- The Pro agent skill, installed from a private GitHub repository
+- Every agent skill pack (MotionVideo and the GTA 6 Clip Pack), downloaded from the dashboard or installed from the hosted Claude Code marketplace
 - The Pro MCP tools: \`search-moves\` and \`get-move-prompt\`
 - Every future update, including new moves and templates
 

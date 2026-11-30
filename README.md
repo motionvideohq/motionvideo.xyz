@@ -31,7 +31,7 @@
 - 🤖 **Works with any agent** — Built for Claude Code, Codex, Cursor, GitHub Copilot, and other coding agents.
 - 🛰️ **MCP server** — Search videos, pull prompts, and browse motion tools and studios from any MCP client.
 - 🎛️ **Moves** — Every named motion technique, with the parameters to tune it and a copy-ready prompt in Pro.
-- 💳 **Pro and Business** — Every move’s prompt, the full prompt templates with the customizer, the Pro agent skill, and the Pro MCP tools. Business adds seats for your team.
+- 💳 **Pro and Business** — Every move’s prompt, the full prompt templates with the customizer, every agent skill pack (downloaded from the dashboard or a hosted Claude Code marketplace), and the Pro MCP tools. Business adds seats for your team.
 - 🔖 **Bookmarks** — Save videos, tools, studios, skills, and extras, and keep your references in one place.
 - 🌍 **Localized** — English, 中文, 日本語, 한국어, Español, Français, Português, Deutsch, and Русский.
 
