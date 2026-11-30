@@ -118,6 +118,8 @@ import { Route as Char123LocaleChar125SkillsIndexRouteImport } from './routes/{-
 import { Route as Char123LocaleChar125SkillsCategoryRouteImport } from './routes/{-$locale}/skills/$category'
 import { Route as Char123LocaleChar125SponsorshipsIndexRouteImport } from './routes/{-$locale}/sponsorships/index'
 import { Route as Char123LocaleChar125SponsorshipsNewRouteImport } from './routes/{-$locale}/sponsorships/new'
+import { Route as Char123LocaleChar125TasteIndexRouteImport } from './routes/{-$locale}/taste.index'
+import { Route as Char123LocaleChar125TasteSessionIdRouteImport } from './routes/{-$locale}/taste.$sessionId'
 import { Route as Char123LocaleChar125TemplatesIndexRouteImport } from './routes/{-$locale}/templates/index'
 import { Route as Char123LocaleChar125ToolsIndexRouteImport } from './routes/{-$locale}/tools/index'
 import { Route as Char123LocaleChar125ToolsCategoryRouteImport } from './routes/{-$locale}/tools/$category'
@@ -784,6 +786,18 @@ const Char123LocaleChar125SponsorshipsNewRoute =
     path: '/sponsorships/new',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125TasteIndexRoute =
+  Char123LocaleChar125TasteIndexRouteImport.update({
+    id: '/taste/',
+    path: '/taste/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
+const Char123LocaleChar125TasteSessionIdRoute =
+  Char123LocaleChar125TasteSessionIdRouteImport.update({
+    id: '/taste/$sessionId',
+    path: '/taste/$sessionId',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 const Char123LocaleChar125TemplatesIndexRoute =
   Char123LocaleChar125TemplatesIndexRouteImport.update({
     id: '/',
@@ -1107,6 +1121,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/moves/$family': typeof Char123LocaleChar125MovesFamilyRouteWithChildren
   '/{-$locale}/skills/$category': typeof Char123LocaleChar125SkillsCategoryRoute
   '/{-$locale}/sponsorships/new': typeof Char123LocaleChar125SponsorshipsNewRoute
+  '/{-$locale}/taste/$sessionId': typeof Char123LocaleChar125TasteSessionIdRoute
   '/{-$locale}/tools/$category': typeof Char123LocaleChar125ToolsCategoryRoute
   '/api/catalog/': typeof ApiCatalogIndexRoute
   '/api/moves/': typeof ApiMovesIndexRoute
@@ -1125,6 +1140,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/moves/': typeof Char123LocaleChar125MovesIndexRoute
   '/{-$locale}/skills/': typeof Char123LocaleChar125SkillsIndexRoute
   '/{-$locale}/sponsorships/': typeof Char123LocaleChar125SponsorshipsIndexRoute
+  '/{-$locale}/taste/': typeof Char123LocaleChar125TasteIndexRoute
   '/{-$locale}/templates/': typeof Char123LocaleChar125TemplatesIndexRoute
   '/{-$locale}/tools/': typeof Char123LocaleChar125ToolsIndexRoute
   '/api/catalog/directories/search': typeof ApiCatalogDirectoriesSearchRoute
@@ -1243,6 +1259,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/launch-videos/compose': typeof Char123LocaleChar125LaunchVideosComposeRoute
   '/{-$locale}/skills/$category': typeof Char123LocaleChar125SkillsCategoryRoute
   '/{-$locale}/sponsorships/new': typeof Char123LocaleChar125SponsorshipsNewRoute
+  '/{-$locale}/taste/$sessionId': typeof Char123LocaleChar125TasteSessionIdRoute
   '/{-$locale}/tools/$category': typeof Char123LocaleChar125ToolsCategoryRoute
   '/api/catalog': typeof ApiCatalogIndexRoute
   '/api/moves': typeof ApiMovesIndexRoute
@@ -1260,6 +1277,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/moves': typeof Char123LocaleChar125MovesIndexRoute
   '/{-$locale}/skills': typeof Char123LocaleChar125SkillsIndexRoute
   '/{-$locale}/sponsorships': typeof Char123LocaleChar125SponsorshipsIndexRoute
+  '/{-$locale}/taste': typeof Char123LocaleChar125TasteIndexRoute
   '/{-$locale}/templates': typeof Char123LocaleChar125TemplatesIndexRoute
   '/{-$locale}/tools': typeof Char123LocaleChar125ToolsIndexRoute
   '/api/catalog/directories/search': typeof ApiCatalogDirectoriesSearchRoute
@@ -1388,6 +1406,7 @@ export interface FileRoutesById {
   '/{-$locale}/moves/$family': typeof Char123LocaleChar125MovesFamilyRouteWithChildren
   '/{-$locale}/skills/$category': typeof Char123LocaleChar125SkillsCategoryRoute
   '/{-$locale}/sponsorships/new': typeof Char123LocaleChar125SponsorshipsNewRoute
+  '/{-$locale}/taste/$sessionId': typeof Char123LocaleChar125TasteSessionIdRoute
   '/{-$locale}/tools/$category': typeof Char123LocaleChar125ToolsCategoryRoute
   '/api/catalog/': typeof ApiCatalogIndexRoute
   '/api/moves/': typeof ApiMovesIndexRoute
@@ -1406,6 +1425,7 @@ export interface FileRoutesById {
   '/{-$locale}/moves/': typeof Char123LocaleChar125MovesIndexRoute
   '/{-$locale}/skills/': typeof Char123LocaleChar125SkillsIndexRoute
   '/{-$locale}/sponsorships/': typeof Char123LocaleChar125SponsorshipsIndexRoute
+  '/{-$locale}/taste/': typeof Char123LocaleChar125TasteIndexRoute
   '/{-$locale}/templates/': typeof Char123LocaleChar125TemplatesIndexRoute
   '/{-$locale}/tools/': typeof Char123LocaleChar125ToolsIndexRoute
   '/api/catalog/directories_/search': typeof ApiCatalogDirectoriesSearchRoute
@@ -1538,6 +1558,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family'
     | '/{-$locale}/skills/$category'
     | '/{-$locale}/sponsorships/new'
+    | '/{-$locale}/taste/$sessionId'
     | '/{-$locale}/tools/$category'
     | '/api/catalog/'
     | '/api/moves/'
@@ -1556,6 +1577,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/'
     | '/{-$locale}/skills/'
     | '/{-$locale}/sponsorships/'
+    | '/{-$locale}/taste/'
     | '/{-$locale}/templates/'
     | '/{-$locale}/tools/'
     | '/api/catalog/directories/search'
@@ -1674,6 +1696,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/launch-videos/compose'
     | '/{-$locale}/skills/$category'
     | '/{-$locale}/sponsorships/new'
+    | '/{-$locale}/taste/$sessionId'
     | '/{-$locale}/tools/$category'
     | '/api/catalog'
     | '/api/moves'
@@ -1691,6 +1714,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves'
     | '/{-$locale}/skills'
     | '/{-$locale}/sponsorships'
+    | '/{-$locale}/taste'
     | '/{-$locale}/templates'
     | '/{-$locale}/tools'
     | '/api/catalog/directories/search'
@@ -1818,6 +1842,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family'
     | '/{-$locale}/skills/$category'
     | '/{-$locale}/sponsorships/new'
+    | '/{-$locale}/taste/$sessionId'
     | '/{-$locale}/tools/$category'
     | '/api/catalog/'
     | '/api/moves/'
@@ -1836,6 +1861,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/'
     | '/{-$locale}/skills/'
     | '/{-$locale}/sponsorships/'
+    | '/{-$locale}/taste/'
     | '/{-$locale}/templates/'
     | '/{-$locale}/tools/'
     | '/api/catalog/directories_/search'
@@ -2677,6 +2703,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125SponsorshipsNewRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
+    '/{-$locale}/taste/': {
+      id: '/{-$locale}/taste/'
+      path: '/taste'
+      fullPath: '/{-$locale}/taste/'
+      preLoaderRoute: typeof Char123LocaleChar125TasteIndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
+    '/{-$locale}/taste/$sessionId': {
+      id: '/{-$locale}/taste/$sessionId'
+      path: '/taste/$sessionId'
+      fullPath: '/{-$locale}/taste/$sessionId'
+      preLoaderRoute: typeof Char123LocaleChar125TasteSessionIdRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
     '/{-$locale}/templates/': {
       id: '/{-$locale}/templates/'
       path: '/'
@@ -3425,11 +3465,13 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125JobsTypeRoute: typeof Char123LocaleChar125JobsTypeRoute
   Char123LocaleChar125JobsPostRoute: typeof Char123LocaleChar125JobsPostRoute
   Char123LocaleChar125SponsorshipsNewRoute: typeof Char123LocaleChar125SponsorshipsNewRoute
+  Char123LocaleChar125TasteSessionIdRoute: typeof Char123LocaleChar125TasteSessionIdRoute
   Char123LocaleChar125BlogIndexRoute: typeof Char123LocaleChar125BlogIndexRoute
   Char123LocaleChar125CreatorsIndexRoute: typeof Char123LocaleChar125CreatorsIndexRoute
   Char123LocaleChar125DocsIndexRoute: typeof Char123LocaleChar125DocsIndexRoute
   Char123LocaleChar125JobsIndexRoute: typeof Char123LocaleChar125JobsIndexRoute
   Char123LocaleChar125SponsorshipsIndexRoute: typeof Char123LocaleChar125SponsorshipsIndexRoute
+  Char123LocaleChar125TasteIndexRoute: typeof Char123LocaleChar125TasteIndexRoute
   Char123LocaleChar125BlogCategoryTagRoute: typeof Char123LocaleChar125BlogCategoryTagRoute
 }
 
@@ -3483,6 +3525,8 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125JobsPostRoute: Char123LocaleChar125JobsPostRoute,
     Char123LocaleChar125SponsorshipsNewRoute:
       Char123LocaleChar125SponsorshipsNewRoute,
+    Char123LocaleChar125TasteSessionIdRoute:
+      Char123LocaleChar125TasteSessionIdRoute,
     Char123LocaleChar125BlogIndexRoute: Char123LocaleChar125BlogIndexRoute,
     Char123LocaleChar125CreatorsIndexRoute:
       Char123LocaleChar125CreatorsIndexRoute,
@@ -3490,6 +3534,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125JobsIndexRoute: Char123LocaleChar125JobsIndexRoute,
     Char123LocaleChar125SponsorshipsIndexRoute:
       Char123LocaleChar125SponsorshipsIndexRoute,
+    Char123LocaleChar125TasteIndexRoute: Char123LocaleChar125TasteIndexRoute,
     Char123LocaleChar125BlogCategoryTagRoute:
       Char123LocaleChar125BlogCategoryTagRoute,
   }
