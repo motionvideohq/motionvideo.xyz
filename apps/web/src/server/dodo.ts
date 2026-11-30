@@ -204,8 +204,8 @@ const customersFor = async (email: string) => {
   );
 };
 
-// The retired Skill Bundle: no longer sold, but its buyers keep their skill
-// repository access (Dodo's GitHub entitlement) and are told apart by it.
+// The retired Skill Bundle: no longer sold, but its buyers keep its skill pack
+// (src/server/skills-access.ts) and are told apart by their payment for it.
 const hasPaidSkill = async (customerId: string): Promise<boolean> => {
   // Without a product ID the filter would match every payment.
   if (!env.DODO_PRODUCT_SKILL) {
@@ -389,8 +389,7 @@ export const planPortalUrl = async (
 };
 
 /**
- * The portal for a retired Skill Bundle buyer (receipts, the GitHub
- * connection for the repository invite), found by email.
+ * The portal for a retired Skill Bundle buyer (receipts), found by email.
  */
 export const legacySkillPortalUrl = async (
   email: string,

@@ -6,15 +6,15 @@ export default {
   content: {
     steps: [
       t({
-        en: "Accept the GitHub invite and copy the skills folder into your project",
-        es: "Acepta la invitación de GitHub y copia la carpeta de habilidades en tu proyecto",
-        fr: "Acceptez l’invitation GitHub et copiez le dossier de compétences dans votre projet",
-        zh: "接受 GitHub 邀请，并将 skills 文件夹复制到你的项目中",
-        ko: "GitHub 초대를 수락하고 skills 폴더를 프로젝트에 복사하세요",
-        ja: "GitHubの招待を承認し、skillsフォルダをプロジェクトにコピーします",
-        de: "Nimm die GitHub-Einladung an und kopiere den Skills-Ordner in dein Projekt",
-        pt: "Aceita o convite do GitHub e copia a pasta das skills para o teu projeto",
-        ru: "Примите приглашение на GitHub и скопируйте папку со скиллами в свой проект",
+        en: "Download the skill packs from your dashboard, or add the MotionVideo marketplace to Claude Code",
+        es: "Descarga los packs de skills desde tu panel o añade el marketplace de MotionVideo a Claude Code",
+        fr: "Téléchargez les packs de skills depuis votre tableau de bord, ou ajoutez le marketplace MotionVideo à Claude Code",
+        zh: "从控制台下载技能包，或把 MotionVideo 插件市场添加到 Claude Code",
+        ko: "대시보드에서 스킬 팩을 내려받거나 Claude Code에 MotionVideo 마켓플레이스를 추가하세요",
+        ja: "ダッシュボードからスキルパックをダウンロードするか、Claude CodeにMotionVideoのマーケットプレイスを追加します",
+        de: "Lade die Skill-Packs aus deinem Dashboard herunter oder füge Claude Code den MotionVideo-Marketplace hinzu",
+        pt: "Descarrega os packs de skills a partir do teu painel ou adiciona o marketplace do MotionVideo ao Claude Code",
+        ru: "Скачайте наборы скиллов в панели управления или добавьте маркетплейс MotionVideo в Claude Code",
       }),
       t({
         en: "Describe the piece, like “a 20s intro reel: name reveal, three project cards, calm exit”",

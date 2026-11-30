@@ -8,7 +8,6 @@ import type { FormEvent } from "react";
 import { useIntlayer, useLocale } from "react-intlayer";
 import { z } from "zod";
 
-import { CopyIcon } from "@/components/copy-icon";
 import { LocalizedLink as Link } from "@/components/localized-link";
 import { AccountPageHeader, PageMain } from "@/components/page";
 import { Badge } from "@/components/ui/badge";
@@ -23,8 +22,6 @@ import {
 import { Input } from "@/components/ui/input";
 import type { PlanAccess } from "@/constants/plans";
 import { ROUTES } from "@/constants/routes";
-import { SKILL } from "@/constants/skill";
-import { useTransientStatus } from "@/hooks/use-transient-status";
 import { localizedRedirect } from "@/lib/localized-redirect";
 import { Button, buttonVariants } from "@/registry/ui/button";
 import { createMetadata } from "@/seo/metadata";
@@ -228,60 +225,25 @@ const McpCard = () => {
 };
 
 /**
- * The agent skill, part of the plan: the private repository is granted
- * through Dodo's portal (connect GitHub there), then installed with the
- * command below. Also shown to Skill Bundle buyers, who keep the repository.
+ * The skill packs, part of every plan (Business seats included) and of the
+ * retired Skill Bundle: downloads, tokens and install steps live on the
+ * Skills page.
  */
-const SkillCard = () => {
+const SkillsCard = () => {
   const content = useIntlayer("dashboard-page");
-  const [status, flash] = useTransientStatus<"idle" | "copied">("idle");
-  const copied = status === "copied";
-  const label = copied ? content.copied.value : content.copy.value;
   return (
     <Card size="lg">
       <CardHeader>
-        <CardTitle>{content.install}</CardTitle>
-        <CardDescription>{content.installIntro}</CardDescription>
+        <CardTitle>{content.skillsTitle}</CardTitle>
+        <CardDescription>{content.skillsBody}</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col gap-6">
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium">{content.commandLabel}</span>
-          <div className="bg-muted/50 flex items-center gap-2 rounded-xl p-2 pl-4">
-            <code className="min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap">
-              {SKILL.INSTALL_COMMAND}
-            </code>
-            <Button
-              aria-label={label}
-              size="sm"
-              variant="outline"
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(SKILL.INSTALL_COMMAND);
-                  flash("copied");
-                } catch {
-                  // Clipboard access can be denied; the command stays selectable.
-                }
-              }}
-            >
-              <CopyIcon copied={copied} />
-              {label}
-            </Button>
-          </div>
-          <p className="text-muted-foreground text-xs text-pretty">
-            {content.globalNote}
-          </p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <span className="text-sm font-medium">{content.steps}</span>
-          <ol className="text-muted-foreground flex list-decimal flex-col gap-1.5 pl-4 text-sm">
-            <li>{content.stepPortal}</li>
-            <li>{content.stepInvite}</li>
-            <li>{content.stepPrompt}</li>
-          </ol>
-        </div>
-      </CardContent>
       <CardFooter>
-        <PortalButton />
+        <Link
+          to={ROUTES.DASHBOARD_SKILL}
+          className={buttonVariants({ size: "lg", variant: "outline" })}
+        >
+          {content.skillsOpen}
+        </Link>
       </CardFooter>
     </Card>
   );
@@ -321,9 +283,7 @@ const Billing = () => {
       )}
       {seats && <SeatsCard seats={seats} />}
       {access.plan && <McpCard />}
-      {/* The repository is granted to whoever paid (Dodo's customer): plan
-          owners and Skill Bundle buyers, not seat holders. */}
-      {(access.role === "owner" || access.legacySkill) && <SkillCard />}
+      {(access.plan || access.legacySkill) && <SkillsCard />}
     </PageMain>
   );
 };

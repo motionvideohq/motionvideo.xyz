@@ -14,6 +14,7 @@ export default defineConfig({
     "./src/server/db/plan-schema.ts",
     "./src/server/db/brand-schema.ts",
     "./src/server/db/taste-schema.ts",
+    "./src/server/db/token-schema.ts",
   ],
   out: "./drizzle",
 });

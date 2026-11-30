@@ -150,7 +150,7 @@ Without a strong signal, it picks Remotion for product films in web codebases an
 
 ## Get access
 
-The skill pack comes with Pro and Business. It lives in a private GitHub repository, and Dodo Payments invites you to it for as long as your plan is active.
+The skill pack comes with Pro and Business, and so does the GTA 6 Clip Pack, which adds GTA-style overlays to gameplay clips. Every plan gets every pack, including monthly, annual and lifetime plans and every Business seat, for as long as the plan is active.
 
 <Steps>
 <Step>
@@ -162,16 +162,9 @@ Subscribe to Pro or Business on the [pricing page](/pro).
 </Step>
 <Step>
 
-### Connect GitHub
+### Open Skills
 
-Open [Plan and billing in your dashboard](/dashboard/billing), go to the Dodo Payments customer portal and connect your GitHub account.
-
-</Step>
-<Step>
-
-### Accept the invite
-
-Accept the private repository invite that arrives by email.
+Open [Skills in your dashboard](/dashboard/skill). It has a download button for each pack and the install steps for each agent.
 
 </Step>
 <Step>
@@ -185,46 +178,90 @@ Install the skills with one of the methods below, then ask your agent for a vide
 
 ## Install
 
-Accept the GitHub invite first, so your git credentials can read the repository. The skills CLI (`npx skills`) installs into Claude Code, Codex, Cursor, Gemini CLI, opencode and other agents.
+Each pack is a zip with `LICENSE.md` and a `skills/` folder. Keep a pack's skills together, because they refer to each other by name. Claude Code installs the packs from the MotionVideo marketplace; other agents download them with a personal access token.
 
-<Tabs items={["Project level", "User level", "Choose interactively", "By hand"]}>
-<Tab value="Project level">
+### Create an access token
 
-Run this from your project to install every skill there, for Claude Code. It's the command shown in your dashboard. Cloud agent sessions should use it as shown.
+The Claude Code marketplace and command-line downloads use a personal access token instead of your sign-in. Create one under **Access tokens** in [Skills](/dashboard/skill) and copy it: it starts with `mvt_` and is shown only once. Treat it like a password. Revoke it there if it leaks, and create a new one.
 
-```bash title="Terminal"
-npx skills add https://github.com/motionvideohq/motionvideo-skill.git --skill '*' -a claude-code -y
+<Tabs items={["Claude Code", "Claude.ai", "Codex", "Cursor", "Other agents"]}>
+<Tab value="Claude Code">
+
+Add the MotionVideo marketplace to your user settings, `~/.claude/settings.json`, with your token in its `headers`. User settings keep the token out of your projects:
+
+```json title="~/.claude/settings.json"
+{
+  "extraKnownMarketplaces": {
+    "motionvideo": {
+      "source": {
+        "source": "url",
+        "url": "https://motionvideo.xyz/api/pro/claude/marketplace.json",
+        "headers": { "Authorization": "Bearer <token>" }
+      }
+    }
+  }
+}
 ```
 
-</Tab>
-<Tab value="User level">
+Then install the packs in a Claude Code session:
 
-Add `-g` to install the skills for your user, so every local agent session sees them in every project:
-
-```bash title="Terminal"
-npx skills add git@github.com:motionvideohq/motionvideo-skill.git --skill '*' -a claude-code -g -y
+```text title="Claude Code"
+/plugin install motion@motionvideo
+/plugin install gta@motionvideo
 ```
 
-Install at the user level when you work in a public repository, so the skill files stay out of it.
+Claude Code sends the header with the catalog request and with each pack's download, which comes from the same origin. Each pack is pinned by its sha256, so a changed download is refused.
 
 </Tab>
-<Tab value="Choose interactively">
+<Tab value="Claude.ai">
 
-Choose the agents and skills in prompts:
+Claude.ai and the Claude desktop app take one skill per zip. In [Skills](/dashboard/skill), open the **Claude.ai** tab and download each skill of a pack. Then upload them in Claude under **Customize › Skills**, with code execution turned on. Upload every skill of the pack, because they call each other by name.
+
+</Tab>
+<Tab value="Codex">
+
+Codex loads user skills from `~/.agents/skills`. Download every pack and unzip its skills there:
 
 ```bash title="Terminal"
-npx skills add git@github.com:motionvideohq/motionvideo-skill.git
+export MOTIONVIDEO_TOKEN="<token>"
+for pack in motion gta; do
+  curl -fsSL -H "Authorization: Bearer $MOTIONVIDEO_TOKEN" -o "/tmp/motionvideo-$pack.zip" "https://motionvideo.xyz/api/pro/skills/$pack.zip"
+  unzip -oq "/tmp/motionvideo-$pack.zip" 'skills/*' -d ~/.agents
+done
 ```
 
-</Tab>
-<Tab value="By hand">
+For one project only, unzip into the project instead (`-d .agents`, which gives `.agents/skills/`).
 
-Copy the folders inside `skills/` into your agent's skills directory. For Claude Code, that's `.claude/skills/` in a project or `~/.claude/skills/` for your user. Keep them together, because the skills refer to each other by name.
+</Tab>
+<Tab value="Cursor">
+
+Cursor loads user skills from `~/.cursor/skills` (and also reads `~/.agents/skills`). Download every pack and unzip its skills there:
+
+```bash title="Terminal"
+export MOTIONVIDEO_TOKEN="<token>"
+for pack in motion gta; do
+  curl -fsSL -H "Authorization: Bearer $MOTIONVIDEO_TOKEN" -o "/tmp/motionvideo-$pack.zip" "https://motionvideo.xyz/api/pro/skills/$pack.zip"
+  unzip -oq "/tmp/motionvideo-$pack.zip" 'skills/*' -d ~/.cursor
+done
+```
+
+For one project only, unzip into the project instead (`-d .cursor`).
+
+</Tab>
+<Tab value="Other agents">
+
+Unzip the `skills/` folder into the folder your agent loads skills from. opencode reads `~/.config/opencode/skills` and `~/.agents/skills`; Gemini CLI, GitHub Copilot, Amp and most other agents that load `SKILL.md` files read `~/.agents/skills` or their own folder. The command above with `-d ~/.agents` covers most of them.
+
+To see what your plan includes, with each pack's version, sha256 and download URL:
+
+```bash title="Terminal"
+curl -fsSL -H "Authorization: Bearer $MOTIONVIDEO_TOKEN" https://motionvideo.xyz/api/pro/skills
+```
 
 </Tab>
 </Tabs>
 
-The examples use both the HTTPS and the SSH address of the repository. Use the one your git credentials work with.
+You can also download each pack's zip from [Skills](/dashboard/skill) while signed in and unzip it by hand.
 
 <Callout type="warn" title="Don't publish the files">
   The pack's license doesn't allow publishing its files. In a public repository,
@@ -233,15 +270,9 @@ The examples use both the HTTPS and the SSH address of the repository. Use the o
 
 ## Update
 
-To get new versions, run:
+In Claude Code, run `/plugin marketplace update motionvideo`, or turn on auto-update for the marketplace under **Marketplaces** in `/plugin`. For other agents, run the download command again: it replaces the old files.
 
-```bash title="Terminal"
-npx skills update
-```
-
-You can also run the install command again. If you installed by hand, copy the new `skills/` folders over the old ones.
-
-Each release is tagged `motionvideo-skill@<version>`, with notes on the repository's Releases page and in `CHANGELOG.md`. Every skill's version matches the pack version:
+A pack's version is the short id of the release it was built from, shown next to each pack in [Skills](/dashboard/skill). Each skill also records the pack's version in its `metadata.version`:
 
 - **Major:** changes how existing projects work.
 - **Minor:** adds skills, starters or features.
@@ -373,14 +404,14 @@ You may not:
 
 - Share the pack, or any part of it, with people who don't have access, for free or for money.
 - Publish its files, for example in a public repository, package, template gallery, marketplace or course.
-- Share your repository access or invitation, or work around the purchase check.
+- Share your access tokens or sign-in, or work around the plan check.
 - Use it to build and sell a competing skill pack, template pack or course.
 
-Renderers, their dependencies and ffmpeg aren't included in the pack. Some need a paid license for some uses, for example a Remotion company license. The full terms are in `LICENSE.md` in the repository and in the [terms of sale](/terms).
+Renderers, their dependencies and ffmpeg aren't included in the pack. Some need a paid license for some uses, for example a Remotion company license. The full terms are in `LICENSE.md` in each pack's zip and in the [terms of sale](/terms).
 
 ## Bought the Skill Bundle?
 
-The one-time Skill Bundle is no longer sold. If you bought it, you keep your skill repository access with no subscription, under the terms you bought it with. Install the same way. The customer portal in your dashboard still has your receipts and the GitHub connection for the repository invite.
+The one-time Skill Bundle is no longer sold. If you bought it, you keep the MotionVideo skill pack with no subscription, under the terms you bought it with. Sign in with the email you paid with, open [Skills](/dashboard/skill) and install it the same way. The customer portal in your dashboard still has your receipts.
 
 The Skill Bundle doesn't include Pro. Pro adds the full Moves library with every prompt, plus the Pro MCP tools as they roll out. See [plans](/pro).
 

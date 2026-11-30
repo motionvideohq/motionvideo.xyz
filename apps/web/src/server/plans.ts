@@ -193,7 +193,7 @@ export const liveSeatRow = async (user: { id: string; email: string }) => {
 /**
  * What an account can use: its own live plan, else a seat on a live Business
  * plan, else nothing. `legacySkill` marks buyers of the retired Skill Bundle,
- * who keep the skill repository but not Pro.
+ * who keep its skill pack but not Pro.
  */
 export const planAccessFor = async (user: {
   id: string;

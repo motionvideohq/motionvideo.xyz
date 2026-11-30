@@ -1,5 +1,5 @@
-// Idempotent Dodo Payments setup for MotionVideo: brand, products, GitHub
-// repository entitlement, sale discount codes, and webhook endpoint.
+// Idempotent Dodo Payments setup for MotionVideo: brand, products, sale
+// discount codes, and webhook endpoint.
 // Re-running finds what already exists by name, code or URL and only creates
 // the rest (and replaces a product whose price changed).
 //
@@ -24,7 +24,6 @@ const ENV_FILE = ".env";
 const CONFIG_FILE = "cloudflare.config.ts";
 const SITE_URL = "https://motionvideo.xyz";
 const LIVE_WEBHOOK_URL = `${SITE_URL}/api/webhook/dodo`;
-const GITHUB_REPO = "motionvideohq/motionvideo-skill";
 
 const BRAND = {
   description:
@@ -34,8 +33,6 @@ const BRAND = {
   support_email: "hello@motionvideo.xyz",
   url: SITE_URL,
 };
-
-const ENTITLEMENT_NAME = "MotionVideo Skill repository";
 
 // A renewing subscription billed every `interval`. The subscription period is
 // longer than any billing cycle so it renews until cancelled. `ppp`: Dodo's
@@ -64,13 +61,13 @@ const oneTimePrice = (cents, { ppp = false } = {}) => ({
 });
 
 const PRO_SUMMARY =
-  "MotionVideo Pro: the full Moves library of motion techniques with copy-ready prompts, every prompt template (full prompts and the template customizer), the Pro agent skill (read-only access to a private GitHub repository), the Pro tools of the MotionVideo MCP server (sign in with your account), every future update, and a commercial license.";
+  "MotionVideo Pro: the full Moves library of motion techniques with copy-ready prompts, every prompt template (full prompts and the template customizer), every agent skill pack (downloaded from the MotionVideo dashboard), the Pro tools of the MotionVideo MCP server (sign in with your account), every future update, and a commercial license.";
 const BUSINESS_SUMMARY = `MotionVideo Business: everything in MotionVideo Pro for a team of 3 seats (the buyer plus 2 invited members), with a commercial license.`;
 
 const PRODUCTS = [
   // Retired: the one-time Skill Bundle is no longer sold. Its ID is kept
-  // (looked up, never created or repriced) because its buyers keep their
-  // repository access and are recognized by their payments for it.
+  // (looked up, never created or repriced) because its buyers keep its skill
+  // pack and are recognized by their payments for it.
   {
     envKey: "DODO_PRODUCT_SKILL",
     name: "MotionVideo Skill Bundle",
@@ -156,9 +153,6 @@ const WEBHOOK_EVENTS = [
   "subscription.failed",
   "subscription.plan_changed",
   "subscription.updated",
-  "entitlement_grant.delivered",
-  "entitlement_grant.failed",
-  "entitlement_grant.revoked",
 ];
 
 const args = process.argv.slice(2);
@@ -334,73 +328,30 @@ const syncOffer = async (offer) => {
 };
 await Promise.all(upcomingOffers(Date.now()).map(syncOffer));
 
-// Adds an entitlement to each product, keeping the ones it already has. Each
-// product's entitlement list is read and rewritten independently.
-const attachEntitlement = (label, entitlement, products) =>
-  Promise.all(
-    products.map(async ({ envKey, name }) => {
-      const productId = productIds[envKey];
-      const product = await dodo.products.retrieve(productId);
-      const attached = (product.entitlements ?? []).map((item) => item.id);
-      if (attached.includes(entitlement)) {
-        log(`${label.padEnd(9)} attached to ${name}`);
-        return;
-      }
-      await dodo.products.update(productId, {
-        entitlements: [...attached, entitlement].map((id) => ({
-          entitlement_id: id,
-        })),
-      });
-      log(`${label.padEnd(9)} attached to ${name} (now)`);
-    })
-  );
-
-// Every Pro and Business product.
+// Skill packs are delivered from the dashboard (/dashboard/skill), not by
+// Dodo's GitHub repository entitlement. Plan products that still carry one
+// get it detached, so new purchases send no repository invite. The retired
+// Skill Bundle is left as it is: it is no longer sold.
 const PLAN_PRODUCTS = PRODUCTS.filter(
   (product) =>
     productIds[product.envKey] &&
     /^DODO_PRODUCT_(?<plan>PRO|BUSINESS)_/u.test(product.envKey)
 );
-const entitlements = await collect(dodo.entitlements.list());
-
-// GitHub repository access (the Pro agent skill) for every Pro and Business
-// product, and for the retired bundle so its buyers keep theirs. Requires the
-// Dodo Payments GitHub App on the motionvideohq organization, which is a
-// dashboard OAuth step.
-const GITHUB_PRODUCTS = [
-  ...PRODUCTS.filter(
-    (product) => product.retired && productIds[product.envKey]
-  ),
-  ...PLAN_PRODUCTS,
-];
-let entitlementId = null;
-try {
-  let entitlement = entitlements.find(
-    (item) =>
-      item.integration_type === "github" && item.name === ENTITLEMENT_NAME
-  );
-  if (entitlement) {
-    log(`github    found    ${entitlement.id}`);
-  } else {
-    entitlement = await dodo.entitlements.create({
-      integration_config: { permission: "pull", target_id: GITHUB_REPO },
-      integration_type: "github",
-      name: ENTITLEMENT_NAME,
+await Promise.all(
+  PLAN_PRODUCTS.map(async ({ envKey, name }) => {
+    const productId = productIds[envKey];
+    const product = await dodo.products.retrieve(productId);
+    const attached = product.entitlements ?? [];
+    const kept = attached.filter((item) => item.integration_type !== "github");
+    if (kept.length === attached.length) {
+      return;
+    }
+    await dodo.products.update(productId, {
+      entitlements: kept.map((item) => ({ entitlement_id: item.id })),
     });
-    log(`github    created  ${entitlement.id}`);
-  }
-  entitlementId = entitlement.id;
-  await attachEntitlement("github", entitlementId, GITHUB_PRODUCTS);
-} catch (error) {
-  log(`github    skipped  ${error.status ?? ""} ${error.message}`);
-  log(
-    `          Dashboard (${environment}): Entitlements → + → GitHub Access → Connect GitHub,\n` +
-      `          install the app on motionvideohq, pick ${GITHUB_REPO} with "pull",\n` +
-      `          name it "${ENTITLEMENT_NAME}", then attach it to every MotionVideo Pro\n` +
-      "          and Business product and the retired MotionVideo Skill Bundle\n" +
-      "          (or re-run this script once GitHub is connected)."
-  );
-}
+    log(`github    detached from ${name}`);
+  })
+);
 
 // Webhook endpoint. Endpoints are business-wide, so this one also receives
 // events for other brands; the route only acknowledges verified deliveries.
@@ -483,7 +434,6 @@ log(`  brand        ${brandId}`);
 for (const [key, value] of Object.entries(ids)) {
   log(`  ${key.padEnd(30)} ${value}`);
 }
-log(`  github entitlement             ${entitlementId ?? "not created"}`);
 log(`  webhook endpoint               ${webhookId ?? "not created"}`);
 
 if (live) {

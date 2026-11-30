@@ -1,0 +1,29 @@
+{
+  "packs": [
+    {
+      "pack": "gta",
+      "skills": [
+        "gta-captions",
+        "gta-cards",
+        "gta-clip",
+        "gta-hud",
+        "gta-impact",
+        "gta-wanted"
+      ]
+    },
+    {
+      "pack": "motion",
+      "skills": [
+        "motion-craft",
+        "motion-editframe",
+        "motion-fframes",
+        "motion-hyperframes",
+        "motion-remotion",
+        "motion-review",
+        "motion-storyboard",
+        "motion-system",
+        "motion-video"
+      ]
+    }
+  ]
+}
