@@ -43,7 +43,7 @@ export const galleryDestination = (scope: GalleryScope | undefined) => {
       return { to: ROUTES.CREATOR, params: { creator: scope.creator } };
     }
     default: {
-      return { to: ROUTES.HOME };
+      return { to: ROUTES.GALLERY };
     }
   }
 };

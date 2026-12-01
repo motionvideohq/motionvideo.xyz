@@ -23,7 +23,9 @@ const body = (docsPages: DocsPage[]) => `# ${SITE.NAME}
 
 ## Pages
 
-- [Gallery](${pageUrl(ROUTES.HOME)}): Motion videos grouped by category (product UI, kinetic type, charts, diagrams…), each with the prompt and skill behind it.
+- [Home](${pageUrl(ROUTES.HOME)}): The motion layer for AI agents: set your brand and motion taste once as a Motion Kit, and the launch, feature and changelog videos your agent makes follow it.
+- [Taste](${pageUrl(ROUTES.TASTE)}): A swipe session over gallery videos that builds a shareable Taste Profile.
+- [Gallery](${pageUrl(ROUTES.GALLERY)}): Motion videos grouped by category (product UI, kinetic type, charts, diagrams…), each with the prompt and skill behind it.
 - [Quickstart](${pageUrl(ROUTES.DOCS)}): How to use ${SITE.NAME} with a coding agent: the MCP server, the gallery prompts, Moves, plans, and the public API.
 - [skill.md](${absoluteUrl(ROUTES.SKILL_MD)}): A skill a coding agent can read to set itself up with ${SITE.NAME}.
 - [MotionVideo MCP](${pageUrl(ROUTES.MOTIONVIDEO_MCP)}): The free MCP server: search the gallery and pull prompts from Claude, ChatGPT, Cursor and other MCP clients. Setup reference: ${pageUrl(ROUTES.DOCS_MCP)}

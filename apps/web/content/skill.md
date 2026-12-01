@@ -5,7 +5,7 @@ description: Use when the user wants motion video ideas, references or prompts f
 
 # MotionVideo
 
-[motionvideo.xyz](https://motionvideo.xyz) is a gallery of motion videos made by AI agents, each shown with the prompt behind it. It also has Moves (named motion design techniques), directories of motion tools and studios, an MCP server and a public read-only API. The gallery and its prompts are free.
+[motionvideo.xyz](https://motionvideo.xyz) is the motion layer for AI agents: a team sets its brand and motion taste once as a Motion Kit, and agents make launch, feature and changelog videos that follow it. Its [gallery](https://motionvideo.xyz/gallery) collects motion videos made by AI agents, each shown with the prompt behind it. It also has Moves (named motion design techniques), directories of motion tools and studios, an MCP server and a public read-only API. The gallery and its prompts are free.
 
 ## 1. Connect the MCP server
 

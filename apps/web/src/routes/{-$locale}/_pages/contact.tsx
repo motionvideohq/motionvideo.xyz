@@ -35,9 +35,19 @@ import { sendContactMessage } from "@/server/functions";
 const inlineLink = "text-foreground underline underline-offset-4";
 
 // Links into the form preset it, e.g. the "Contact us" line under a video:
-// `?inquiry=removal&ref=<page URL>`.
+// `?inquiry=removal&ref=<page URL>`, or `?inquiry=partnership`.
+const INQUIRY_PRESETS = {
+  partnership: "Partnership",
+  removal: "Removal or credit",
+} as const satisfies Record<string, ContactInput["inquiry"]>;
+
+type InquiryPreset = keyof typeof INQUIRY_PRESETS;
+
+const isInquiryPreset = (value: unknown): value is InquiryPreset =>
+  typeof value === "string" && Object.hasOwn(INQUIRY_PRESETS, value);
+
 interface ContactSearch {
-  inquiry?: "removal";
+  inquiry?: InquiryPreset;
   ref?: string;
 }
 
@@ -62,8 +72,8 @@ const Contact = () => {
   const [picked, setPicked] = useState<ContactInput["inquiry"] | null>(null);
   const inquiry =
     picked ??
-    (hydrated && search.inquiry === "removal"
-      ? "Removal or credit"
+    (hydrated && search.inquiry
+      ? INQUIRY_PRESETS[search.inquiry]
       : INQUIRY_TYPES[0]);
 
   // The page the link came from goes into the subject and message.
@@ -273,7 +283,7 @@ const Contact = () => {
 export const Route = createFileRoute("/{-$locale}/_pages/contact")({
   component: Contact,
   validateSearch: (search): ContactSearch => ({
-    inquiry: search.inquiry === "removal" ? "removal" : undefined,
+    inquiry: isInquiryPreset(search.inquiry) ? search.inquiry : undefined,
     ref: publicUrlSchema.safeParse(search.ref).data,
   }),
   head: ({ params }) => ({

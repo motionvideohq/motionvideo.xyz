@@ -203,24 +203,29 @@ const ExternalLink = ({
 );
 
 /**
- * The brand column, then the link groups. Product, AI and Resources mirror
- * the header's menus (same labels, same order); Product and AI share a
- * column. Crawlers find every other page through the sitemap. On phones the
- * brand sits on top and the columns pair up.
+ * The brand column, then the link groups. Product and Library follow the
+ * header's menus (same labels) and share a column; Product adds the
+ * comparisons. Resources keeps the site's own pages. Crawlers find every
+ * other page through the sitemap. On phones the brand sits on top and the
+ * columns pair up.
  */
 export const SiteFooter = () => {
   const content = useIntlayer("site-footer");
   const nav = useIntlayer("site-header");
   const product = [
+    [ROUTES.KIT, nav.kit],
+    [ROUTES.TASTE, nav.taste],
+    [ROUTES.MOTIONVIDEO_MCP, nav.mcp],
+    [ROUTES.MOTIONVIDEO_SKILL, nav.skill],
+    [ROUTES.COMPARE, nav.compare],
+  ] as const;
+  const library = [
+    [ROUTES.GALLERY, nav.gallery],
     [ROUTES.MOVES, nav.moves],
     ...(LAUNCH_VIDEOS_LIVE
       ? ([[ROUTES.LAUNCH_VIDEOS, nav.launchVideos]] as const)
       : []),
     [ROUTES.TEMPLATES, nav.templates],
-  ] as const;
-  const ai = [
-    [ROUTES.MOTIONVIDEO_MCP, nav.mcp],
-    [ROUTES.MOTIONVIDEO_SKILL, nav.skill],
   ] as const;
   const resources = [
     [ROUTES.ABOUT, nav.about],
@@ -269,7 +274,7 @@ export const SiteFooter = () => {
         >
           <div className="flex flex-col gap-10">
             <LinkGroup heading={nav.product}>{links(product)}</LinkGroup>
-            <LinkGroup heading={nav.ai}>{links(ai)}</LinkGroup>
+            <LinkGroup heading={nav.library}>{links(library)}</LinkGroup>
           </div>
           <LinkGroup heading={nav.resources}>{links(resources)}</LinkGroup>
           <LinkGroup heading={content.legal}>{links(legal)}</LinkGroup>

@@ -1,3 +1,4 @@
+import { ArrowSwapHorizontal } from "reicon-react/icons/ArrowSwapHorizontal";
 import { Bezier } from "reicon-react/icons/Bezier";
 import { Bookmark } from "reicon-react/icons/Bookmark";
 import { BookOpen } from "reicon-react/icons/BookOpen";
@@ -6,12 +7,14 @@ import { Brush } from "reicon-react/icons/Brush";
 import { Card2 } from "reicon-react/icons/Card2";
 import { Clapperboard } from "reicon-react/icons/Clapperboard";
 import { Code } from "reicon-react/icons/Code";
+import { ColorSwatch } from "reicon-react/icons/ColorSwatch";
 import { Database } from "reicon-react/icons/Database";
 import { Designtools } from "reicon-react/icons/Designtools";
 import { Docs } from "reicon-react/icons/Docs";
 import { DocumentText } from "reicon-react/icons/DocumentText";
 import { Envelope } from "reicon-react/icons/Envelope";
 import { HandHeart } from "reicon-react/icons/HandHeart";
+import { Heart } from "reicon-react/icons/Heart";
 import { Hierarchy } from "reicon-react/icons/Hierarchy";
 import { History } from "reicon-react/icons/History";
 import { Layout } from "reicon-react/icons/Layout";
@@ -31,7 +34,7 @@ import { VideoLib } from "reicon-react/icons/VideoLib";
 
 /**
  * The one icon for each section and page, wherever it's listed: the header's
- * Explore menu and mobile sheet, the command menu (Go to, Pages and the search
+ * menus and mobile sheet, the command menu (Go to, Pages and the search
  * scope), the account menu and the dashboard. Change a section's icon here.
  * Icons for actions (copy, export, close…) belong to their controls instead.
  */
@@ -52,6 +55,9 @@ export const SECTION_ICONS = {
   changelog: History,
   mcp: Plug,
   skill: Code,
+  kit: ColorSwatch,
+  taste: Heart,
+  compare: ArrowSwapHorizontal,
   about: Office,
   design: Brush,
   contact: Envelope,

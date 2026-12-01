@@ -523,7 +523,7 @@ const ColorsRow = ({ colors }: { colors: string[] }) => {
               payload={`#${hex.toUpperCase()}`}
               render={
                 <Link
-                  to={ROUTES.HOME}
+                  to={ROUTES.GALLERY}
                   search={{ color: hex }}
                   aria-label={`${content.showColor.value} #${hex.toUpperCase()}`}
                   // The inset ring edges the swatch so black reads on a dark
