@@ -27,6 +27,7 @@ import {
   reorderBoardsSql,
   reorderItemsSql,
   requireOwnedBoard,
+  setItemNote,
   topPosition,
   touchBoard,
 } from "./boards";
@@ -272,19 +273,6 @@ export const setBoardItemNote = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const userId = await requireUserId();
     await requireOwnedBoard(userId, data.boardId);
-    const db = drizzle(env.DB);
-    await db.batch([
-      db
-        .update(boardItems)
-        .set({ note: data.note || null })
-        .where(
-          and(
-            eq(boardItems.boardId, data.boardId),
-            eq(boardItems.kind, data.kind),
-            eq(boardItems.itemId, data.id)
-          )
-        ),
-      touchBoard(data.boardId),
-    ]);
+    await setItemNote(data.boardId, data, data.note);
     return { note: data.note || null };
   });

@@ -137,6 +137,8 @@ import { Route as Char123LocaleChar125ToolsIndexRouteImport } from './routes/{-$
 import { Route as Char123LocaleChar125ToolsCategoryRouteImport } from './routes/{-$locale}/tools/$category'
 import { Route as ApiCatalogDirectoriesSearchRouteImport } from './routes/api/catalog/directories_.search'
 import { Route as ApiCatalogVideosSlugRouteImport } from './routes/api/catalog/videos/$slug'
+import { Route as ApiMcpBoardsIndexRouteImport } from './routes/api/mcp/boards/index'
+import { Route as ApiMcpBoardsBoardIdRouteImport } from './routes/api/mcp/boards/$boardId'
 import { Route as ApiMcpKitsIndexRouteImport } from './routes/api/mcp/kits/index'
 import { Route as ApiMcpKitsKitIdRouteImport } from './routes/api/mcp/kits/$kitId'
 import { Route as ApiMcpLaunchVideosComposeRouteImport } from './routes/api/mcp/launch-videos/compose'
@@ -171,6 +173,7 @@ import { Route as Char123LocaleChar125TemplatesTemplateIdIndexRouteImport } from
 import { Route as Char123LocaleChar125TemplatesTemplateIdCustomizeRouteImport } from './routes/{-$locale}/templates/$templateId.customize'
 import { Route as Char123LocaleChar125TemplatesLaunchFilmIndexRouteImport } from './routes/{-$locale}/templates/launch-film.index'
 import { Route as Char123LocaleChar125TemplatesLaunchFilmCustomizeRouteImport } from './routes/{-$locale}/templates/launch-film.customize'
+import { Route as ApiMcpBoardsBoardIdItemsRouteImport } from './routes/api/mcp/boards/$boardId.items'
 import { Route as ApiMcpKitsKitIdBriefRouteImport } from './routes/api/mcp/kits/$kitId.brief'
 import { Route as ApiProKitsKitIdBriefRouteImport } from './routes/api/pro/kits/$kitId.brief'
 import { Route as ApiProSkillsPackFileRouteImport } from './routes/api/pro/skills/$pack.$file'
@@ -922,6 +925,16 @@ const ApiCatalogVideosSlugRoute = ApiCatalogVideosSlugRouteImport.update({
   path: '/api/catalog/videos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMcpBoardsIndexRoute = ApiMcpBoardsIndexRouteImport.update({
+  id: '/api/mcp/boards/',
+  path: '/api/mcp/boards/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMcpBoardsBoardIdRoute = ApiMcpBoardsBoardIdRouteImport.update({
+  id: '/api/mcp/boards/$boardId',
+  path: '/api/mcp/boards/$boardId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiMcpKitsIndexRoute = ApiMcpKitsIndexRouteImport.update({
   id: '/api/mcp/kits/',
   path: '/api/mcp/kits/',
@@ -1117,6 +1130,12 @@ const Char123LocaleChar125TemplatesLaunchFilmCustomizeRoute =
     id: '/launch-film/customize',
     path: '/launch-film/customize',
     getParentRoute: () => Char123LocaleChar125TemplatesRoute,
+  } as any)
+const ApiMcpBoardsBoardIdItemsRoute =
+  ApiMcpBoardsBoardIdItemsRouteImport.update({
+    id: '/items',
+    path: '/items',
+    getParentRoute: () => ApiMcpBoardsBoardIdRoute,
   } as any)
 const ApiMcpKitsKitIdBriefRoute = ApiMcpKitsKitIdBriefRouteImport.update({
   id: '/brief',
@@ -1315,6 +1334,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/tools/': typeof Char123LocaleChar125ToolsIndexRoute
   '/api/catalog/directories/search': typeof ApiCatalogDirectoriesSearchRoute
   '/api/catalog/videos/$slug': typeof ApiCatalogVideosSlugRoute
+  '/api/mcp/boards/$boardId': typeof ApiMcpBoardsBoardIdRouteWithChildren
   '/api/mcp/kits/$kitId': typeof ApiMcpKitsKitIdRouteWithChildren
   '/api/mcp/launch-videos/compose': typeof ApiMcpLaunchVideosComposeRoute
   '/api/mcp/launch-videos/prompt': typeof ApiMcpLaunchVideosPromptRoute
@@ -1338,6 +1358,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/moves/$family/$slug': typeof Char123LocaleChar125MovesFamilySlugRoute
   '/{-$locale}/templates/$templateId/customize': typeof Char123LocaleChar125TemplatesTemplateIdCustomizeRoute
   '/{-$locale}/templates/launch-film/customize': typeof Char123LocaleChar125TemplatesLaunchFilmCustomizeRoute
+  '/api/mcp/boards/': typeof ApiMcpBoardsIndexRoute
   '/api/mcp/kits/': typeof ApiMcpKitsIndexRoute
   '/api/mcp/moves/': typeof ApiMcpMovesIndexRoute
   '/api/pro/kits/': typeof ApiProKitsIndexRoute
@@ -1349,6 +1370,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/moves/$family/': typeof Char123LocaleChar125MovesFamilyIndexRoute
   '/{-$locale}/templates/$templateId/': typeof Char123LocaleChar125TemplatesTemplateIdIndexRoute
   '/{-$locale}/templates/launch-film/': typeof Char123LocaleChar125TemplatesLaunchFilmIndexRoute
+  '/api/mcp/boards/$boardId/items': typeof ApiMcpBoardsBoardIdItemsRoute
   '/api/mcp/kits/$kitId/brief': typeof ApiMcpKitsKitIdBriefRoute
   '/api/pro/kits/$kitId/brief': typeof ApiProKitsKitIdBriefRoute
   '/api/pro/skills/$pack/$file': typeof ApiProSkillsPackFileRoute
@@ -1474,6 +1496,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/tools': typeof Char123LocaleChar125ToolsIndexRoute
   '/api/catalog/directories/search': typeof ApiCatalogDirectoriesSearchRoute
   '/api/catalog/videos/$slug': typeof ApiCatalogVideosSlugRoute
+  '/api/mcp/boards/$boardId': typeof ApiMcpBoardsBoardIdRouteWithChildren
   '/api/mcp/kits/$kitId': typeof ApiMcpKitsKitIdRouteWithChildren
   '/api/mcp/launch-videos/compose': typeof ApiMcpLaunchVideosComposeRoute
   '/api/mcp/launch-videos/prompt': typeof ApiMcpLaunchVideosPromptRoute
@@ -1492,6 +1515,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/moves/$family/$slug': typeof Char123LocaleChar125MovesFamilySlugRoute
   '/{-$locale}/templates/$templateId/customize': typeof Char123LocaleChar125TemplatesTemplateIdCustomizeRoute
   '/{-$locale}/templates/launch-film/customize': typeof Char123LocaleChar125TemplatesLaunchFilmCustomizeRoute
+  '/api/mcp/boards': typeof ApiMcpBoardsIndexRoute
   '/api/mcp/kits': typeof ApiMcpKitsIndexRoute
   '/api/mcp/moves': typeof ApiMcpMovesIndexRoute
   '/api/pro/kits': typeof ApiProKitsIndexRoute
@@ -1503,6 +1527,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/moves/$family': typeof Char123LocaleChar125MovesFamilyIndexRoute
   '/{-$locale}/templates/$templateId': typeof Char123LocaleChar125TemplatesTemplateIdIndexRoute
   '/{-$locale}/templates/launch-film': typeof Char123LocaleChar125TemplatesLaunchFilmIndexRoute
+  '/api/mcp/boards/$boardId/items': typeof ApiMcpBoardsBoardIdItemsRoute
   '/api/mcp/kits/$kitId/brief': typeof ApiMcpKitsKitIdBriefRoute
   '/api/pro/kits/$kitId/brief': typeof ApiProKitsKitIdBriefRoute
   '/api/pro/skills/$pack/$file': typeof ApiProSkillsPackFileRoute
@@ -1646,6 +1671,7 @@ export interface FileRoutesById {
   '/{-$locale}/tools/': typeof Char123LocaleChar125ToolsIndexRoute
   '/api/catalog/directories_/search': typeof ApiCatalogDirectoriesSearchRoute
   '/api/catalog/videos/$slug': typeof ApiCatalogVideosSlugRoute
+  '/api/mcp/boards/$boardId': typeof ApiMcpBoardsBoardIdRouteWithChildren
   '/api/mcp/kits/$kitId': typeof ApiMcpKitsKitIdRouteWithChildren
   '/api/mcp/launch-videos/compose': typeof ApiMcpLaunchVideosComposeRoute
   '/api/mcp/launch-videos/prompt': typeof ApiMcpLaunchVideosPromptRoute
@@ -1669,6 +1695,7 @@ export interface FileRoutesById {
   '/{-$locale}/moves/$family/$slug': typeof Char123LocaleChar125MovesFamilySlugRoute
   '/{-$locale}/templates/$templateId/customize': typeof Char123LocaleChar125TemplatesTemplateIdCustomizeRoute
   '/{-$locale}/templates/launch-film/customize': typeof Char123LocaleChar125TemplatesLaunchFilmCustomizeRoute
+  '/api/mcp/boards/': typeof ApiMcpBoardsIndexRoute
   '/api/mcp/kits/': typeof ApiMcpKitsIndexRoute
   '/api/mcp/moves/': typeof ApiMcpMovesIndexRoute
   '/api/pro/kits/': typeof ApiProKitsIndexRoute
@@ -1680,6 +1707,7 @@ export interface FileRoutesById {
   '/{-$locale}/moves/$family/': typeof Char123LocaleChar125MovesFamilyIndexRoute
   '/{-$locale}/templates/$templateId/': typeof Char123LocaleChar125TemplatesTemplateIdIndexRoute
   '/{-$locale}/templates/launch-film/': typeof Char123LocaleChar125TemplatesLaunchFilmIndexRoute
+  '/api/mcp/boards/$boardId/items': typeof ApiMcpBoardsBoardIdItemsRoute
   '/api/mcp/kits/$kitId/brief': typeof ApiMcpKitsKitIdBriefRoute
   '/api/pro/kits/$kitId/brief': typeof ApiProKitsKitIdBriefRoute
   '/api/pro/skills/$pack/$file': typeof ApiProSkillsPackFileRoute
@@ -1822,6 +1850,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/tools/'
     | '/api/catalog/directories/search'
     | '/api/catalog/videos/$slug'
+    | '/api/mcp/boards/$boardId'
     | '/api/mcp/kits/$kitId'
     | '/api/mcp/launch-videos/compose'
     | '/api/mcp/launch-videos/prompt'
@@ -1845,6 +1874,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family/$slug'
     | '/{-$locale}/templates/$templateId/customize'
     | '/{-$locale}/templates/launch-film/customize'
+    | '/api/mcp/boards/'
     | '/api/mcp/kits/'
     | '/api/mcp/moves/'
     | '/api/pro/kits/'
@@ -1856,6 +1886,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family/'
     | '/{-$locale}/templates/$templateId/'
     | '/{-$locale}/templates/launch-film/'
+    | '/api/mcp/boards/$boardId/items'
     | '/api/mcp/kits/$kitId/brief'
     | '/api/pro/kits/$kitId/brief'
     | '/api/pro/skills/$pack/$file'
@@ -1981,6 +2012,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/tools'
     | '/api/catalog/directories/search'
     | '/api/catalog/videos/$slug'
+    | '/api/mcp/boards/$boardId'
     | '/api/mcp/kits/$kitId'
     | '/api/mcp/launch-videos/compose'
     | '/api/mcp/launch-videos/prompt'
@@ -1999,6 +2031,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family/$slug'
     | '/{-$locale}/templates/$templateId/customize'
     | '/{-$locale}/templates/launch-film/customize'
+    | '/api/mcp/boards'
     | '/api/mcp/kits'
     | '/api/mcp/moves'
     | '/api/pro/kits'
@@ -2010,6 +2043,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family'
     | '/{-$locale}/templates/$templateId'
     | '/{-$locale}/templates/launch-film'
+    | '/api/mcp/boards/$boardId/items'
     | '/api/mcp/kits/$kitId/brief'
     | '/api/pro/kits/$kitId/brief'
     | '/api/pro/skills/$pack/$file'
@@ -2152,6 +2186,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/tools/'
     | '/api/catalog/directories_/search'
     | '/api/catalog/videos/$slug'
+    | '/api/mcp/boards/$boardId'
     | '/api/mcp/kits/$kitId'
     | '/api/mcp/launch-videos/compose'
     | '/api/mcp/launch-videos/prompt'
@@ -2175,6 +2210,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family/$slug'
     | '/{-$locale}/templates/$templateId/customize'
     | '/{-$locale}/templates/launch-film/customize'
+    | '/api/mcp/boards/'
     | '/api/mcp/kits/'
     | '/api/mcp/moves/'
     | '/api/pro/kits/'
@@ -2186,6 +2222,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family/'
     | '/{-$locale}/templates/$templateId/'
     | '/{-$locale}/templates/launch-film/'
+    | '/api/mcp/boards/$boardId/items'
     | '/api/mcp/kits/$kitId/brief'
     | '/api/pro/kits/$kitId/brief'
     | '/api/pro/skills/$pack/$file'
@@ -2230,6 +2267,7 @@ export interface RootRouteChildren {
   ApiMovesIndexRoute: typeof ApiMovesIndexRoute
   ApiCatalogDirectoriesSearchRoute: typeof ApiCatalogDirectoriesSearchRoute
   ApiCatalogVideosSlugRoute: typeof ApiCatalogVideosSlugRoute
+  ApiMcpBoardsBoardIdRoute: typeof ApiMcpBoardsBoardIdRouteWithChildren
   ApiMcpKitsKitIdRoute: typeof ApiMcpKitsKitIdRouteWithChildren
   ApiMcpLaunchVideosComposeRoute: typeof ApiMcpLaunchVideosComposeRoute
   ApiMcpLaunchVideosPromptRoute: typeof ApiMcpLaunchVideosPromptRoute
@@ -2238,6 +2276,7 @@ export interface RootRouteChildren {
   ApiProClaudeMarketplaceDotjsonRoute: typeof ApiProClaudeMarketplaceDotjsonRoute
   ApiProKitsKitIdRoute: typeof ApiProKitsKitIdRouteWithChildren
   ApiProSkillsFileRoute: typeof ApiProSkillsFileRoute
+  ApiMcpBoardsIndexRoute: typeof ApiMcpBoardsIndexRoute
   ApiMcpKitsIndexRoute: typeof ApiMcpKitsIndexRoute
   ApiMcpMovesIndexRoute: typeof ApiMcpMovesIndexRoute
   ApiProKitsIndexRoute: typeof ApiProKitsIndexRoute
@@ -3143,6 +3182,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCatalogVideosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mcp/boards/': {
+      id: '/api/mcp/boards/'
+      path: '/api/mcp/boards'
+      fullPath: '/api/mcp/boards/'
+      preLoaderRoute: typeof ApiMcpBoardsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mcp/boards/$boardId': {
+      id: '/api/mcp/boards/$boardId'
+      path: '/api/mcp/boards/$boardId'
+      fullPath: '/api/mcp/boards/$boardId'
+      preLoaderRoute: typeof ApiMcpBoardsBoardIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/mcp/kits/': {
       id: '/api/mcp/kits/'
       path: '/api/mcp/kits'
@@ -3380,6 +3433,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/{-$locale}/templates/launch-film/customize'
       preLoaderRoute: typeof Char123LocaleChar125TemplatesLaunchFilmCustomizeRouteImport
       parentRoute: typeof Char123LocaleChar125TemplatesRoute
+    }
+    '/api/mcp/boards/$boardId/items': {
+      id: '/api/mcp/boards/$boardId/items'
+      path: '/items'
+      fullPath: '/api/mcp/boards/$boardId/items'
+      preLoaderRoute: typeof ApiMcpBoardsBoardIdItemsRouteImport
+      parentRoute: typeof ApiMcpBoardsBoardIdRoute
     }
     '/api/mcp/kits/$kitId/brief': {
       id: '/api/mcp/kits/$kitId/brief'
@@ -4076,6 +4136,17 @@ const Char123LocaleChar125RouteRouteWithChildren =
     Char123LocaleChar125RouteRouteChildren,
   )
 
+interface ApiMcpBoardsBoardIdRouteChildren {
+  ApiMcpBoardsBoardIdItemsRoute: typeof ApiMcpBoardsBoardIdItemsRoute
+}
+
+const ApiMcpBoardsBoardIdRouteChildren: ApiMcpBoardsBoardIdRouteChildren = {
+  ApiMcpBoardsBoardIdItemsRoute: ApiMcpBoardsBoardIdItemsRoute,
+}
+
+const ApiMcpBoardsBoardIdRouteWithChildren =
+  ApiMcpBoardsBoardIdRoute._addFileChildren(ApiMcpBoardsBoardIdRouteChildren)
+
 interface ApiMcpKitsKitIdRouteChildren {
   ApiMcpKitsKitIdBriefRoute: typeof ApiMcpKitsKitIdBriefRoute
 }
@@ -4130,6 +4201,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMovesIndexRoute: ApiMovesIndexRoute,
   ApiCatalogDirectoriesSearchRoute: ApiCatalogDirectoriesSearchRoute,
   ApiCatalogVideosSlugRoute: ApiCatalogVideosSlugRoute,
+  ApiMcpBoardsBoardIdRoute: ApiMcpBoardsBoardIdRouteWithChildren,
   ApiMcpKitsKitIdRoute: ApiMcpKitsKitIdRouteWithChildren,
   ApiMcpLaunchVideosComposeRoute: ApiMcpLaunchVideosComposeRoute,
   ApiMcpLaunchVideosPromptRoute: ApiMcpLaunchVideosPromptRoute,
@@ -4138,6 +4210,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiProClaudeMarketplaceDotjsonRoute: ApiProClaudeMarketplaceDotjsonRoute,
   ApiProKitsKitIdRoute: ApiProKitsKitIdRouteWithChildren,
   ApiProSkillsFileRoute: ApiProSkillsFileRoute,
+  ApiMcpBoardsIndexRoute: ApiMcpBoardsIndexRoute,
   ApiMcpKitsIndexRoute: ApiMcpKitsIndexRoute,
   ApiMcpMovesIndexRoute: ApiMcpMovesIndexRoute,
   ApiProKitsIndexRoute: ApiProKitsIndexRoute,

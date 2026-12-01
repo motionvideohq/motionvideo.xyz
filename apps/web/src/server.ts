@@ -1,3 +1,4 @@
+import type { AnyRouter } from "@tanstack/react-router";
 import handler from "@tanstack/react-start/server-entry";
 import { env } from "cloudflare:workers";
 
@@ -16,6 +17,7 @@ import { PRERENDER_HEADER, ROUTES, STATIC_PAGES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
 import { currentOffer } from "@/lib/offers";
 import { UPLOAD_PATH_PREFIX } from "@/lib/uploads";
+import { getRouter } from "@/router";
 import { deleteExpiredAuthRows } from "@/server/cleanup";
 import { oauthPreflight, withOAuthCors } from "@/server/oauth-cors";
 
@@ -174,6 +176,55 @@ const withSecurityHeaders = (response: Response) => {
   return secured;
 };
 
+const API_PREFIX = "/api/";
+
+// Route matching only; built on the first API request and reused.
+let apiRouter: AnyRouter | undefined;
+
+/**
+ * API routes (src/routes/api) answer only the methods they have handlers
+ * for, HEAD included with GET. Otherwise TanStack Start falls through to the
+ * app, which renders the HTML shell with a 200. `null` when the method is
+ * handled or no API route matches (the router's 404 then). Runs after the
+ * OAuth preflights (oauthPreflight), which answer OPTIONS themselves.
+ */
+const methodNotAllowed = (request: Request, pathname: string) => {
+  if (!pathname.startsWith(API_PREFIX)) {
+    return null;
+  }
+  apiRouter ??= getRouter();
+  const [, params, matched] = apiRouter.getMatchedRoutes(pathname);
+  const handlers = matched?.options.server?.handlers;
+  // `**` marks a fuzzy (not found) match.
+  if (!handlers || params["**"] !== undefined) {
+    return null;
+  }
+  const methods = Object.keys(
+    // A route's handlers are a method map or, in Start's `createHandlers`
+    // form, a function returning one (as Start resolves them per request).
+    // oxlint-disable-next-line anti-slop/no-runtime-typeof
+    typeof handlers === "function"
+      ? handlers({ createHandlers: <Methods>(map: Methods) => map })
+      : handlers
+  );
+  if (methods.includes("GET") && !methods.includes("HEAD")) {
+    methods.push("HEAD");
+  }
+  if (methods.includes("ANY") || methods.includes(request.method)) {
+    return null;
+  }
+  return Response.json(
+    { error: "method_not_allowed" },
+    {
+      status: 405,
+      headers: {
+        Allow: methods.join(", "),
+        "Cache-Control": CACHE_CONTROL.PRIVATE,
+      },
+    }
+  );
+};
+
 /**
  * While an offer runs (src/lib/offers.ts), teaser included, for every
  * visitor (parity countries too: their prices skip the sale, see
@@ -275,7 +326,7 @@ const route = async (request: Request): Promise<Response> => {
       return page;
     }
   }
-  return handler.fetch(request);
+  return methodNotAllowed(request, url.pathname) ?? handler.fetch(request);
 };
 
 export default {
