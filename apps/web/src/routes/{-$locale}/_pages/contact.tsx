@@ -51,6 +51,16 @@ interface ContactSearch {
   ref?: string;
 }
 
+// Shared by the route's validator and the hydrated page, so both read a
+// link's presets the same way.
+const parseContactSearch = (search: {
+  inquiry?: unknown;
+  ref?: unknown;
+}): ContactSearch => ({
+  inquiry: isInquiryPreset(search.inquiry) ? search.inquiry : undefined,
+  ref: publicUrlSchema.safeParse(search.ref).data,
+});
+
 const noSubscribe = () => () => {
   // Nothing changes after hydration.
 };
@@ -61,14 +71,21 @@ const Contact = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState<"validation" | "send" | null>(null);
-  const search = Route.useSearch();
-  // The page is prerendered without a query string, so the preset applies
-  // only once hydrated (false while hydrating, true after).
+  // The page is prerendered without a query string, so on a direct load the
+  // router's search is the prerender's (empty) one. Once hydrated, read the
+  // presets from the address bar; `routerSearch` still re-renders the page
+  // when an in-app link changes them.
+  const routerSearch = Route.useSearch();
   const hydrated = useSyncExternalStore(
     noSubscribe,
     () => true,
     () => false
   );
+  const search = hydrated
+    ? parseContactSearch(
+        Object.fromEntries(new URLSearchParams(window.location.search))
+      )
+    : routerSearch;
   const [picked, setPicked] = useState<ContactInput["inquiry"] | null>(null);
   const inquiry =
     picked ??
@@ -283,10 +300,7 @@ const Contact = () => {
 
 export const Route = createFileRoute("/{-$locale}/_pages/contact")({
   component: Contact,
-  validateSearch: (search): ContactSearch => ({
-    inquiry: isInquiryPreset(search.inquiry) ? search.inquiry : undefined,
-    ref: publicUrlSchema.safeParse(search.ref).data,
-  }),
+  validateSearch: parseContactSearch,
   head: ({ params }) => ({
     ...createMetadata({
       description: getIntlayer(
