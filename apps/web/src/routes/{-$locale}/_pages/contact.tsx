@@ -194,7 +194,8 @@ const Contact = () => {
               onValueChange={(value) => value && setPicked(value)}
             >
               <SelectTrigger id="inquiry" className="w-full">
-                <SelectValue />
+                {/* The label, not the English value the form sends. */}
+                <SelectValue>{content.inquiryLabels[inquiry]}</SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>

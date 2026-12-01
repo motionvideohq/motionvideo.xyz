@@ -40,8 +40,9 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/registry/ui/button";
 
 // The header's menus: Product is what you set up for your agents, Library
-// the catalog they learn from, Resources the directories and the site's own
-// writing. Launch Videos sits next to Moves once its release flag is on.
+// the catalog they learn from, Resources the directories, the site's own
+// writing and its own pages. Launch Videos sits next to Moves once its
+// release flag is on.
 const PRODUCT_LINKS = ["kit", "taste", "mcp", "skill", "docs"] as const;
 const LIBRARY_LINKS = LAUNCH_VIDEOS_LIVE
   ? (["gallery", "moves", "launchVideos", "templates", "customize"] as const)
@@ -55,6 +56,10 @@ const RESOURCE_LINKS = [
   "changelog",
   "jobs",
   "compare",
+  "about",
+  "design",
+  "contact",
+  "sponsor",
 ] as const;
 
 const MENUS = ["product", "library", "resources"] as const;
@@ -69,7 +74,8 @@ const FIRST_ITEM = {
 // Every panel is as tall as the longest list (32px rows, 1px apart, inside
 // the panel's 4px padding) and as wide as the nav row (the menu is
 // `anchored`: the popup sits under the whole row), so it keeps one size and one
-// place whichever menu is open.
+// place whichever menu is open. At least 30rem, so the longest titles (with
+// their counts) fit beside a preview in every locale.
 const PANEL_ROWS = Math.max(
   PRODUCT_LINKS.length,
   LIBRARY_LINKS.length,
@@ -99,6 +105,10 @@ const NAV_LINKS = {
   changelog: ROUTES.CHANGELOG,
   jobs: ROUTES.JOBS,
   compare: ROUTES.COMPARE,
+  about: ROUTES.ABOUT,
+  design: ROUTES.DESIGN,
+  contact: ROUTES.CONTACT,
+  sponsor: ROUTES.SPONSOR,
   pricing: ROUTES.PRO,
 } as const;
 type TopLinkName = keyof typeof NAV_LINKS;
@@ -216,7 +226,7 @@ const NavMenu = ({
         {content[name]}
       </NavigationMenuTrigger>
       <NavigationMenuContent
-        className="w-(--navigation-menu-width)"
+        className="w-(--navigation-menu-width) min-w-120"
         style={panelStyle}
       >
         {children}
@@ -271,7 +281,8 @@ const DesktopNav = () => {
     })
   );
   // Directories show their first cover; the blog and changelog their newest
-  // entry; Jobs its open roles; Compare its icon.
+  // entry; Jobs its open roles; About the site's share image; Compare and the
+  // site's other pages their icon.
   const resourceItems = RESOURCE_LINKS.map((name) => {
     if (name === "blog" || name === "changelog") {
       return item(name, {
@@ -293,9 +304,20 @@ const DesktopNav = () => {
             : { kind: "icon", icon },
       });
     }
-    if (name === "compare") {
+    if (name === "about") {
       return item(name, {
-        detail: () => content.menuNotes.compare,
+        detail: () => content.menuNotes.about,
+        media: () => ({ kind: "cover", src: "/og.jpg" }),
+      });
+    }
+    if (
+      name === "compare" ||
+      name === "design" ||
+      name === "contact" ||
+      name === "sponsor"
+    ) {
+      return item(name, {
+        detail: () => content.menuNotes[name],
         media: () => ({ kind: "icon", icon }),
       });
     }

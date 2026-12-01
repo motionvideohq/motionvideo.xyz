@@ -5,6 +5,8 @@ import { drizzle } from "drizzle-orm/d1";
 import { z } from "zod";
 
 import type { Plan } from "@/constants/plans";
+import { RELEASE_TYPES } from "@/lib/board-items";
+import type { BriefUsage } from "@/lib/brief-usage";
 import {
   KIT_DEFAULT_NAME,
   KIT_LIMITS,
@@ -29,6 +31,7 @@ import type {
 } from "@/lib/release-brief";
 
 import { getCurrentSession } from "./auth";
+import { briefAllowed, briefUsageFor, recordBrief } from "./brief-usage";
 import { brands } from "./db/brand-schema";
 import { motionKitVersions, motionKits } from "./db/kit-schema";
 import {
@@ -62,6 +65,8 @@ export interface KitIndex {
   /** How many kits this account may keep. */
   limit: number;
   plan: Plan | null;
+  /** Release briefs this month, per source. */
+  usage: BriefUsage;
 }
 
 /** The signed-in account's kits and its limit; `null` signed out. */
@@ -71,11 +76,12 @@ export const getKits = createServerFn({ method: "GET" }).handler(
     if (!session) {
       return null;
     }
-    const [kits, plan] = await Promise.all([
+    const [kits, plan, usage] = await Promise.all([
       listKitSummaries(session.user.id),
       limitPlanOf(session.user),
+      briefUsageFor(session.user.id),
     ]);
-    return { kits, limit: KIT_LIMITS[plan ?? "free"], plan };
+    return { kits, limit: KIT_LIMITS[plan ?? "free"], plan, usage };
   }
 );
 
@@ -256,6 +262,39 @@ export const updateKit = createServerFn({ method: "POST" })
   });
 
 /**
+ * The editor's live agent preview: the unsaved draft compiled by the code
+ * behind `GET /api/mcp/kits/{id}?releaseType=`, so it reads as agents will
+ * once it is saved (the version and date stay the saved kit's). A brand,
+ * taste session or board that isn't the owner's is left out. `null` when
+ * the kit is gone.
+ */
+export const previewKitDraft = createServerFn({ method: "POST" })
+  .validator(
+    kitSnapshotSchema.extend({
+      id: kitIdSchema,
+      releaseType: z.enum(RELEASE_TYPES).nullable(),
+    })
+  )
+  .handler(async ({ data }): Promise<CompiledMotionKit | null> => {
+    const session = await requireSession();
+    const userId = session.user.id;
+    const { id, releaseType, ...fields } = data;
+    const row = await findKitRow(userId, id);
+    if (!row) {
+      return null;
+    }
+    const snapshot = await ownSnapshot(userId, snapshotOf(fields), false);
+    if (!snapshot) {
+      return null;
+    }
+    return compileKitFor(
+      userId,
+      { ...toKitRecord(row), ...snapshot },
+      releaseType
+    );
+  });
+
+/**
  * Makes a stored version current again, as a new version. Its brand, taste
  * session or boards that are gone are dropped.
  */
@@ -347,25 +386,37 @@ export const deleteKit = createServerFn({ method: "POST" })
 
 export type KitBriefResult =
   | { ok: true; value: CompiledReleaseBrief }
-  | { ok: false; error: "not-found" | ReleaseBriefError["code"] };
+  | {
+      ok: false;
+      error: "not-found" | "rate-limited" | ReleaseBriefError["code"];
+    };
 
 /**
  * The editor's "Try a brief": a release brief from the saved kit, exactly
- * as `POST /api/pro/kits/{id}/brief` answers it.
+ * as `POST /api/pro/kits/{id}/brief` answers it, under the same per-account
+ * limit and counted as an editor brief.
  */
 export const previewKitBrief = createServerFn({ method: "POST" })
   .validator(z.object({ id: kitIdSchema, request: releaseBriefRequestSchema }))
   .handler(async ({ data }): Promise<KitBriefResult> => {
     const session = await requireSession();
-    const row = await findKitRow(session.user.id, data.id);
+    const userId = session.user.id;
+    if (!(await briefAllowed(userId))) {
+      return { ok: false, error: "rate-limited" };
+    }
+    const row = await findKitRow(userId, data.id);
     if (!row) {
       return { ok: false, error: "not-found" };
     }
     const compiled = await compileKitFor(
-      session.user.id,
+      userId,
       toKitRecord(row),
       data.request.releaseType
     );
     const result = compileReleaseBrief(compiled.kit, data.request);
-    return result.ok ? result : { ok: false, error: result.error.code };
+    if (!result.ok) {
+      return { ok: false, error: result.error.code };
+    }
+    await recordBrief(userId, "editor");
+    return result;
   });

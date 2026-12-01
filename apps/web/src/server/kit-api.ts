@@ -6,6 +6,7 @@ import { drizzle } from "drizzle-orm/d1";
 import { CACHE_CONTROL } from "@/constants/cache-control";
 import { MCP_RESOURCE, MCP_SCOPE } from "@/constants/oauth";
 import { RELEASE_TYPES } from "@/lib/board-items";
+import type { BriefSource } from "@/lib/brief-usage";
 import { isReleaseType } from "@/lib/motion-kit";
 import type { CompiledMotionKit } from "@/lib/motion-kit";
 import {
@@ -16,6 +17,7 @@ import {
 import type { CompiledReleaseBrief } from "@/lib/release-brief";
 
 import { getAuth } from "./auth";
+import { BRIEF_RETRY_SECONDS, briefAllowed, recordBrief } from "./brief-usage";
 import { user } from "./db/schema";
 import { invalidRequest, readBody } from "./launch-requests";
 import type { InvalidRequest } from "./launch-requests";
@@ -165,19 +167,12 @@ const getKit =
     return json(await compileKitFor(userId, toKitRecord(row), releaseType));
   };
 
-const RATE_LIMIT_RETRY_SECONDS = 60;
-
 const briefKit =
-  (kitId: string): KitHandler =>
+  (kitId: string, source: BriefSource): KitHandler =>
   async (request, userId) => {
-    // The upload limiter's budget (10 a minute), under its own key: each
-    // brief reads the kit's brand, taste and boards from D1.
-    const limit = await env.UPLOAD_LIMITER?.limit({
-      key: `kit-brief:${userId}`,
-    });
-    if (limit && !limit.success) {
+    if (!(await briefAllowed(userId))) {
       return json({ error: "rate_limited" }, 429, {
-        "Retry-After": String(RATE_LIMIT_RETRY_SECONDS),
+        "Retry-After": String(BRIEF_RETRY_SECONDS),
       });
     }
     const parsed = await readBody(
@@ -202,6 +197,7 @@ const briefKit =
       const { path, message } = result.error;
       return json(invalidRequest(message, [{ path, message }]), 422);
     }
+    await recordBrief(userId, source);
     return json(result.value);
   };
 
@@ -222,7 +218,7 @@ export const kitResponse = (request: Request, kitId: string) =>
  * a value is outside its settings.
  */
 export const kitBriefResponse = (request: Request, kitId: string) =>
-  mcpGated(request, briefKit(kitId));
+  mcpGated(request, briefKit(kitId, "mcp"));
 
 /** `GET /api/pro/kits`: as `kitListResponse`, for personal tokens. */
 export const proKitListResponse = (request: Request) =>
@@ -234,4 +230,4 @@ export const proKitResponse = (request: Request, kitId: string) =>
 
 /** `POST /api/pro/kits/{id}/brief`: as `kitBriefResponse`, for personal tokens. */
 export const proKitBriefResponse = (request: Request, kitId: string) =>
-  proGated(request, briefKit(kitId));
+  proGated(request, briefKit(kitId, "token"));
