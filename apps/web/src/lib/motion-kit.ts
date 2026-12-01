@@ -362,7 +362,7 @@ const compileReleaseType = (
 const DATA_FENCE = "```brand-data";
 // C0 controls except tab and newline, DEL and C1 controls, line and
 // paragraph separators, bidi overrides and isolates.
-const UNSAFE =
+export const UNSAFE =
   // oxlint-disable-next-line eslint/no-control-regex
   /[\u0000-\u0008\u000B-\u001F\u007F-\u009F\u2028\u2029\u202A-\u202E\u2066-\u2069]/gu;
 
@@ -373,11 +373,11 @@ export const dataText = (value: string, multiline = false) => {
   return text.trim().replaceAll("`", "\\`");
 };
 
-const dataBlock = (lines: readonly string[]) =>
+export const dataBlock = (lines: readonly string[]) =>
   [DATA_FENCE, ...lines, "```"].join("\n");
 
 /** Catalog text for a Markdown line outside the blocks: one line, no markup. */
-const inlineText = (value: string) =>
+export const inlineText = (value: string) =>
   value
     .replace(UNSAFE, " ")
     .replaceAll(/\s+/gu, " ")
@@ -385,7 +385,7 @@ const inlineText = (value: string) =>
     .replaceAll(/[\\`*_[\]()<>#|!]/gu, (char) => `\\${char}`);
 
 /** A multi-line value, indented under its label. */
-const indented = (value: string) =>
+export const indented = (value: string) =>
   dataText(value, true)
     .split("\n")
     .map((line) => `  ${line}`);
@@ -520,7 +520,7 @@ const releaseTypesSection = (releaseTypes: CompiledKitReleaseType[]) => {
   return lines;
 };
 
-const referenceLine = (title: string, url: string, detail: string) =>
+export const referenceLine = (title: string, url: string, detail: string) =>
   `- [${inlineText(title)}](<${url.replaceAll(/[\s<>]/gu, encodeURIComponent)}>) (${detail})`;
 
 const boardReferences = (setting: CompiledKitReleaseType) => {
@@ -582,7 +582,7 @@ const referencesSection = (
   return lines;
 };
 
-const listBlock = (items: readonly string[], numbered: boolean) =>
+export const listBlock = (items: readonly string[], numbered: boolean) =>
   dataBlock(
     items.map(
       (item, index) => `${numbered ? `${index + 1}.` : "-"} ${dataText(item)}`

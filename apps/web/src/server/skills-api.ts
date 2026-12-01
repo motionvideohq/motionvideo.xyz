@@ -13,7 +13,8 @@ import {
 import type { SkillPackId } from "@/constants/skill";
 
 import manifest from "./data/skills/manifest.json";
-import { authorizeSkills, skillsError } from "./skills-access";
+import { proError } from "./pro-access";
+import { authorizeSkills } from "./skills-access";
 
 // Server-only: the Pro skills API. `pnpm pro:pull` zips each pack of the
 // private Pro repo into `data/skills/<pack>.bin` (imported as bytes, so the
@@ -118,7 +119,7 @@ export const skillPackResponse = async (request: Request, file: string) => {
   const pack = ZIP_FILE.exec(file)?.groups?.name ?? "";
   const entry = PACKS.get(pack);
   if (!isSkillPackId(pack) || !entry) {
-    return skillsError("not_found", 404);
+    return proError("not_found", 404);
   }
   const auth = await authorizeSkills(request, pack);
   if (!auth.ok) {
@@ -145,7 +146,7 @@ export const skillZipResponse = async (
   const skill = ZIP_FILE.exec(file)?.groups?.name ?? "";
   const entry = PACKS.get(pack);
   if (!isSkillPackId(pack) || !entry?.skills.includes(skill)) {
-    return skillsError("not_found", 404);
+    return proError("not_found", 404);
   }
   const auth = await authorizeSkills(request, pack);
   if (!auth.ok) {

@@ -9,7 +9,8 @@ import type { SkillPackId } from "@/constants/skill";
 
 import { getCurrentSession } from "./auth";
 import { personalTokens } from "./db/token-schema";
-import { skillPacksFor, hashToken } from "./skills-access";
+import { hashToken } from "./pro-access";
+import { skillPacksFor } from "./skills-access";
 import { skillPackDetails } from "./skills-api";
 
 // The dashboard's Skills page: the packs the account can download and its
