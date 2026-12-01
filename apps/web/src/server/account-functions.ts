@@ -25,7 +25,7 @@ export type DeleteAccountResult =
  * leaves a charge nobody can cancel.
  *
  * Deleting the user cascades to sessions, sign-in accounts, boards (and their items), job
- * posts and OAuth grants. Rows keyed by email (submissions, feedback, seat
+ * posts, OAuth grants, Motion Kits and brief usage counts. Rows keyed by email (submissions, feedback, seat
  * invites, newsletter) are deleted here. Paid plan and sponsorship records
  * stay for accounting with `user_id` cleared (foreign key `set null`).
  */

@@ -54,6 +54,12 @@ const Privacy = () => {
             {copy.text15}
           </li>
           <li>
+            <strong className="text-foreground">
+              {copy.briefUsageHeading}
+            </strong>
+            {copy.briefUsageData}
+          </li>
+          <li>
             <strong className="text-foreground">{copy.text16}</strong>
             {copy.text17}
           </li>

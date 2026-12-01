@@ -9,6 +9,7 @@ import {
 } from "drizzle-orm/sqlite-core";
 
 // Relative, not `@/`: drizzle-kit loads this file without the app's aliases.
+import { BRIEF_SOURCES } from "../../lib/brief-usage";
 import type { KitReleaseSetting, KitSnapshot } from "../../lib/motion-kit";
 import { brands } from "./brand-schema";
 import { user } from "./schema";
@@ -69,4 +70,22 @@ export const motionKitVersions = sqliteTable(
     createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
   },
   (table) => [primaryKey({ columns: [table.kitId, table.version] })]
+);
+
+// Release briefs per account, month (`YYYY-MM`, UTC) and front door, shown on
+// /kit and /dashboard/skill. Display only: no quota reads it. Each successful
+// brief adds one (src/server/brief-usage.ts).
+export const briefUsage = sqliteTable(
+  "brief_usage",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    month: text("month").notNull(),
+    source: text("source", { enum: BRIEF_SOURCES }).notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.month, table.source] }),
+  ]
 );
