@@ -2,7 +2,6 @@ import { requireMcpAuth } from "@better-auth/mcp";
 import { env } from "cloudflare:workers";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
-import type { z } from "zod";
 
 import { CACHE_CONTROL } from "@/constants/cache-control";
 import { LAUNCH_VIDEOS_LIVE } from "@/constants/launch-videos";
@@ -23,19 +22,13 @@ import type {
 } from "./launch-compiler";
 import { LAUNCH_INDEX } from "./launch-data";
 import {
-  MAX_BODY_BYTES,
   composeBody,
   filmPromptBody,
-  invalidRequest,
-  parseBody,
   parseSearchParams,
+  readBody,
   searchBody,
 } from "./launch-requests";
-import type {
-  InvalidRequest,
-  LaunchSearchBody,
-  Parsed,
-} from "./launch-requests";
+import type { InvalidRequest, LaunchSearchBody } from "./launch-requests";
 import { hasLivePlan } from "./plans";
 
 // Server-only: the Launch Videos API (`/api/mcp/launch-videos`) behind the
@@ -107,22 +100,6 @@ const gated = (
     },
     { requiredScopes: [MCP_SCOPE], resource: MCP_RESOURCE }
   )(request);
-};
-
-/** A body under the size cap, checked against a strict schema. */
-const readBody = async <T>(
-  request: Request,
-  schema: z.ZodType<T>
-): Promise<Parsed<T>> => {
-  // A declared length over the cap is refused unread; parseBody checks the
-  // bytes actually sent.
-  if (Number(request.headers.get("Content-Length") ?? "0") > MAX_BODY_BYTES) {
-    return {
-      ok: false,
-      error: invalidRequest(`The body is over ${MAX_BODY_BYTES} bytes.`),
-    };
-  }
-  return parseBody(schema, await request.arrayBuffer());
 };
 
 /** Compile, mapping a compiler refusal to its status (404 or 422). */

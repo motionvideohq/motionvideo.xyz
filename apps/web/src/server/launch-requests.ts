@@ -139,12 +139,13 @@ export type Parsed<T> =
 /** Parse a request body (bytes) against a strict schema. */
 export const parseBody = <T>(
   schema: z.ZodType<T>,
-  bytes: ArrayBuffer
+  bytes: ArrayBuffer,
+  maxBytes = MAX_BODY_BYTES
 ): Parsed<T> => {
-  if (bytes.byteLength > MAX_BODY_BYTES) {
+  if (bytes.byteLength > maxBytes) {
     return {
       ok: false,
-      error: invalidRequest(`The body is over ${MAX_BODY_BYTES} bytes.`),
+      error: invalidRequest(`The body is over ${maxBytes} bytes.`),
     };
   }
   let json: unknown;
@@ -163,6 +164,23 @@ export const parseBody = <T>(
           issuesOf(result.error)
         ),
       };
+};
+
+/** A request's body under `maxBytes`, checked against a strict schema. */
+export const readBody = async <T>(
+  request: Request,
+  schema: z.ZodType<T>,
+  maxBytes = MAX_BODY_BYTES
+): Promise<Parsed<T>> => {
+  // A declared length over the cap is refused unread; parseBody checks the
+  // bytes actually sent.
+  if (Number(request.headers.get("Content-Length") ?? "0") > maxBytes) {
+    return {
+      ok: false,
+      error: invalidRequest(`The body is over ${maxBytes} bytes.`),
+    };
+  }
+  return parseBody(schema, await request.arrayBuffer(), maxBytes);
 };
 
 // ── Search ──────────────────────────────────────────────────────────────────
