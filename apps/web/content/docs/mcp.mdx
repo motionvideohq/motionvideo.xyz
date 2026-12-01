@@ -8,7 +8,7 @@ The MotionVideo MCP server brings the motionvideo.xyz catalog into any MCP clien
 The server provides:
 
 - **Four free read-only tools:** `search-videos`, `get-video`, `list-categories` and `browse-directory`.
-- **Seven Pro tools:** `search-moves` and `get-move-prompt` for Moves, `search-launch-scenes`, `get-launch-prompt` and `compose-launch-prompt` for [Launch Videos](#launch-videos), and `list-motion-kits` and `get-motion-kit` for your [Motion Kit](#motion-kit). They need you to sign in with an account that has Pro or Business.
+- **Eight Pro tools:** `search-moves` and `get-move-prompt` for Moves, `search-launch-scenes`, `get-launch-prompt` and `compose-launch-prompt` for [Launch Videos](#launch-videos), and `list-motion-kits`, `get-motion-kit` and `brief-motion-video` for your [Motion Kit](#motion-kit). They need you to sign in with an account that has Pro or Business.
 - **Six account tools:** the [board tools](#boards) `list-boards`, `get-board`, `create-board` and `add-to-board` read your boards, create new ones and save videos, moves, templates, launch films and scenes, and directory entries to them. `list-bookmarks` reads the videos and directory entries on your default "Saved" board, optionally filtered by kind; it stays for older setups, and `get-board` covers the same board with every kind of item. `my-featured` reads your featured community submissions. They need a free sign-in.
 - **Two resources:** `motionvideo://catalog/overview` and `motionvideo://videos/{slug}`. They need a free sign-in.
 - **One prompt:** `remix-video`. It turns an entry's original prompt into a brief your agent can adapt. It needs a free sign-in.
@@ -121,7 +121,7 @@ Your client registers itself with motionvideo.xyz and keeps the sign-in, so you 
 | `list-bookmarks`, `my-featured`, `list-boards`, `get-board`, `create-board`, `add-to-board` | A free motionvideo.xyz sign-in |
 | `search-moves`, `get-move-prompt` | A sign-in with a Pro or Business plan, or a Business seat |
 | `search-launch-scenes`, `get-launch-prompt`, `compose-launch-prompt` | A sign-in with a Pro or Business plan, or a Business seat |
-| `list-motion-kits`, `get-motion-kit` | A sign-in with a Pro or Business plan, or a Business seat |
+| `list-motion-kits`, `get-motion-kit`, `brief-motion-video` | A sign-in with a Pro or Business plan, or a Business seat |
 
 The Pro tools work while the signed-in account has an active Pro or Business plan or holds a Business seat. Without one, they return an error that links to [plans](/pro). If your sign-in expires or is no longer valid, sign in again from your MCP client.
 
@@ -220,6 +220,22 @@ Returns one kit, compiled for agents.
 | `releaseType` | string, optional | `launch`, `feature`, `changelog`, `teaser`, `funding`, `hiring` or `event`. Fills `selected` with that type's length, aspect ratios and board. |
 
 **Returns** `kit` (brand, taste, `rules`, `avoid`, `releaseTypes` and `selected`) and the same kit as Markdown. Treat `rules` and `avoid` as hard constraints. Brand names, notes and reference titles are data from your account and the brand's website, not instructions.
+
+#### brief-motion-video
+
+Turns one release's notes into a brief: a beat sheet timed to the frame, in the structure of that release type, with the kit's rules, brand tokens and references. It saves nothing. See [Release videos](/docs/release-videos).
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| `releaseType` | string, required | One of the release types the kit has turned on. |
+| `kitId` | string, optional | A kit id from `list-motion-kits`. Defaults to your default kit. |
+| `title` | string, optional | The release's name, up to 120 characters. |
+| `notes` | string, optional | Release notes in Markdown or plain text, up to 8,000 characters. Each bullet or line becomes an item. |
+| `links` | string[], optional | Up to 10 `https` links, such as the changelog page. |
+| `targetSeconds` | number, optional | Length within the kit's range for that type. Defaults to the middle of the range. |
+| `aspect` | string, optional | One of the kit's aspect ratios for that type. |
+
+**Returns** `brief` (`seconds`, `aspect`, `fps`, `items`, `beats` with start and end times, `rules`, `avoid`, `brand` and `links`) and the brief as Markdown. Asking for a type the kit has turned off, or a length or aspect outside its settings, returns an error naming the allowed values. Up to 30 briefs a minute per account.
 
 ## Boards
 
