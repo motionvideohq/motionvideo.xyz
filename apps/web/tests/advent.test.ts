@@ -5,6 +5,7 @@ import {
   ADVENT_CLOSES_AT,
   ADVENT_DOORS,
   DOOR_ORDER,
+  MODAL_WIDE_DOORS,
   WIDE_DOORS,
   doorOpensAt,
   isDoor,
@@ -50,5 +51,53 @@ test("every door hangs exactly once, and the doors fill whole rows", () => {
     4 + 4 + WIDE_DOORS.size * 2 + (ADVENT_DOORS - 1 - WIDE_DOORS.size);
   for (const columns of [2, 3, 4, 6]) {
     assert.equal(cells % columns, 0, `${cells} cells in ${columns} columns`);
+  }
+});
+
+test("the modal's doors fill seven columns and five rows, in day order", () => {
+  // CSS grid placement: door 24 is pinned to the bottom-right corner (rows
+  // 4–5, columns 5–7); the rest auto-place row-major without dense packing,
+  // each taking the first slot at or after the previous one's that it fits.
+  const columns = 7;
+  const taken = new Set<string>();
+  const fits = (row: number, column: number, width: number, height: number) =>
+    column + width <= columns &&
+    Array.from({ length: height }).every((_, y) =>
+      Array.from({ length: width }).every(
+        (__, x) => !taken.has(`${row + y},${column + x}`)
+      )
+    );
+  for (const row of [3, 4]) {
+    for (const column of [4, 5, 6]) {
+      taken.add(`${row},${column}`);
+    }
+  }
+  const items = [
+    [3, 1],
+    ...Array.from({ length: ADVENT_DOORS - 1 }, (_, index) => [
+      MODAL_WIDE_DOORS.has(index + 1) ? 2 : 1,
+      1,
+    ]),
+  ];
+  let cursor = 0;
+  for (const [width, height] of items) {
+    while (
+      !fits(Math.floor(cursor / columns), cursor % columns, width, height)
+    ) {
+      cursor += 1;
+    }
+    const row = Math.floor(cursor / columns);
+    const column = cursor % columns;
+    for (let y = 0; y < height; y += 1) {
+      for (let x = 0; x < width; x += 1) {
+        taken.add(`${row + y},${column + x}`);
+      }
+    }
+  }
+  assert.equal(taken.size, columns * 5);
+  for (let row = 0; row < 5; row += 1) {
+    for (let column = 0; column < columns; column += 1) {
+      assert.ok(taken.has(`${row},${column}`), `hole at ${row},${column}`);
+    }
   }
 });

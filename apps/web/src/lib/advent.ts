@@ -48,3 +48,10 @@ export const DOOR_ORDER = [
 
 /** Doors that span two columns (24 also spans two rows), to fill the grid. */
 export const WIDE_DOORS: ReadonlySet<number> = new Set([1, 6, 12, 15, 18]);
+
+/**
+ * The calendar in the launcher's modal hangs its doors in day order on seven
+ * columns, five rows: the countdown spans three columns, door 24 three by
+ * two, and these doors two.
+ */
+export const MODAL_WIDE_DOORS: ReadonlySet<number> = new Set([2, 14, 17]);
