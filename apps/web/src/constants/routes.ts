@@ -7,6 +7,9 @@ export const ROUTES = {
   ADMIN_JOBS: "/admin/jobs",
   ADMIN_SPONSORSHIPS: "/admin/sponsorships",
   ADMIN_SUBMISSIONS: "/admin/submissions",
+  // The Advent calendar and one door's gift: `params={{ day: "7" }}`.
+  ADVENT: "/advent",
+  ADVENT_DOOR: "/advent/$day",
   BLOG: "/blog",
   // A blog topic's page, e.g. `/blog/category/prompting`.
   BLOG_CATEGORY: "/blog/category/$tag",

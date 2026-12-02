@@ -162,15 +162,20 @@ export const CreatorAvatar = ({
   );
 };
 
-/** A looping, muted card preview that plays while on screen. */
+/**
+ * A looping, muted card preview that plays while on screen. Sized by the
+ * clip's own aspect ratio, or with `fill`, cropped to fill its container.
+ */
 export const MotionPreview = ({
   video,
   paused,
   transitionName,
+  fill = false,
 }: {
   video: Pick<MotionVideo, "poster" | "preview" | "width" | "height">;
   paused: boolean;
   transitionName?: string;
+  fill?: boolean;
 }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
@@ -217,9 +222,12 @@ export const MotionPreview = ({
 
   return (
     <div
-      className="bg-muted shadow-outline relative overflow-hidden rounded-xl"
+      className={cn(
+        "bg-muted shadow-outline relative overflow-hidden rounded-xl",
+        fill && "size-full"
+      )}
       style={{
-        aspectRatio: `${video.width} / ${video.height}`,
+        aspectRatio: fill ? undefined : `${video.width} / ${video.height}`,
         viewTransitionName: transitionName,
       }}
     >
