@@ -87,6 +87,7 @@ const PAGES: { lastmod?: string; path: string }[] = [
   { path: ROUTES.PRO },
   { path: ROUTES.MOTIONVIDEO_SKILL },
   { path: ROUTES.MOTIONVIDEO_MCP },
+  { path: ROUTES.ADVENT },
   { path: ROUTES.MOVES },
   ...MOVE_FAMILIES.map((family) => ({
     path: `${ROUTES.MOVES}/${family}`,

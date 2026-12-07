@@ -492,6 +492,54 @@
      first sweep 2.5s after load. */
   --animate-offer-shimmer: offer-shimmer 7s cubic-bezier(0.45, 0, 0.55, 1) 2.5s
     infinite;
+  /* Advent calendar (components/advent.tsx): the corner gift's idle bob, the
+     sparkles around it and door 24, and a shut door shaking off a click. */
+  --animate-advent-bob: advent-bob 3.2s ease-in-out infinite;
+  --animate-advent-twinkle: advent-twinkle 2.4s ease-in-out infinite;
+  --animate-advent-wiggle: advent-wiggle 420ms
+    cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes advent-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@keyframes advent-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  50% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* `rotate`, not `transform`, so it runs on top of the hover lift. */
+@keyframes advent-wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: -2deg;
+  }
+  40% {
+    rotate: 2deg;
+  }
+  60% {
+    rotate: -1.5deg;
+  }
+  80% {
+    rotate: 1deg;
+  }
 }
 
 @keyframes brand-sprockets {

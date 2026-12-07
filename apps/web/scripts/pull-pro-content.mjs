@@ -1,5 +1,6 @@
 // Pulls MotionVideo's Pro prompts into gitignored `src/server/data/`:
-// every move prompt, every template prompt and every Launch Videos recipe.
+// every move prompt, every template prompt, every Launch Videos recipe, and
+// the Advent calendar's doors (which move is behind each, kept a surprise).
 // They are what Pro sells, so they live in the private
 // motionvideohq/motionvideo-pro repository, never in this public one. The
 // server imports them from `src/server/data/` (server-only, bundled into the
@@ -47,6 +48,7 @@ const FILES = [
   "move-prompts.json",
   "template-prompts.json",
   "launch-recipes.json",
+  "advent.json",
 ];
 
 const args = new Set(process.argv.slice(2));
@@ -130,6 +132,15 @@ const redact = {
       },
       brandSource: {},
       scenes: recipe.scenes,
+    })),
+  }),
+  // Every door gets the same move, so the samples don't give the calendar away.
+  "advent.json": (data) => ({
+    year: data.year,
+    doors: data.doors.map(({ day }) => ({
+      day,
+      move: "squash-and-stretch",
+      note: `Sample note for door ${day}. The real calendar is private.`,
     })),
   }),
 };
