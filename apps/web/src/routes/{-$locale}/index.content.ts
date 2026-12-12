@@ -1273,6 +1273,17 @@ export default {
         pt: "Feito com GPT-6 Astra.",
         ru: "Сделано в GPT-6 Astra.",
       }),
+      "GPT-6.3 Astra": t({
+        en: "Made with GPT-6.3 Astra.",
+        es: "Hecho con GPT-6.3 Astra.",
+        fr: "Fait avec GPT-6.3 Astra.",
+        zh: "用 GPT-6.3 Astra 制作。",
+        ko: "GPT-6.3 Astra로 만든 모션.",
+        ja: "GPT-6.3 Astraで作ったモーション。",
+        de: "Gemacht mit GPT-6.3 Astra.",
+        pt: "Feito com GPT-6.3 Astra.",
+        ru: "Сделано в GPT-6.3 Astra.",
+      }),
     },
     modelIntros: {
       "Opus 5.5": t({
@@ -1406,6 +1417,17 @@ export default {
         de: "Motion Design und Motion Graphics, gemacht mit GPT-6 Astra – mit den Prompts und Skills dahinter.",
         pt: "Motion design e motion graphics feitos com GPT-6 Astra, com os prompts e as skills por trás deles.",
         ru: "Моушн-дизайн и моушн-графика, сделанные в GPT-6 Astra, — с промптами и скиллами, стоящими за ними.",
+      }),
+      "GPT-6.3 Astra": t({
+        en: "Motion design and motion graphics made with GPT-6.3 Astra, with the prompts and skills behind them.",
+        es: "Motion design y motion graphics hechos con GPT-6.3 Astra, con los prompts y skills detrás.",
+        fr: "Du motion design et des motion graphics faits avec GPT-6.3 Astra, avec les prompts et skills derrière.",
+        zh: "用 GPT-6.3 Astra 制作的动态设计与动态图形，附带其背后的提示词和技能。",
+        ko: "GPT-6.3 Astra로 만든 모션 디자인과 모션 그래픽, 그리고 그 뒤의 프롬프트와 스킬.",
+        ja: "GPT-6.3 Astraで作ったモーションデザインとモーショングラフィックスと、その裏にあるプロンプトとスキル。",
+        de: "Motion Design und Motion Graphics, gemacht mit GPT-6.3 Astra – mit den Prompts und Skills dahinter.",
+        pt: "Motion design e motion graphics feitos com GPT-6.3 Astra, com os prompts e as skills por trás deles.",
+        ru: "Моушн-дизайн и моушн-графика, сделанные в GPT-6.3 Astra, — с промптами и скиллами, стоящими за ними.",
       }),
     },
     // Type pages (`/type/prompt`, `/type/skill`).
