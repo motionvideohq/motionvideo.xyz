@@ -38,6 +38,9 @@ export const paletteOf = async (media) => {
       [
         "-loglevel",
         "error",
+        // Fail instead of hanging forever when the CDN stalls mid-download.
+        "-rw_timeout",
+        "20000000",
         "-i",
         media,
         "-vf",
