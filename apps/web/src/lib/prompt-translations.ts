@@ -17,7 +17,9 @@ export const LANGUAGE_NAMES = {
   ja: "日本語",
   ko: "한국어",
   pt: "Português",
+  ru: "Русский",
   tr: "Türkçe",
+  vi: "Tiếng Việt",
   zh: "中文",
 } as const;
 export type PromptLanguage = keyof typeof LANGUAGE_NAMES;
