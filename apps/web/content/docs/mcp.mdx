@@ -213,13 +213,13 @@ Open **Settings → Connectors → Add custom connector** and paste the server U
 Add the repository as a plugin marketplace:
 
 ```bash title="Terminal"
-claude plugin marketplace add motionvideohq/motionvideo-mcp
+claude plugin marketplace add motionvideohq/motionvideo-plugins
 ```
 
 Then install the plugin inside Claude Code:
 
 ```text title="Claude Code"
-/plugin install motionvideo
+/plugin install motionvideo@motionvideo
 ```
 
 The plugin adds the server and the `motionvideo` skill.
@@ -253,19 +253,19 @@ grok mcp add --transport http motionvideo https://mcp.motionvideo.xyz/mcp
 </Tab>
 <Tab value="More agents">
 
-These agents and ADEs need one line or one setting each. The [plugins README](https://github.com/motionvideohq/motionvideo-mcp/blob/main/plugins/README.md) has the details and config files.
+The [MotionVideo plugins repository](https://github.com/motionvideohq/motionvideo-plugins) includes the portable [Agent Plugins](https://agent-plugins.org/) package at `plugins/motionvideo/` and client-specific installers.
 
 - **Amp:** `amp mcp add motionvideo https://mcp.motionvideo.xyz/mcp`. You can also copy `skills/motionvideo/` into `.agents/skills/`. Its sibling `mcp.json` declares the server, so Amp hides the tools until the skill loads.
-- **Droid (Factory):** `droid mcp add motionvideo https://mcp.motionvideo.xyz/mcp --type http` adds the server only. For the full plugin, run `droid plugin marketplace add motionvideohq/motionvideo-mcp`, then `droid plugin install motionvideo@motionvideo --scope user`.
-- **Gemini CLI:** `gemini extensions install https://github.com/motionvideohq/motionvideo-mcp`.
-- **Antigravity:** clone the repository and run `agy plugin install ./plugins/antigravity`. Without a clone, copy that folder to `.agents/plugins/` in a workspace, or to `~/.gemini/config/plugins/` for every workspace.
-- **Kimi Code:** `kimi plugin install https://github.com/motionvideohq/motionvideo-mcp`, or `/plugins install https://github.com/motionvideohq/motionvideo-mcp` in the CLI.
-- **Kiro:** open the Powers panel → **Add Custom Power** → **Import power from GitHub**, then paste `https://github.com/motionvideohq/motionvideo-mcp/tree/main/plugins/motionvideo`.
-- **ZCode:** open Settings → Plugins → Create → **Add marketplace**, add `motionvideohq/motionvideo-mcp`, then install MotionVideo. To add only the server, add the server URL on the MCP page.
+- **Droid (Factory):** `droid mcp add motionvideo https://mcp.motionvideo.xyz/mcp --type http` adds the server only. For the full plugin, run `droid plugin marketplace add motionvideohq/motionvideo-plugins`, then `droid plugin install motionvideo@motionvideo --scope user`.
+- **Gemini CLI:** `gemini extensions install https://github.com/motionvideohq/motionvideo-plugins`.
+- **Antigravity:** clone `motionvideohq/motionvideo-plugins` and run `agy plugin install ./plugins/antigravity`. Alternatively, copy that folder to `.agents/plugins/` in a workspace, or to `~/.gemini/config/plugins/` for every workspace.
+- **Kimi Code:** `kimi plugin install https://github.com/motionvideohq/motionvideo-plugins`, or `/plugins install https://github.com/motionvideohq/motionvideo-plugins` in the CLI.
+- **Kiro:** open the Powers panel → **Add Custom Power** → **Import power from GitHub**, then paste `https://github.com/motionvideohq/motionvideo-plugins/tree/main/plugins/motionvideo`.
+- **ZCode:** open Settings → Plugins → Create → **Add marketplace**, add `motionvideohq/motionvideo-plugins`, then install MotionVideo. To add only the server, add the server URL on the MCP page.
 - **MiMo Code:** run `mimo mcp add`, or add a `remote` server with the server URL to `mimocode.json`.
 - **DeepSeek Harness:** add an `@deepseek-ai/dsh-mcp-client` row with `transport: streamable-http` and the server URL to your profile's `cordis.patch.yml`. The tools appear as `mcp__motionvideo__*`.
 - **Pi:** run `pi install npm:pi-mcp-adapter`, then `pi mcp add`.
-- **Devin:** `devin plugins install motionvideohq/motionvideo-mcp#plugins/motionvideo`.
+- **Devin:** `devin plugins install motionvideohq/motionvideo-plugins#plugins/motionvideo`.
 
 For the skill in agents without a plugin install (Amp, MiMo Code, Pi), copy `skills/motionvideo/` into `.agents/skills/`.
 
