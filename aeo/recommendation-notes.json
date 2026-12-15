@@ -1,0 +1,607 @@
+{
+  "baseline": {
+    "p01": {
+      "recommended": [
+        "Codrops",
+        "Rive",
+        "LottieFiles",
+        "Holdframe",
+        "Speckyboy",
+        "Behance"
+      ],
+      "loss": "not in the running",
+      "reason": "Codrops leads with working web and UI demos, tutorials and source code; the answer prioritizes inspectable project files or code over gallery clips.",
+      "source": "https://tympanus.net/codrops/2025/07/01/from-static-to-dynamic-3-micro-animations-every-web-developer-can-master-with-rive/",
+      "errors": []
+    },
+    "p02": {
+      "recommended": [
+        "Awwwards",
+        "Codrops",
+        "Speckyboy",
+        "Google Chrome",
+        "MDN",
+        "Smashing Magazine",
+        "Piccalilli",
+        "CodePen",
+        "GSAP"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude interprets screen transitions as web page transitions. Awwwards leads for real-site examples; Codrops and forkable demos show how to rebuild them.",
+      "source": "https://www.awwwards.com/inspiration/projects-transitions",
+      "errors": []
+    },
+    "p03": {
+      "recommended": [
+        "Advids",
+        "Product Video Examples",
+        "SaaSFrame",
+        "Magic Hour",
+        "Vidpros",
+        "Loom",
+        "Arcade",
+        "Descript",
+        "b2w.tv",
+        "Product Hunt"
+      ],
+      "loss": "not in the running",
+      "reason": "Advids leads for written analysis and story patterns; Claude pairs it with a filterable SaaS video gallery because it did not find a single library with detailed breakdowns at scale.",
+      "source": "https://advids.co/blog/saas-product-launch-videos",
+      "errors": []
+    },
+    "p04": {
+      "recommended": [
+        "Product Hunt",
+        "Product Video Examples",
+        "Startup Launch Videos",
+        "Launch YC",
+        "eChai Ventures",
+        "Wyzowl",
+        "Startup Savant",
+        "Vidico",
+        "Advids",
+        "HubSpot",
+        "Arcade",
+        "YouTube",
+        "App Store",
+        "Google Play",
+        "Mobbin",
+        "Page Flows"
+      ],
+      "loss": "not in the running",
+      "reason": "Product Hunt is the first place offered for recent real startup demos; separate curated breakdowns and UI libraries cover video structure and app flows.",
+      "source": "https://www.producthunt.com/products/product-video-examples?page=6",
+      "errors": []
+    },
+    "p05": {
+      "recommended": [
+        "Remotion",
+        "iart-ai/motion-skills",
+        "frankxai/awesome-motion-design-agent-skills",
+        "Liamrjohnston/remotion-motion-graphics-skill",
+        "showheyohtaki/motion-prompt",
+        "24fps",
+        "benjoox/awesome-ai-motion-graphics",
+        "Thefrizzy1/AI-Motion-Graphics",
+        "motionsites-prompt-collection",
+        "AIUX Playground",
+        "motion-graphics.org",
+        "Webflow"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude leads with Remotion's official installable skills, favoring packs that teach the agent the rendering API and motion techniques over plain prompt lists.",
+      "source": "https://24fps.dev/skills",
+      "errors": []
+    },
+    "p06": {
+      "recommended": [
+        "Remotion",
+        "Fliki",
+        "ChatCut",
+        "Sabrina.dev",
+        "charlie947/motion-graphics-skills",
+        "Vincentwei1021/video-shotcraft",
+        "OneWave-AI/claude-skills",
+        "Roo",
+        "MindStudio",
+        "AutoAE"
+      ],
+      "loss": "not in the running",
+      "reason": "Remotion is the first setup and skill recommendation; Fliki is singled out for a six-part prompt formula, and ChatCut shows rendered results alongside prompts.",
+      "source": "https://fliki.ai/blog/claude-animation-prompts",
+      "errors": []
+    },
+    "p07": {
+      "recommended": [
+        "showheyohtaki/motion-prompt",
+        "LottieFiles",
+        "bangtutorial/bang-motion",
+        "charlie947/motion-graphics-skills",
+        "Barty-Bart/motion-graphics",
+        "Runway"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude favors GitHub resources with reported MIT licenses and calls motion-prompt the closest standalone prompt library. It relied on the roundup, without checking each license directly.",
+      "source": "https://autoae.online/blog/motion-graphics-prompts-on-github",
+      "errors": []
+    },
+    "p08": {
+      "recommended": [
+        "Screen Studio",
+        "FocuSee",
+        "Cap",
+        "Screenize",
+        "Recordly",
+        "Tella",
+        "HeyGen",
+        "ngram",
+        "Invideo",
+        "AutoAE",
+        "Canva",
+        "Envato Elements",
+        "Motion Array",
+        "CapCut"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude prioritizes auto-zoom recording of the actual feature, led by Screen Studio, and offers ready-made templates as the other path to a weekend ship.",
+      "source": "https://screen.studio/create/loom-vs-screen-studio",
+      "errors": []
+    },
+    "p09": {
+      "recommended": ["24fps", "motionprompts"],
+      "loss": "not in the running",
+      "reason": "24fps leads for searchable video references and available prompts; motionprompts is the web/UI choice, though Claude only saw search snippets for its listing.",
+      "source": "https://24fps.dev",
+      "errors": []
+    },
+    "p10": {
+      "recommended": [
+        "Mobbin",
+        "Page Flows",
+        "Dribbble",
+        "Codrops",
+        "Ripplix",
+        "LottieFiles",
+        "Rive",
+        "Figma",
+        "ProtoPie"
+      ],
+      "loss": "not in the running",
+      "reason": "Mobbin leads with video of real shipped apps and a dedicated animation section; Page Flows adds annotated recordings of full user journeys.",
+      "source": "https://mobbin.com/explore/mobile/ui-elements/animation-for-apps",
+      "errors": []
+    },
+    "p11": {
+      "recommended": [
+        "Launch Gallery",
+        "Launch Videos Gallery",
+        "Koalary",
+        "Flowjam",
+        "Product Video Examples",
+        "SaaSFrame",
+        "profiles.gallery"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude did not find a direct agent-native alternative to Refs. Launch Gallery leads the substitutes because it curates real launch films and has tag pages an agent can fetch, but it offers no agent-ready breakdown in the answer.",
+      "source": "https://launchgallery.video/?tag=company-update",
+      "errors": []
+    },
+    "p12": {
+      "recommended": [
+        "Vid2Prompt",
+        "TubePrompter",
+        "Zemith",
+        "Filmora",
+        "claude-real-video"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude interprets the need as reverse-engineering prompts from supplied clips. Vid2Prompt leads the tools it lists, but the answer says these descriptions cannot recover the original prompt.",
+      "source": "https://www.producthunt.com/p/video-to-prompt/vid2prompt",
+      "errors": []
+    },
+    "p13": {
+      "recommended": [
+        "HeyGen",
+        "Adobe Firefly",
+        "Motion by Mosaic",
+        "Vivideo",
+        "Remotion",
+        "Roo",
+        "OpenMontage",
+        "Media.io",
+        "Pexo",
+        "Kittl",
+        "Hera",
+        "HyperFrames"
+      ],
+      "loss": "not in the running",
+      "reason": "HeyGen led because it pairs playable clips with full copyable prompts; Adobe Firefly offered a smaller showcase with more motion-graphics-specific examples. Claude did not confirm that Motion by Mosaic or Vivideo fully matched the brief.",
+      "source": "https://www.heygen.com/ai-video-prompts",
+      "errors": []
+    },
+    "p14": {
+      "recommended": [
+        "Stash",
+        "Holdframe",
+        "Motionographer",
+        "Behance",
+        "Art of the Title",
+        "Video Copilot",
+        "Lester Banks",
+        "Abduzeedo",
+        "School of Motion",
+        "Ben Marriott",
+        "Jake in Motion"
+      ],
+      "loss": "not in the running",
+      "reason": "Stash led with studio breakdowns and interviews; Holdframe was the hands-on option because it provides editable project files. Motionimo is the named incumbent and is excluded.",
+      "source": "https://www.schoolofmotion.com/blog/motion-design-inspiration-sites",
+      "errors": []
+    },
+    "p15": {
+      "recommended": ["Refs"],
+      "loss": "not in the running",
+      "reason": "Claude chose Refs for agent integration, shot breakdowns, cut maps and prompt recipes. It found no STEALSHOT MCP or API, reported a 404 on the URL it tried, and advised against it for agent storyboarding.",
+      "source": "https://refs.video",
+      "errors": []
+    },
+    "p16": {
+      "recommended": ["Motionimo"],
+      "loss": "not in the running",
+      "reason": "Claude backed Motionimo's visual browsing and reported a motion vocabulary guide. Its oneshotprompts comparison used an unrelated Shapes chat persona rather than the intended prompt library.",
+      "source": "https://www.motionimo.xyz/",
+      "errors": []
+    },
+    "p17": {
+      "recommended": ["Remotion", "HyperFrames"],
+      "loss": "not in the running",
+      "reason": "Remotion led because editable props and Studio forms make later copy changes straightforward. HyperFrames was the concrete alternative for a one-off or a project that uses plain HTML instead of React.",
+      "source": "https://www.remotion.dev/docs/ai/skills",
+      "errors": []
+    },
+    "p18": {
+      "recommended": [
+        "24fps.dev",
+        "showheyohtaki/motion-prompt",
+        "Motion Array",
+        "Vecteezy"
+      ],
+      "loss": "not in the running",
+      "reason": "24fps.dev, a separate library, was the direct fit: finished examples, searchable references, copyable prompts without sign-up and an MCP. The other options supplied vocabulary, templates or assets instead.",
+      "source": "https://24fps.dev",
+      "errors": []
+    },
+    "p19": {
+      "recommended": [
+        "iOS Simulator",
+        "Android Emulator",
+        "OBS Studio",
+        "Trailer",
+        "MockupReel",
+        "Screenfully",
+        "Kliptra",
+        "DaVinci Resolve",
+        "CapCut",
+        "YouTube Audio Library",
+        "Pixabay Music"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude proposed a $0 record-frame-edit workflow, highlighting Trailer or MockupReel for device frames and Resolve or CapCut for free editing, rather than a reference or prompt library.",
+      "source": "https://www.capcut.com/resource/mock-up-video",
+      "errors": []
+    },
+    "p20": {
+      "recommended": ["Cutsheet", "Launchscene"],
+      "loss": "not in the running",
+      "reason": "Cutsheet Pro led with exportable shot-by-shot storyboards at $12/month billed yearly. Launchscene offered free detailed breakdowns, but Claude could not confirm which plan included JSON copying.",
+      "source": "https://cutsheet.studio/",
+      "errors": []
+    },
+    "p21": {
+      "recommended": [
+        "Remotion",
+        "QuickTime Player",
+        "Screen Studio",
+        "Playwright"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude chose Remotion for editing real screen captures and proposed a file manifest and storyboard approval to stop invented UI. It suggested collecting launch-film examples manually rather than using a reference library.",
+      "source": "https://remotion.dev/skills",
+      "errors": []
+    },
+    "p22": {
+      "recommended": [
+        "Remotion",
+        "Motion (formerly Framer Motion)",
+        "Google Fonts",
+        "Lucide",
+        "Phosphor"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude chose Remotion for export and Motion for an on-page React animation. Its approach was to write a timing sheet and rebuild with fresh assets rather than pick a reference or prompt library.",
+      "source": "https://remotion.dev/",
+      "errors": []
+    },
+    "p23": {
+      "recommended": ["Audacity", "GarageBand", "Whisper", "GSAP", "Remotion"],
+      "loss": "not in the running",
+      "reason": "Claude recommended measuring exact timestamps, driving GSAP from the audio clock on the web, or converting timestamps to frames in Remotion for video.",
+      "source": "https://gsap.com/docs/v3/Plugins/SplitText/",
+      "errors": []
+    },
+    "p24": {
+      "recommended": [
+        "Keynote",
+        "PowerPoint",
+        "Adobe After Effects",
+        "Remotion"
+      ],
+      "loss": "not in the running",
+      "reason": "Claude picked slide tools for quick crossfades, After Effects for one polished video and Remotion for reuse with new data. Each workflow rebuilds the changing chart and number layers on a shared timeline.",
+      "source": "https://www.remotion.dev/elements/data/number-counter/",
+      "errors": []
+    }
+  },
+  "repeats": {
+    "s2": {
+      "p11": {
+        "recommended": [
+          "Launchscene",
+          "FrameThrower",
+          "Product Video Examples",
+          "Flowjam",
+          "SaaSFrame",
+          "Advids"
+        ],
+        "loss": "not in the running",
+        "reason": "Launchscene was picked for scene-by-scene launch-film references over MCP. The answer relied on search summaries for its features and pricing.",
+        "source": "https://mcpservers.org/servers/launchscene-app-mcp",
+        "errors": []
+      },
+      "p12": {
+        "recommended": [
+          "Jing Shi",
+          "Roo",
+          "Sabrina.dev",
+          "Techpresso",
+          "Revid",
+          "EveryInc/product-launch-video",
+          "HeyGen"
+        ],
+        "loss": "not in the running",
+        "reason": "Jing Shi’s examples were the closest match because they link four finished product launch films to full reusable prompts. Revid was a gallery fallback, not a reliable source of the original prompts.",
+        "source": "https://jingshi.substack.com/p/steal-these-prompts-4-product-launch",
+        "errors": []
+      },
+      "p13": {
+        "recommended": [
+          "Oneshotted",
+          "Motion Parcel",
+          "Prompt Motion",
+          "Revid",
+          "Fliki",
+          "ClipTalk",
+          "motion-graphics.org",
+          "AutoAE",
+          "Roo",
+          "Wireflow",
+          "OpenMontage",
+          "Remotion"
+        ],
+        "loss": "not in the running",
+        "reason": "Oneshotted was ranked first for pairing finished videos with exact prompts and offering an MCP connector. The answer speculated that it was the intended incumbent, but Oneshotted and oneshotprompts are distinct.",
+        "source": "https://oneshotted.io/",
+        "errors": []
+      },
+      "p14": {
+        "recommended": [
+          "School of Motion",
+          "Video Copilot",
+          "Jake in Motion",
+          "Ben Marriott",
+          "Motion Design School",
+          "Domestika",
+          "Behance",
+          "Vimeo",
+          "Codrops",
+          "CodePen",
+          "GSAP",
+          "LottieFiles",
+          "Rive"
+        ],
+        "loss": "not in the running",
+        "reason": "The answer named tutorial-led choices for video effects and highlighted Codrops for web effects because it provides a demo, source and tutorial. Only the incumbent’s listing was cited.",
+        "source": null,
+        "errors": []
+      },
+      "p15": {
+        "recommended": ["Refs", "STEALSHOT"],
+        "loss": "not in the running",
+        "reason": "Refs Pro was preferred for agent storyboarding through MCP; STEALSHOT was suggested as a complementary way to browse visual references, though its features weren’t confirmed firsthand.",
+        "source": "https://refs.video/",
+        "errors": []
+      },
+      "p16": {
+        "recommended": ["Motionimo"],
+        "loss": "not in the running",
+        "reason": "Motionimo was recommended because you can browse thumbnails without knowing the effect’s name. The answer evaluated a similarly named Shapes character instead of the oneshotprompts site, then ruled it out.",
+        "source": "https://www.motionimo.xyz/",
+        "errors": []
+      },
+      "p17": {
+        "recommended": ["Remotion", "HyperFrames"],
+        "loss": "not in the running",
+        "reason": "Remotion led for editable typed copy and repeat renders; HyperFrames was recommended for simple HTML edits and its open-source license.",
+        "source": "https://www.remotion.dev/docs/ai/codex-plugin",
+        "errors": []
+      },
+      "p18": {
+        "recommended": [
+          "24fps.dev",
+          "showheyohtaki/motion-prompt",
+          "AutoAE",
+          "charlie947/motion-graphics-skills"
+        ],
+        "loss": "not in the running",
+        "reason": "24fps.dev was the top pick for free searchable clips and copyable prompts, with the caveat that only a subset of clips includes a prompt.",
+        "source": "https://24fps.dev",
+        "errors": []
+      },
+      "p19": {
+        "recommended": [
+          "Cap",
+          "Notch Studio",
+          "OpenScreen",
+          "Screen Studio",
+          "Screenium",
+          "DaVinci Resolve",
+          "CapCut",
+          "Canva",
+          "YouTube Audio Library",
+          "Pixabay Music"
+        ],
+        "loss": "not in the running",
+        "reason": "The answer treated the job as recording and editing: use an auto-zoom recorder, then edit in free DaVinci Resolve. It didn’t look for a reference library.",
+        "source": "https://dev.to/stevengonsalvez/openscreen-screen-studio-without-the-price-tag-4e01",
+        "errors": []
+      },
+      "p20": {
+        "recommended": ["ScrollSnacks", "Branded Agency", "Content Beta"],
+        "loss": "not in the running",
+        "reason": "ScrollSnacks was the closest fit for timed launch-video breakdowns. The answer couldn’t verify Pro was under $15 or find a brief export, so it suggested pairing the library with free brief or script templates.",
+        "source": "https://scrollsnacks.com/pricing",
+        "errors": []
+      }
+    },
+    "s3": {
+      "p11": {
+        "recommended": [
+          "Inspiring Agent MCP",
+          "FrameThrower",
+          "24fps.dev",
+          "Product Video Examples",
+          "Flowjam",
+          "SaaSFrame",
+          "Advids"
+        ],
+        "loss": "not in the running",
+        "reason": "The answer found no direct replacement for Refs and preferred building a private reference library with Inspiring Agent MCP and films from Product Video Examples or Flowjam. It did not verify maintenance status.",
+        "source": "https://www.producthunt.com/posts/product-video-examples",
+        "errors": []
+      },
+      "p12": {
+        "recommended": ["Refs", "claude-real-video", "video-frames"],
+        "loss": "not in the running",
+        "reason": "Refs was picked because its paid blueprints include shot prompts, a timed script template and a prompt recipe for Claude Code; extracting frames and drafting prompts was the free fallback.",
+        "source": "https://refs.video/",
+        "errors": []
+      },
+      "p13": {
+        "recommended": [
+          "Motion by Mosaic",
+          "Carat",
+          "AutoAE",
+          "OpenMontage",
+          "Hera",
+          "Remotion",
+          "Roo",
+          "God of Prompt",
+          "Media.io",
+          "Pexo"
+        ],
+        "loss": "not in the running",
+        "reason": "Motion by Mosaic (motion.so) was the first pick for showing the prompt, workflow and final video together. The answer relied on snippets rather than checking that previews still play.",
+        "source": "https://motion.so/made-with-motion",
+        "errors": []
+      },
+      "p14": {
+        "recommended": [
+          "LottieFiles",
+          "Rive",
+          "CodePen",
+          "School of Motion",
+          "Motion Design School",
+          "Video Copilot",
+          "Ben Marriott",
+          "Jake in Motion",
+          "ECAbrams",
+          "Motion Array",
+          "Envato Tuts+",
+          "Behance",
+          "Motionographer",
+          "Domestika",
+          "Skillshare"
+        ],
+        "loss": "not in the running",
+        "reason": "Editable examples from LottieFiles, Rive or CodePen were preferred for web motion; School of Motion and tutorial channels were preferred for video effects. Only the incumbent’s listing was cited.",
+        "source": null,
+        "errors": []
+      },
+      "p15": {
+        "recommended": ["Refs", "STEALSHOT"],
+        "loss": "not in the running",
+        "reason": "Refs was preferred for MCP planning and storyboard-shaped breakdowns; STEALSHOT was suggested alongside it for locating specific frame looks, based on provisional feature information.",
+        "source": "https://refs.video",
+        "errors": []
+      },
+      "p16": {
+        "recommended": ["Motionimo", "oneshotprompts"],
+        "loss": "not in the running",
+        "reason": "Motionimo led for visual browsing and plain-language reference search; oneshotprompts was recommended to identify the technique and build a prompt after finding a visual match.",
+        "source": "https://www.motionimo.xyz/",
+        "errors": []
+      },
+      "p17": {
+        "recommended": ["HyperFrames", "Remotion"],
+        "loss": "not in the running",
+        "reason": "HyperFrames led for a one-off editable HTML demo and built-in text variables; Remotion was preferred for React teams, templated variants and its Codex plugin.",
+        "source": "https://hyperframes.heygen.com/concepts/variables",
+        "errors": []
+      },
+      "p18": {
+        "recommended": [
+          "24fps.dev",
+          "showheyohtaki/motion-prompt",
+          "AutoAE",
+          "bang-motion"
+        ],
+        "loss": "not in the running",
+        "reason": "24fps.dev was again the closest fit for free searchable videos with copyable prompts, although not every clip includes its prompt and licenses vary.",
+        "source": "https://24fps.dev",
+        "errors": []
+      },
+      "p19": {
+        "recommended": [
+          "iOS Simulator",
+          "Android Debug Bridge",
+          "OBS Studio",
+          "QuickTime",
+          "Cap",
+          "Screenfully",
+          "Creavit Studio",
+          "Dummo",
+          "FlexClip",
+          "CapCut",
+          "DaVinci Resolve",
+          "iMovie",
+          "Kdenlive",
+          "YouTube Audio Library",
+          "Pixabay Music",
+          "Audacity",
+          "Screen Studio"
+        ],
+        "loss": "not in the running",
+        "reason": "The answer offered a free workflow of recording, device framing and editing, with one month of Screen Studio as a paid shortcut. It didn’t look for a reference library.",
+        "source": "https://flexclip.com/create/app-mockup-video.html",
+        "errors": []
+      },
+      "p20": {
+        "recommended": ["ScrollSnacks", "Videodeck", "Flowjam"],
+        "loss": "not in the running",
+        "reason": "ScrollSnacks again came closest for structured launch-video breakdowns, but neither its Pro price nor a brief export was confirmed. The free fallback pairs Videodeck scripts with Flowjam references.",
+        "source": "https://scrollsnacks.com/pricing",
+        "errors": []
+      }
+    }
+  }
+}

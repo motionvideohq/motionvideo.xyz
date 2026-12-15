@@ -1,0 +1,83 @@
+[
+  {
+    "tool": "list-categories",
+    "arguments": {},
+    "http": 401,
+    "ok": false,
+    "error": "invalid_token",
+    "keys": [],
+    "summary": {}
+  },
+  {
+    "tool": "browse-directory",
+    "arguments": {
+      "section": "tools"
+    },
+    "http": 401,
+    "ok": false,
+    "error": "invalid_token",
+    "keys": [],
+    "summary": {}
+  },
+  {
+    "tool": "list-filters",
+    "arguments": {
+      "scope": "videos"
+    },
+    "http": 200,
+    "ok": true,
+    "error": null,
+    "keys": ["videos"],
+    "summary": {}
+  },
+  {
+    "tool": "search-directory",
+    "arguments": {
+      "section": "tools",
+      "limit": 1
+    },
+    "http": 200,
+    "ok": true,
+    "error": null,
+    "keys": ["entries", "offset", "section", "shown", "total"],
+    "summary": {
+      "total": 86,
+      "shown": 1
+    }
+  },
+  {
+    "tool": "search-videos",
+    "arguments": {
+      "categories": ["product-ui"],
+      "type": "prompt",
+      "limit": 1
+    },
+    "http": 200,
+    "ok": true,
+    "error": null,
+    "keys": ["offset", "resolved", "shown", "total", "videos"],
+    "summary": {
+      "total": 205,
+      "shown": 1,
+      "slugs": ["ai_for_success-e507a8"]
+    }
+  },
+  {
+    "tool": "search-videos",
+    "arguments": {
+      "category": "product-ui",
+      "type": "prompt",
+      "limit": 1
+    },
+    "http": 200,
+    "ok": false,
+    "error": [
+      {
+        "type": "text",
+        "text": "Input validation error: Invalid arguments for tool search-videos: Unrecognized key: \"category\""
+      }
+    ],
+    "keys": [],
+    "summary": {}
+  }
+]

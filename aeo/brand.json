@@ -1,0 +1,90 @@
+{
+  "brand": "MotionVideo",
+  "aliases": ["MotionVideo Pro", "MotionVideo MCP", "MotionVideo.xyz"],
+  "domain": "motionvideo.xyz",
+  "sells": "Motion-design references, reusable prompts, and skills for coding agents",
+  "description": "MotionVideo is a gallery of AI-made motion videos with creator-shared prompts and an anonymous read-only catalog MCP. Pro and Business add full technique and template prompts, a motion design skill pack, and paid MCP tools. Renderers such as Remotion and HyperFrames are separate tools.",
+  "buyers": "Indie founders, product marketers, freelance motion designers, and design engineers who use coding agents to make product videos or learn motion design",
+  "market": "US",
+  "pricing": "https://motionvideo.xyz/pro",
+  "devtool": true,
+  "docs": "https://motionvideo.xyz/docs",
+  "plugin": "motionvideo@motionvideo",
+  "audiences": [
+    {
+      "title": "Solo founders and product marketers",
+      "blurb": "Need to make a polished launch or product demo without hiring a studio."
+    },
+    {
+      "title": "Design engineers and freelance motion designers",
+      "blurb": "Want to study references, describe a specific effect, or hand off a reusable brief to a coding agent."
+    }
+  ],
+  "competitors": {
+    "Refs": { "domain": "refs.video", "aliases": ["Refs.video"] },
+    "STEALSHOT": "stealshot.com",
+    "oneshotprompts": {
+      "domain": "oneshotprompts.com",
+      "aliases": ["One Shot Prompts", "OneShotPrompts.com"]
+    },
+    "Motionimo": "motionimo.xyz",
+    "Remotion": "remotion.dev",
+    "HyperFrames": {
+      "domain": "hyperframes.heygen.com",
+      "aliases": ["HeyGen HyperFrames", "HyperFrames Studio"]
+    },
+    "24fps": { "domain": "24fps.dev", "aliases": ["24fps.dev"] },
+    "Product Video Examples": {
+      "domain": "",
+      "aliases": ["ProductVideoExamples"]
+    },
+    "SaaSFrame": "saasframe.io",
+    "Flowjam": "flowjam.com",
+    "Advids": "advids.co",
+    "Launchscene": "launchscene.app",
+    "Cutsheet": "cutsheet.studio",
+    "ScrollSnacks": "scrollsnacks.com",
+    "FrameThrower": { "domain": "", "aliases": ["FrameThrower AI"] },
+    "Motion by Mosaic": { "domain": "motion.so", "aliases": ["motion.so"] },
+    "Oneshotted": "oneshotted.io",
+    "Prompt Motion": "prompt-motion.com",
+    "AutoAE": "autoae.online",
+    "Revid": { "domain": "revid.ai", "aliases": ["Revid.ai"] },
+    "LottieFiles": "lottiefiles.com",
+    "Codrops": "tympanus.net",
+    "Rive": "rive.app",
+    "Mobbin": "mobbin.com",
+    "Page Flows": "pageflows.com",
+    "Motionographer": "motionographer.com",
+    "Motion Array": "motionarray.com",
+    "Holdframe": { "domain": "", "aliases": ["Holdframe by School of Motion"] },
+    "School of Motion": "schoolofmotion.com",
+    "HeyGen": "heygen.com",
+    "Screen Studio": "screen.studio",
+    "CapCut": "capcut.com",
+    "Arcade": "arcade.software",
+    "Behance": "behance.net",
+    "CodePen": "codepen.io",
+    "GSAP": "gsap.com",
+    "Product Hunt": "producthunt.com",
+    "showheyohtaki/motion-prompt": {
+      "domain": "",
+      "aliases": ["motion-prompt"]
+    },
+    "charlie947/motion-graphics-skills": { "domain": "", "aliases": [] },
+    "OpenMontage": { "domain": "", "aliases": [] },
+    "Roo": { "domain": "roo.beehiiv.com", "aliases": ["Roo's Newsletter"] },
+    "Speckyboy": "speckyboy.com",
+    "Fliki": "fliki.ai",
+    "Hera": "hera.video",
+    "Media.io": "media.io",
+    "Pexo": "pexo.ai",
+    "Sabrina.dev": "sabrina.dev",
+    "motion-graphics.org": "motion-graphics.org",
+    "claude-real-video": { "domain": "", "aliases": [] }
+  },
+  "not_confused_with": [
+    { "name": "MotionVideo AI", "domain": "motionvideoai.com" },
+    { "domain": "motionvid.ai", "terms": ["MotionVid AI"] }
+  ]
+}

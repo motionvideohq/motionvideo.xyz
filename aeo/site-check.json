@@ -1,0 +1,377 @@
+{
+  "domain": "motionvideo.xyz",
+  "homepage": {
+    "status": 200,
+    "final_url": "https://motionvideo.xyz/",
+    "raw_html_text_chars": 2802,
+    "schema_types": ["Organization", "Person", "WebSite"],
+    "canonical": "https://motionvideo.xyz/"
+  },
+  "robots_txt": {
+    "status": 200,
+    "paths_checked": ["/", "/blog/", "/docs/", "/pro"],
+    "blocked_paths": {}
+  },
+  "crawler_fetch": {
+    "OAI-SearchBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "ChatGPT-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "GPTBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "PerplexityBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Perplexity-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "ClaudeBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Claude-User": {
+      "status": 200,
+      "challenged": false
+    },
+    "Googlebot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Bingbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "Meta-ExternalAgent": {
+      "status": 200,
+      "challenged": false
+    },
+    "Amazonbot": {
+      "status": 200,
+      "challenged": false
+    },
+    "DuckAssistBot": {
+      "status": 200,
+      "challenged": false
+    },
+    "MistralAI-User": {
+      "status": 200,
+      "challenged": false
+    }
+  },
+  "crawler_fetch_caveat": "The CDN test sends each crawler's user agent from your own IP address. Cloudflare and other CDNs verify real bots by their IP addresses, so this can be wrong both ways: a CDN may block the fake bot while letting the real one in (common for Googlebot and Bingbot), or let the fake one in while blocking the real one. Confirm a block in the CDN's bot settings or server logs before fixing it.",
+  "llms_txt": {
+    "status": 200,
+    "present": true,
+    "lines": 80
+  },
+  "pricing_page": {
+    "url": "https://motionvideo.xyz/pro",
+    "status": 200,
+    "raw_html_text_chars": 4747,
+    "prices_in_raw_html": []
+  },
+  "sitemap": {
+    "sitemaps_found": ["https://motionvideo.xyz/sitemap.xml"],
+    "fetch_errors": [],
+    "urls_counted": 13752,
+    "urls_with_lastmod": 5877,
+    "newest_lastmod": "2026-11-22",
+    "distinct_lastmod_dates": 70,
+    "note": ""
+  },
+  "subdomain_robots_txt": {},
+  "crawl": [
+    {
+      "url": "https://motionvideo.xyz/",
+      "status": 200,
+      "text_chars": 2802,
+      "canonical": "https://motionvideo.xyz/",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/pro",
+      "status": 200,
+      "text_chars": 4747,
+      "canonical": "https://motionvideo.xyz/pro",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/docs",
+      "status": 200,
+      "text_chars": 3184,
+      "canonical": "https://motionvideo.xyz/docs",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/es/docs",
+      "status": 200,
+      "text_chars": 3432,
+      "canonical": "https://motionvideo.xyz/es/docs",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/fr/docs",
+      "status": 200,
+      "text_chars": 3498,
+      "canonical": "https://motionvideo.xyz/fr/docs",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/zh/docs",
+      "status": 200,
+      "text_chars": 2568,
+      "canonical": "https://motionvideo.xyz/zh/docs",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ko/docs",
+      "status": 200,
+      "text_chars": 2700,
+      "canonical": "https://motionvideo.xyz/ko/docs",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ja/docs",
+      "status": 200,
+      "text_chars": 2744,
+      "canonical": "https://motionvideo.xyz/ja/docs",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/de/docs",
+      "status": 200,
+      "text_chars": 3363,
+      "canonical": "https://motionvideo.xyz/de/docs",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/pt/docs",
+      "status": 200,
+      "text_chars": 3411,
+      "canonical": "https://motionvideo.xyz/pt/docs",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ru/docs",
+      "status": 200,
+      "text_chars": 3348,
+      "canonical": "https://motionvideo.xyz/ru/docs",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/extras/articles",
+      "status": 200,
+      "text_chars": 9784,
+      "canonical": "https://motionvideo.xyz/extras/articles",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/category/product-ui",
+      "status": 200,
+      "text_chars": 2632,
+      "canonical": "https://motionvideo.xyz/category/product-ui",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/skills/product-films",
+      "status": 200,
+      "text_chars": 3785,
+      "canonical": "https://motionvideo.xyz/skills/product-films",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/docs/mcp",
+      "status": 200,
+      "text_chars": 16690,
+      "canonical": "https://motionvideo.xyz/docs/mcp",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/es/docs/mcp",
+      "status": 200,
+      "text_chars": 16978,
+      "canonical": "https://motionvideo.xyz/es/docs/mcp",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/fr/docs/mcp",
+      "status": 200,
+      "text_chars": 17049,
+      "canonical": "https://motionvideo.xyz/fr/docs/mcp",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/zh/docs/mcp",
+      "status": 200,
+      "text_chars": 16029,
+      "canonical": "https://motionvideo.xyz/zh/docs/mcp",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ko/docs/mcp",
+      "status": 200,
+      "text_chars": 16160,
+      "canonical": "https://motionvideo.xyz/ko/docs/mcp",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ja/docs/mcp",
+      "status": 200,
+      "text_chars": 16212,
+      "canonical": "https://motionvideo.xyz/ja/docs/mcp",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/de/docs/mcp",
+      "status": 200,
+      "text_chars": 16895,
+      "canonical": "https://motionvideo.xyz/de/docs/mcp",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/pt/docs/mcp",
+      "status": 200,
+      "text_chars": 16937,
+      "canonical": "https://motionvideo.xyz/pt/docs/mcp",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ru/docs/mcp",
+      "status": 200,
+      "text_chars": 16879,
+      "canonical": "https://motionvideo.xyz/ru/docs/mcp",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/extras/resources",
+      "status": 200,
+      "text_chars": 2497,
+      "canonical": "https://motionvideo.xyz/extras/resources",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/docs/api",
+      "status": 200,
+      "text_chars": 4683,
+      "canonical": "https://motionvideo.xyz/docs/api",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/es/docs/api",
+      "status": 200,
+      "text_chars": 4931,
+      "canonical": "https://motionvideo.xyz/es/docs/api",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/fr/docs/api",
+      "status": 200,
+      "text_chars": 4998,
+      "canonical": "https://motionvideo.xyz/fr/docs/api",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/zh/docs/api",
+      "status": 200,
+      "text_chars": 4062,
+      "canonical": "https://motionvideo.xyz/zh/docs/api",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ko/docs/api",
+      "status": 200,
+      "text_chars": 4193,
+      "canonical": "https://motionvideo.xyz/ko/docs/api",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ja/docs/api",
+      "status": 200,
+      "text_chars": 4237,
+      "canonical": "https://motionvideo.xyz/ja/docs/api",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/de/docs/api",
+      "status": 200,
+      "text_chars": 4860,
+      "canonical": "https://motionvideo.xyz/de/docs/api",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/pt/docs/api",
+      "status": 200,
+      "text_chars": 4910,
+      "canonical": "https://motionvideo.xyz/pt/docs/api",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ru/docs/api",
+      "status": 200,
+      "text_chars": 4844,
+      "canonical": "https://motionvideo.xyz/ru/docs/api",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/docs/skill",
+      "status": 200,
+      "text_chars": 20415,
+      "canonical": "https://motionvideo.xyz/docs/skill",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/es/docs/skill",
+      "status": 200,
+      "text_chars": 20663,
+      "canonical": "https://motionvideo.xyz/es/docs/skill",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/fr/docs/skill",
+      "status": 200,
+      "text_chars": 20730,
+      "canonical": "https://motionvideo.xyz/fr/docs/skill",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/zh/docs/skill",
+      "status": 200,
+      "text_chars": 19794,
+      "canonical": "https://motionvideo.xyz/zh/docs/skill",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ko/docs/skill",
+      "status": 200,
+      "text_chars": 19925,
+      "canonical": "https://motionvideo.xyz/ko/docs/skill",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/ja/docs/skill",
+      "status": 200,
+      "text_chars": 19969,
+      "canonical": "https://motionvideo.xyz/ja/docs/skill",
+      "noindex": false
+    },
+    {
+      "url": "https://motionvideo.xyz/de/docs/skill",
+      "status": 200,
+      "text_chars": 20592,
+      "canonical": "https://motionvideo.xyz/de/docs/skill",
+      "noindex": false
+    }
+  ],
+  "problems": [
+    "No prices found in the raw HTML of /pro. If the page shows prices, they're in images or JavaScript, so AI can't quote them."
+  ],
+  "could_not_fetch": []
+}

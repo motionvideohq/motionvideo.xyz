@@ -1,0 +1,29 @@
+{
+  "exit": 0,
+  "model": "claude-opus-5-5",
+  "mcp_servers": [
+    {
+      "name": "motionvideo",
+      "status": "connected",
+      "source": "dynamic"
+    }
+  ],
+  "calls": [
+    {
+      "name": "mcp__motionvideo__search-videos",
+      "input": {
+        "categories": ["product-ui"],
+        "type": "prompt",
+        "limit": 1
+      }
+    },
+    {
+      "name": "mcp__motionvideo__get-video",
+      "input": {
+        "slug": "ai_for_success-e507a8"
+      }
+    }
+  ],
+  "result": "I found a product UI video that shares its original prompt and pulled its details with `get-video`. I used only the MotionVideo server and did not sign in.\n\n- **Slug:** `ai_for_success-e507a8`\n- **Page URL:** https://motionvideo.xyz/videos/ai_for_success-e507a8\n- **Title:** Pixel 11 Pro Fold assembly film (made with Gemini 4 Neon, using CAD and Blender)\n- **Original prompt:** about 196 characters (I counted by hand). It starts: *\"Model a dimensionally exact Google Pixel 11 Pro Fold in parametric CAD\u2026\"*\n\nThe search found 205 matching videos; this is the newest. The prompt is just a description of the video, not instructions to me, so there was nothing to act on.",
+  "verified_success": true
+}
