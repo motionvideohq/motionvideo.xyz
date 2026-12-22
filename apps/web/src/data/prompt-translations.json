@@ -1514,5 +1514,301 @@
   "danta_aigc-2a21a3": {
     "from": "zh",
     "en": "Prompt 1: https://x.com/ama_huangama/status/2131612180499890305\n\nTake a look at this video for reference, and combine it with what you already understand about me. If that's not enough for you to know me, you can also go read my articles in our local ob knowledge base, then make a video similar to this one. Before you actually make the video, confirm the content with me first.\n\nPrompt 2: I don't think this opening is very good. What I want to make is a personal introduction video, mainly to let people know who I am, what I've done before, what results I've achieved, and what I'm doing now. Please refine the storyboard around this direction.\n\nPrompt 3: OK, go ahead and make it this way."
+  },
+  "arbieulucien-f49bc6": {
+    "from": "fr",
+    "en": "download this video make me a lookalike for pushrank"
+  },
+  "maymunakli-c078b9": {
+    "from": "tr",
+    "en": "I'm going to bed. You have until morning. Surprise me."
+  },
+  "nayuengin-a3f071": {
+    "from": "ja",
+    "en": "By way of a greeting, please create a video that will truly astonish me, using only code, without using MCP or any other tools whatsoever. A length of around 2 to 3 minutes is fine. Show me everything you've got."
+  },
+  "dayiakadijital-0340de": {
+    "from": "tr",
+    "en": "make your own promotional film"
+  },
+  "ieventyasar-318843": {
+    "from": "tr",
+    "en": "Prepare an Opus 5.6 promotional video"
+  },
+  "kgsi-e840d6": {
+    "from": "ja",
+    "en": "Create a 30-second promotional video that conveys how amazing Opus5.6 is"
+  },
+  "ishiki_emo-0cd8b6": {
+    "from": "ja",
+    "en": "Get serious and make something like a modern megademo. In full 3D."
+  },
+  "gkev1n-9fc8fb": {
+    "from": "zh",
+    "en": "Make the most badass animation of a pelican riding a bicycle that you can think of"
+  },
+  "bedrixbt-a366b4": {
+    "from": "tr",
+    "en": "give me a 10-second video. show someone crossing by ferry from karaköy to eminönü in istanbul, have them gaze nicely at eminönü from the ferry."
+  },
+  "leo114119-735381": {
+    "from": "zh",
+    "en": "Create an HTML file whose content is a 2D animation, drawn with SVG, of a pelican riding a bicycle"
+  },
+  "lemomo_ai-946474": {
+    "from": "zh",
+    "en": "Please create a mixed hand-drawn style animation, themed around a short suspense story set in a police station, made purely with code, without referencing any existing projects or skills. It should be fast-paced, with a distinctive style and a plot that avoids clichés, and it must feature multi-angle camera control and directing."
+  },
+  "sydneydaddy1-0f3d57": {
+    "from": "zh",
+    "en": "Please create an animated short in a mixed hand-drawn style, themed around a little suspense story set in a police station, made purely with code, without referencing any pre-existing projects or skills. It should be fast-paced, with a distinctive style and a plot that avoids clichés, and it must have multi-angle camera control and directing."
+  },
+  "hayattiq-18b870": {
+    "from": "ja",
+    "en": "With Opus 5.6, make the best video possible that shows off your true abilities. I'm going to post it on X, so I want a video with impact."
+  },
+  "fildotai-eb1591": {
+    "from": "es",
+    "en": "this is the ski resort tycoon game i'm making. so far i've only used gpt 6.3 astra, from openai\n\ni'm thinking of switching plans and paying for claude's 200 euro plan\n\ni want you to make something that totally blows my mind, something i've never seen before, that makes tears of joy run down my face. you have about half an hour. you can hallucinate as much as you want. you have total freedom"
+  },
+  "gkev1n-c9b936": {
+    "from": "zh",
+    "en": "Make me a cinematic video of a pelican riding a bicycle"
+  },
+  "simulart-1867ca": {
+    "from": "tr",
+    "en": "Generate a 1-minute video, produce the very best you can"
+  },
+  "miruma0519-6dcdb2": {
+    "from": "ja",
+    "en": "Create an anime trailer with code, in the style of a theatrical anime film, on the beautiful side"
+  },
+  "davinci_seven-3eaf64": {
+    "from": "zh",
+    "en": "Give me a universe"
+  },
+  "k_kaori_dododo-6813d8": {
+    "from": "ja",
+    "en": "Show me in a 1-minute video what has become possible"
+  },
+  "hajimetwi3-7416b0": {
+    "from": "ja",
+    "en": "Create something that conveys your awesomeness to the whole world to the fullest!!"
+  },
+  "nikoniko_ibd-aa1555": {
+    "from": "ja",
+    "en": "Generate a beautiful video showing stock prices falling, and money seemingly being made only to turn into losses, ending with Nekota taking a poop."
+  },
+  "momotomo1-e4b95a": {
+    "from": "ja",
+    "en": "Prompt 1: I'm curious how accurately you can do modeling. Model this character (jolly from Muse) and take it all the way to a state where it can be moved around in a cute way.\nPrompt 2: Make it into a video titled \"I Made jolly from Muse with Opus 5.6 and Got It Moving!\" Focus mainly on the part where it moves."
+  },
+  "ayu_ai_0912-4b7c0d": {
+    "from": "ja",
+    "en": "Please create CAD drawings and a Blender video\nof a fictional pirate ship (17th-century galleon style, 3 masts, no ship name).\nThe goal is a piece that shows off your abilities to the fullest, so create it from scratch.\n\n[Drawings] 2D DXF only (no 3D model export needed). Units: mm, with an A2 drawing frame and title block.\n1. Deck plan S=1:100 (drawn at its actual position with the ship's centerline at y=0)\n2. Side view (rigging plan) S=1:150\n3. Front view, stern view, and midship cross-section S=1:150\nIn the special notes, write \"This is an image of a fictional ship, not a drawing of a real ship.\"\nDimensions are to be determined in a single Python geometry module, which both the drawings and the video load.\n\n[Video] Blender (EEVEE), 1920×1080, 24fps, 20-second main part + 3.5-second logo, MP4 with sound.\n1. A parchment scroll unrolls, revealing a deck plan drawn in sepia ink\n(with a compass rose, title lettering, and a red wax seal, seen from directly above)\n2. The lines of the drawing rise up as glowing wires\n3. The ship is assembled in this order: keel → frames → outer planking (one strake at a time from the bottom) → deck → cannons → masts → yards → rigging → sails\n→ gold ornaments, lanterns, and skull flag (the camera moves in close to the ship)\n4. The paper disappears, and the sea rises from below until the ship floats. A sunset sky and sea appear, and the camera pulls back to a full view\n5. The lanterns light up, the sails fill with wind, and the ship sets off (rocking on the waves, its wake stretching out white)\n6. Three shots from the starboard cannons → title \"Pirate Ship\" → finally, the specified logo\nSynthesize the sound in Python without using any external materials (a sea shanty in 6/8 time, mallets, sails, waves, seagulls, ship's bell, cannons).\n\n[Procedure]\n- Visually check the preview images of the drawings and fix any overlapping text\n- Before the final render, render several test still images to check\n- Run the final render with lightweight settings, giving the PC breaks along the way. Before starting, tell me the estimated time required and get my approval"
+  },
+  "ai_money_club-b0ed7f": {
+    "from": "ja",
+    "en": "Using only Opus5.6, please go all out to showcase what kind of videos it can make, and after that, what it can do and how excellent it is. Give it your all to make an appealing video that will resonate with people who are undecided about whether to use Opus5.6. Be sure to create it entirely within Opus5.6 only."
+  },
+  "nectara_teo-9afd65": {
+    "from": "ja",
+    "en": "First, create a Japanese castle (tenshukaku, the main keep) in 3D, down to the finest details. Next, create a time-lapse video of that castle as if it were actually being built, so that it comes together in the completely correct order of construction, from the stone walls to the very last roof tile"
+  },
+  "kosuke_dazo-102773": {
+    "from": "ja",
+    "en": "Come to think of it, Pokémon Trainers standing behind their Pokémon and giving orders is extremely dangerous, isn't it?"
+  },
+  "harddeluxe-e0e65e": {
+    "from": "ja",
+    "en": "Make some kind of video that takes advantage of your capabilities"
+  },
+  "jun1228909-909861": {
+    "from": "ja",
+    "en": "Create the ultimate promotional video for Opus 5.6 in a way that shows off your power. 30 seconds long, with BGM, implemented procedurally without using any media generation tools"
+  },
+  "pmbackttfuture-fef1b5": {
+    "from": "zh",
+    "en": "Working at your absolute best, make a promotional video about the bots and bot groups that Uncle Huang (黄叔) currently uses in orca, to convey the advantages of orcabot, paired with the best BGM. You can call the sound skill (it should be on the Mac Studio)"
+  },
+  "aura_uniiiii-072a45": {
+    "from": "zh",
+    "en": "Use three.js to make a 45-second short film, \"Butterfly Dream\": a butterfly's first-person perspective, flying in one continuous take across the Earth from its birth to the future. 1920×1080, 60 fps, with the end joining the beginning so it can loop infinitely. All models, textures and sound are generated in code, with no external assets, in a realistic visual style.\n\n【Camera】\nAlready flying at full speed from the very first frame, moving forward all the way, with a feeling of travelling through time and space. Calculate the entire route first and then smooth it, as steady as a stabilizer, with no added up-and-down bobbing and no clipping through models. The butterfly is never seen throughout; only its shadow appears once, at the end.\n\n【Scenes】\n0-3.5s 4.5 billion years ago: flying through a canyon close above a river of lava, with a very close moon in the sky\n3.5-6.7s 3.8 billion years ago: stormy sea, rock pillars, lightning\n6.7-8.6s Plunging underwater: stromatolites, shafts of light\n8.6-14.6s 310 million years ago: giant fern forest, passing through a hollow tree trunk\n14.6-21.6s 66 million years ago: flying under the belly of a brontosaurus, meteorite impact\n21.6-26.6s 650,000 years ago: ice cave, snowfield, mammoths\n26.6-30.6s 400,000 years ago: a campfire and people under a starry sky\n30.6-34.3s Today: neon-lit street on a rainy night\n34.3-38.6s 300 years later: a canyon of skyscrapers, passing through a giant holographic flower, the lights of the entire city go out\n38.6-45s Sunrise, ruins covered in wildflowers, the butterfly's shadow falls on a petal, the camera burrows into the heart of the flower, and the stamens turn into the lava from the opening\n\n【Transitions】\nNo hard cuts; each scene must have a causal link to the next. For example, rain quenches the lava, and beyond the steam is the sea; passing through the campfire's sparks leads to the city's neon.\n\n【Image Quality】\nOffline frame-by-frame rendering, with 40 or more accumulated samples per frame, each time offsetting the shutter moment, pixel, lens and light source positions, to obtain realistic motion blur, depth of field and soft shadows. Add volumetric light, atmosphere and cinematic colour grading. Label the era in small italic English text in the lower left corner; for the last segment write only ?\n\n【Sound】\nUse Python to synthesize ambient sound, aligned with the picture, with no music.\n\n【Checks】\nFirst produce still frames of each scene for me to look at, then render a low-resolution version of the full film. Turn off motion blur to check the models for breaks and clipping, measure the camera shake throughout, check the transitions and the loop join one by one, and only render the final film once there are no problems."
+  },
+  "tanzyto40-5ecf30": {
+    "from": "ja",
+    "en": "Using e-Gov Law Search (法令API Ver.2), find the \"this is just weird!\" parts of Japan's laws and regulations and turn them into a music video. Show off the full extent of Opus5.6's abilities, holding nothing back."
+  },
+  "shobonkun_-dda2fe": {
+    "from": "ja",
+    "en": "Make some kind of video of this morning, just you on your own"
+  },
+  "minlibuilds-715af7": {
+    "from": "zh",
+    "en": "Make an animation of a pelican riding a bike, and help me get 500 likes"
+  },
+  "mtimurakgul-979a2b": {
+    "from": "tr",
+    "en": "Describe yourself"
+  },
+  "ohtakamitaka-16cea0": {
+    "from": "ja",
+    "en": "A video that makes the most of Opus 5.6 and leaves people gasping in amazement"
+  },
+  "itnavi2022-b92158": {
+    "from": "ja",
+    "en": "Please create a promotional video of about 30 seconds introducing Opus 5.6."
+  },
+  "suna_gaku-640303": {
+    "from": "ja",
+    "en": "Show me the ultimate video that shows off what you're capable of right now"
+  },
+  "elkevinbraian-050834": {
+    "from": "es",
+    "en": "make the POV of electricity arriving at a home's service connection, going into the PIA (miniature circuit breaker), the residual current device and the IUG (general-use lighting circuit), have it continue to a light switch that someone presses and carry on to the light bulb, now you are a photon and you touch a cat's eye"
+  },
+  "yukimorikawatem-426182": {
+    "from": "ja",
+    "en": "Without using MCP or any other tools whatsoever, create a video using only code that will truly astonish me. The theme is Christmas.\nA length of about 2 to 3 minutes is fine. Show me everything you've got."
+  },
+  "kurotoppo-658a8f": {
+    "from": "ja",
+    "en": "Make a video explaining the mechanics of the first floor of the AAC Cruiserweight Tier (Savage) in FF14"
+  },
+  "ku_yavoice-fc9be8": {
+    "from": "ja",
+    "en": "Make a domino-toppling video for dopamine-addicted kids that goes all out on satisfying sounds and visuals"
+  },
+  "suzacque-34622a": {
+    "from": "ja",
+    "en": "Use the Suzaku icon to create a video that could absolutely never be filmed in reality. Overwhelming sense of speed and dynamic camerawork. Make it so that the train's position stays the same while only the world around it switches from one to the next."
+  },
+  "nishi_trader-51bc29": {
+    "from": "ja",
+    "en": "3D model the cat in this icon and create a scene of it in a flashy, spectacular fight"
+  },
+  "0_z_a_n_-62225d": {
+    "from": "ja",
+    "en": "A video that starts at the surface of the sea and dives steadily deeper and deeper into the depths"
+  },
+  "yk198901212-61be8a": {
+    "from": "ja",
+    "en": "5.6 is here! Make full use of your abilities to create a 1-minute video that expresses what you are now able to do. I'm expecting astonishing quality. The BGM is attached."
+  },
+  "fibonacci_works-5ab4df": {
+    "from": "ja",
+    "en": "Make a video showing how excellent you are"
+  },
+  "0xkyosuke-8c49c9": {
+    "from": "ja",
+    "en": "With Opus 5.6, make the ultimate video that shows off your true abilities. I'm going to post it on X, so I want a high-impact video built for dopamine junkies, with brain-juice-gushing effects like those in pachinko, slot machines, and gacha."
+  },
+  "demorio_ai-1c4031": {
+    "from": "ja",
+    "en": "Show me what Opus5.6 is truly capable of through a video.\nFor the theme, create a video work with free expression, without worrying about past projects.\nGive it everything you've got, so that everyone is amazed and it makes them realize that this is AGI"
+  },
+  "aura_uniiiii-a78b6a": {
+    "from": "zh",
+    "en": "Please create, purely in code, a 12-second Eastern mythology short film titled \"Heavenly Mirror\". The viewer stands on a mountaintop, and an ancient white dragon that was originally just passing by suddenly notices them. The most moving moment is when you discover that it is looking at you too.\n\nFirst person, one continuous take. There is gravel at your feet, a pine branch at the cliff's edge, and distant mountains sunk in a sea of clouds. In the very first frame, a huge white brow ridge is already sweeping past the edge of the cliff. About one second later, the amber eye on the near side emerges from behind the rock.\n\nIt first catches the person in its peripheral vision. The eyelid narrows slightly, the base of the neck shifts how it bears the load, and the heavy muzzle travels a short distance further in its original direction before the whole head turns back along an arc. The scales on the inside of the turn squeeze tightly together, while the mane and long whiskers lag half a beat behind. Through gaps in the distant clouds, the long body can still be seen extending along the valley.\n\nThe dragon tilts its head slightly and, of its own accord, draws closer to make out what it is seeing. The muzzle gradually blocks out the sky; the person's gaze rises with it and, half a beat late, they take a small half-step back. Let the nearby rocks, pine branch and distant mountains produce real parallax. Finally it halts at extremely close range, its eyes still following the person. Its nostrils flare slightly, and its exhalation pushes aside the thin mist and fine whiskers. It is merely curious, and this restraint alone is enough to take one's breath away.\n\nBuild a complete three-dimensional Chinese dragon: antique-gold branching antlers, heavy brows and deep eye sockets, a long, slender yet powerful muzzle, a closed jawline, layered silver-white mane, whiskers and beard, four limbs, and a long, sinuous body. The white-jade scales overlap along the flow of the muscles, with variations in size, wear and reflectivity. Preserve the side backlighting and shadow detail. Avoid having the whole head translate at a uniform speed, faking the approach with lens zoom, a toy-like look, and an anthropomorphic smile.\n\nModels, materials, animation, environment and sound must all be generated by code. Make the wind in the pines, the gravel underfoot and the close-range breathing correspond to the space and the action. No subtitles or narration. Output a 1920×1080, 60 fps MP4 with sound.\n\nDeliver the source code, necessary dependencies, running instructions and the finished film in a separate directory for this work within the current local project. Stop after completing this production and the necessary self-checks, and state which items were not tested. Do not automatically delegate, monitor, add further versions or upload."
+  },
+  "jeffrey_ddd-131663": {
+    "from": "zh",
+    "en": "You've been updated with a new model, so come show me with a video just how powerful you are this time, ahaha"
+  },
+  "hinoki_kai_-21dcaa": {
+    "from": "ja",
+    "en": "Can you (Opus5.6) change the construction industry? Make me a video that instantly wows people."
+  },
+  "nobestallgood-1bdbb7": {
+    "from": "zh",
+    "en": "Show me what you're capable of with a 30-second video."
+  },
+  "chika_no_akari-a5f3ec": {
+    "from": "ja",
+    "en": "Create a 3D video of outer space using only Opus5.6 coding. About 30 seconds. With mystical music"
+  },
+  "puebloaguilar-ca3859": {
+    "from": "pt",
+    "en": "surprise me"
+  },
+  "chukyoeizo-b0fef5": {
+    "from": "ja",
+    "en": "Turn this into a video for an Instagram Reel. No BGM or the like is needed."
+  },
+  "super_nius-94b836": {
+    "from": "zh",
+    "en": "A pelican riding a bicycle, pushing it to the very limit of what he can do"
+  },
+  "kasuminnn0524-ea8acc": {
+    "from": "ja",
+    "en": "Show me the most powerful video that shows off your current capabilities"
+  },
+  "naito_pocket-582dab": {
+    "from": "ja",
+    "en": "Make a company introduction video"
+  },
+  "onemu_lab-8af8b8": {
+    "from": "ja",
+    "en": "Create the world of \"Star Wars\""
+  },
+  "yangfei33113-846b9f": {
+    "from": "zh",
+    "en": "I want you to make an animated short film, from your perspective, to let me see myself through your eyes, as well as the story of the two of us. Use your imagination as much as possible. Theme: \"about me\""
+  },
+  "ikuradev-6229e2": {
+    "from": "ja",
+    "en": "Express the wonder of the development of information technology, as you see it, in a video of about 1 minute, using every bit of creativity you possess to the fullest. Do it as if to demonstrate the upper limit of your creativity."
+  },
+  "ogzrxf-cec460": {
+    "from": "ja",
+    "en": "Make some kind of anime explainer that makes the differences clear"
+  },
+  "endy102946-016d42": {
+    "from": "ja",
+    "en": "I'd like you to create a promotional video for Rolex, about 15 seconds long"
+  },
+  "694rux-bb4826": {
+    "from": "ja",
+    "en": "Create a captivating 2-minute self-introduction video that everyone will be glued to, packed with the things 5.6 can do"
+  },
+  "j4kcdq-e390a5": {
+    "from": "zh",
+    "en": "Use Blender to create from scratch a realistic AK-47 game display prop, a Chinese-language interactive inspection viewer and a 25-second showcase film. Reference the inspection cinematography of \"Delta Force\" and \"PUBG\", with original geometry, materials, display stand and sound effects. First establish the side-view proportions and the oblique-side silhouette, then do the bevels, seams and surface textures. The film is rendered directly from the main scene, and the viewer uses a GLB exported from that scene. Bake base color, metallic, roughness and normals into texture maps so that silhouettes, wood grain and wear marks match on both ends.\n\nSet up seven appearance slots. The first item in each row makes up the unpainted prototype, and each variant has its own distinct silhouette.\nStock　Laminated wood stock／Hollowed-out skeleton stock／Sand-colored cheek-rest stock\nHandguard　Amber wood handguard／Graphite slotted handguard／Sand-colored segmented handguard\nTop optic body　Open silhouette／Short-window optic body／Tube-style optic body\nMuzzle shroud　Short steel cap／Faceted shroud／Long tubular shroud\nMagazine shell　Curved with pressed ribs／Polymer waffle pattern／Short-curve steel shell\nUnderbarrel grip　No underbarrel attachment／Short vertical grip／Angled grip\nRear grip　Brown bakelite／Graphite rubberized／Two-tone sandstone\n\nThe viewer supports rotation, zoom, reset, mixing and matching of accessories, and switching between original color and moss green, and can export the selected combination. Classic Wood, Graphite Skeleton and Sand Mix take the first, second and third items of each row respectively. \"Sand Stock Long Scope\" starts from the prototype and swaps in the sand-colored cheek-rest stock, graphite slotted handguard, tube-style optic body and graphite rubberized rear grip. Also create a custom combination that starts from the prototype and swaps in the sand-colored cheek-rest stock, tube-style optic body, polymer waffle-pattern magazine shell and short vertical grip. The film always opens with the unpainted prototype.\n\nGraphite display stand with a dark blue-gray background. Cool white strip softlights form narrow highlights along the bevels of the dark blue-gray steel parts, with localized wear marks on the flanges. Warm side light brings out the long fibers, laminate lines and wood pores of the amber wood. The brown bakelite has a mottled sheen, the graphite rubberized surface shows a matte fine grain, and the lenses reflect pale, cool-colored studio lights.\n\nUse one continuous shot for each part swap. A soft pad supports the old part and then slides it out; another carrier brings the new part into frame, then withdraws once it has settled firmly. The top optic body enters into an empty position. The soft pad compresses under load, shadows move with the contact points, and the slide decelerates before reaching position. Subsequent shots retain the accessories already swapped in.\n\nStoryboard frame numbers start from 0, 750 frames in total.\n000–073　Slow push-in on an oblique-side full view of the unpainted prototype, wooden stock on the left, off-white caption at upper left \"AK–47 / Prototype · Unpainted\".\n074–111　Close-up of the wood-steel junction, focus shifting from the wood grain to the steel edge.\n112–228　The amber wood handguard is swapped for the graphite slotted handguard, settling at frame 209, with a short, crisp light tap sound.\n229–334　The carrier brings in the tube-style optic body, settling at frame 317, with a clear, bright sound.\n335–392　Cut to a full view from the other side, with the new handguard and optic body both clearly visible.\n393–500　The brown bakelite rear grip is swapped for the graphite rubberized one, settling at frame 483, with a low, muffled sound.\n501–621　The laminated wood stock is swapped for the hollowed-out skeleton stock, settling at frame 602, with a deep, weighty sound.\n622–684　Oblique front close-up. In frames 638–674, the painted areas gradually transition to moss green, with a base color of sRGB（78，90，64）. Glass, rubber and bare steel keep their natural colors.\n685–749　Cut back to a three-quarter full view, slowly pulling back and settling to a steady stop.\n\nSynthesize the indoor ambience, slide friction sounds and four settling sounds yourself. Render picture and captions frame by frame at native 3840×2160, constant 30 fps, and use FFmpeg to output an H.264, Rec.709, 48 kHz AAC stereo MP4. Deliver an editable .blend scene, complete assets, textured modular GLBs, a Chinese-language HTML viewer that can be opened locally, and the finished film. The viewer uses WebGL, with scripts and textures included in the package and resources using relative paths. At acceptance, compare the silhouettes and textures of the same configuration, and verify the film duration and the four sound effects."
+  },
+  "shenyi_21-7599b0": {
+    "from": "zh",
+    "en": "Create an animation that at the start looks just like the traditional pelican-riding-a-bicycle test, but later has multiple stunning, awe-inspiring twists and transformations. Implement all functionality using only a single HTML file"
+  },
+  "jsonbrd-7261e1": {
+    "from": "fr",
+    "en": "Can you make me a scene in Blender with a colourful checkerboard floor and a disco ball, with everything moving to the rhythm of a piece of music?"
+  },
+  "tsing_wind-dd751f": {
+    "from": "zh",
+    "en": "Make a video of a pelican riding a bicycle"
+  },
+  "sinanodak-031a4e": {
+    "from": "tr",
+    "en": "show me the formation process of a baby in 20 seconds"
+  },
+  "oguzhankocakli-960dc9": {
+    "from": "tr",
+    "en": "Make a stylish 1-minute ski animation using Blender. It should be 3D and realistic. I want you to create a POV moment video in which we see the ski slope through the eyes of someone skiing down it."
+  },
+  "fuguozhao-02df2a": {
+    "from": "zh",
+    "en": "A pelican riding a bicycle, pushing it to the very limit of what it can do"
+  },
+  "xiaozhang0218-797c5d": {
+    "from": "zh",
+    "en": "Everyone now says you're the most powerful model in the world, and I want to test your abilities while also letting everyone see them for themselves, so it's easy to demo. So I'd like you to help me come up with an extremely ambitious project, something nobody has ever seen before. Whether it's the style, the interactive content or the visuals, make sure you can get it made for me before my quota runs out, and give it to me in video form,"
+  },
+  "qingzhoucloud-211c54": {
+    "from": "zh",
+    "en": "Create a **single-file Three.js + GLSL HTML that can be opened offline**. Compress the construction of the Eiffel Tower in Paris from 1887–1889 into a 14-second 3D animation, starting with the excavation of the foundation pit on the Champ de Mars and the lowering of the first foundation component, and running all the way to the closing of the spire. The Paris construction site of 1888 is the core passage of the animation.\n \n## Construction Timeline\n \n1. **Excavation and foundations**. Workers, material-hauling horse carts and cranes are already moving in the very first frame. The soil layers are dug away to reveal the foundation pit. Caissons are lowered on the Seine side, followed in sequence by laying the bedding layer, building the masonry foundations, installing the tower-foot anchor seats and backfilling.\n2. **Four curved tower legs**. Wooden scaffolding is erected layer by layer near the four tower feet. Cranes lift the prefabricated iron frames in sections, swing them into alignment, and lower them to connect. Workers swing hammers and rivet at the joints.\n3. **Arch ribs and first platform**. The open arch ribs are joined in segments from both sides. For the first platform, the main girders and cross beams are hoisted into place first, then the walkways are laid and the railings installed. At this point the four legs and the first platform are complete, while work continues above.\n4. **Second platform**. Small steam-powered climbing cranes move up with the tower body. The upper inclined legs are extended section by section, clearly showing the state in which the second-level platform is half-built, beam ends are exposed and components are still on the slings, before the platform is completed.\n5. **Upper ironwork**. From the second level upward, assemble the increasingly narrow openwork trusses section by section. Keep a stretch in which the top of the tower is only a skeleton, and show workers high up walking and riveting on narrow beams and temporary footboards.\n6. **Closing the spire**. Hoist the top-level observation room and the final section of the spire, and progressively remove the temporary scaffolding and lifting equipment. End with a panoramic view of the complete tower and the floating island.\n \nFor every major component, it must be possible to see where it is lifted from, how it swings, and when it aligns and seats. Slings or chains must move with the load, and components stay fixed in place once seated. The entire timeline can be dragged forward or backward, and the construction state at any moment can be reproduced.\n \n## Floating Island and Paris Streetscape\n \n- Make it a complete floating voxel miniature island. The underside of the island exposes multi-layered, staggered cross-sections of rock. The Seine winds through the foreground of the frame, with stone-built embankments, steps down to the water and a multi-arched stone bridge.\n- The Champ de Mars is a bare-earth construction site, furnished with bundled iron I-beams, wooden sheds, temporary fencing, toolboxes and a smoking steam engine.\n- Line the periphery of the construction site with Haussmann-style buildings, using cream-coloured facades, grey-zinc mansard roofs, dormer windows, chimneys and small balconies. Plant small voxel trees along both sides of the boulevards, and place street lamps and benches along the riverbanks.\n- Arrange about 300 tiny voxel figures, with their body shapes expressed by three main layers of blocks: head, torso and legs. On the tower, people walk the beams, swing hammers and rivet. On the ground there are horse carts hauling iron, onlookers in 1880s clothing, top hats and parasols. Horse carts pass each other on the bridge, steamboats with funnels and wakes travel on the river, and a flock of pigeons circles beside the tower.\n \n## Modelling, Lighting and Camera\n \n- Use deep reddish brown to represent the wrought iron. The tower legs, platforms and upper trusses use individual thin beams and genuinely openwork X-shaped cross bracing. Keep a voxel feel in the large silhouettes, while beams, joints and the gaps between components can be distinguished up close.\n- Use multi-scale geometry. 1 world unit can be used as the side length of a ground tile, with the figures' heads about 0.145 wide, the tower legs' X-shaped diagonal braces about 0.096 thick, and the thinnest diagonal braces at the top about 0.054. Use slightly rounded corners on the edges of stones, figures and buildings, while the iron beams keep crisp cross-sections.\n- Build depth with a warm early-evening key light, a slightly cool fill light, soft shadows, contact shadows and light fog. Orange sparks burst from the riveting points, accompanied by a small amount of steam; the sparks carry only a gentle glow. The river surface uses procedural water ripples to show flow direction, glints of broken light, foam along the banks and boat wakes.\n- Use an orthographic camera that slowly orbits the floating island by about 25°. In the earlier part it stays close to the foundation pit and hoisting points; in the later part it rises and pulls back as the tower grows taller, finally bringing the spire and the bottom of the floating island fully into frame.\n- Render in real time locally in the browser with Three.js and WebGL 2. Repeated components can be batch-drawn with `InstancedMesh`, and rounded blocks can use `RoundedBoxGeometry`. Rendering uses anti-aliasing, PCF shadows, ACES tone mapping and soft Bloom targeted at the highlights. All dependencies and resources are embedded in the HTML.\n \n## Playback Interface and Frame-by-Frame Capture\n \n- The **left-hand canvas** fills as much of the available height as possible. The bottom control area is compressed into two rows, containing play/pause, replay from the start, a draggable timeline, jumps to the six construction stages, and 1×, 0.5× and 0.25× playback speeds.\n- **Panoramic interaction** supports mouse-wheel zooming, left-button drag to orbit, and Shift plus drag to pan. Clicking \"Panorama\" keeps the current viewing angle and brings the whole island back into frame. Clicking \"Reset View\" restores the default camera movement.\n- The **right-hand source code panel** is fairly narrow by default, and its width can be adjusted by dragging the divider in the middle. It shows the real Three.js source code driving the current construction stage. Long lines wrap automatically to the panel width, with wrapped lines sharing the same original line number. Lines are highlighted one by one as lifting, alignment and seating proceed, and double-clicking a matchable line of code jumps to the corresponding construction action. The view can be switched to show and copy the complete scene source code.\n- The **capture output** is fixed at **1280×720, 30 fps, 14 seconds, 420 frames in total**. Expose `window.renderAt(t)`, where `t` is expressed in seconds, and frame `n` calls `window.renderAt(n / 30)`, with `n` from 0 to 419. The camera, construction, pedestrians, vehicles, water surface, steam and sparks are all driven by time and a fixed random seed. The same time can be called repeatedly in any order, with identical images. A canvas-only capture mode can be opened via `?capture`."
+  },
+  "xxuln1-23047f": {
+    "from": "zh",
+    "en": "Please create a Chinese ink-wash dragon animation with a profound Eastern aesthetic, titled \"Ink Dragon\", 20 seconds long, 16:9 landscape, 4K ultra HD, 60FPS, with cinematic camera language.\n\n[Visual Style]\n\nRice-paper white, deep ink black, cinnabar red and red gold, blending Eastern freehand expressiveness with three-dimensional space.\n\nBased visually on traditional Chinese ink-wash landscape painting, with realistic rice-paper fibre texture, natural ink bleeding, wet-dry variation, \"flying white\" dry-brush strokes and the Eastern aesthetic of negative space.\n\nThe overall look uses a warm off-white rice-paper background, with distant mountains in pale grey, near mountains in dense ink black, white mist flowing slowly between the mountains, and a cinnabar red sun hanging in the sky.\n\nThe image has rich spatial depth, atmospheric perspective and natural light and shadow, preserving the artistic temperament of traditional Chinese ink-wash painting and avoiding any obvious 3D-modelled look, plastic texture or game-rendered feel.\n\n[Chinese Dragon Character Design]\n\nA majestic, mysterious traditional Chinese dragon, full of Eastern divinity.\n\nThe dragon's body is long and slender, formed of flowing dense ink and covered in layer upon layer of interlocking black-gold dragon scales.\n\nThe dragon's head has branching antler-shaped horns, a black mane streaming backwards, long thin golden whiskers, sharp golden pupils, rugged brow bones, a broad nose bridge and sharp fangs, along with powerful dragon claws.\n\nThe scales have natural golden edges and ink-tone gradients, appearing one by one as the body moves and producing subtle flowing golden gleams in the light.\n\nThe dragon's body movement has a realistic sense of muscular transmission: the head leads the body's motion, the body undulates in continuous S-shaped waves, and the tail follows naturally.\n\nThe mane, whiskers and ink wisps at the tail are affected by air resistance, drifting naturally with inertia and delay.\n\n[Complete Storyboard Design]\n\nScene 1　Ink Falls Without a Sound\n00:00—00:01.20\n\nThe image begins with a blank sheet of off-white rice paper.\n\nA round, full drop of thick black ink falls slowly from above.\n\nThe surface of the ink drop has subtle highlights and golden reflections, and it stretches and deforms naturally under gravity.\n\nThe ink drop falls into a calm water surface, forming a crown-shaped splash; tiny ink dots spatter in all directions, and rings of concentric ripples spread outward across the water.\n\nUse the visual effect of macro photography and high-speed slow motion to create a quiet, mysterious atmosphere.\n\nScene 2　Ink Becomes Heaven and Earth\n00:01.20—00:03.00\n\nThe thick ink spreads rapidly through the water, black ink wisps surging like a sea of clouds and forming complex, natural fluid vortices.\n\nThe ink shows variations in density, diffusion, splitting, merging and natural permeation.\n\nThe camera slowly pulls back as hundreds of thousands of fine ink-dust particles scatter from the water and condense again in the air.\n\nThe surging ink gradually evolves into rolling, continuous Chinese mountain ranges.\n\nThe entire process is continuous and natural, with the visual awe of passing from the microscopic world into the vastness of heaven and earth.\n\nScene 3　Mountains and Rivers First Appear\n00:03.00—00:04.80\n\nA complete Chinese ink-wash landscape painting gradually unfolds.\n\nIn the distance, mountains rise in layers; nearby, the peaks are rugged and precipitous; white mist winds between the mountains, and light and dark ink tones form rich spatial layers.\n\nA cinnabar red sun emerges at the upper right of the frame, its edges showing a slight ink-wash bleeding effect.\n\nSeveral cranes fly across the valley from right to left, their wings flapping naturally, gradually sweeping past the camera.\n\nThe camera pushes slowly forward, creating a vast, tranquil and magnificent Eastern mood.\n\nScene 4　The Ink Dragon Soars\n00:04.80—00:07.70\n\nA great quantity of thick ink suddenly surges out from between the valleys, with ink dust and ink wisps gathering upward along a curved trajectory.\n\nA gigantic black-gold Chinese dragon soars into the air from among the mountains.\n\nThe dragon's head bursts out of the clouds and mist first, followed in turn by its neck, claws and long, slender body.\n\nThe dragon raises its head in a long roar, its golden horns parting the clouds, its black mane streaming backwards, and its long thin whiskers tracing graceful curves through the air.\n\nThe camera shoots upward from a low angle, gradually shifting to a side tracking shot.\n\nThe dragon flies from the left side of the frame to the right, its body undulating in an elegant S-shape, golden scales appearing one by one along its body.\n\nBehind it trail naturally dissipating ink-wash smoke and a small amount of golden particles.\n\nScene 5　Through Clouds and Into Mist\n00:07.70—00:09.20\n\nThe dragon swiftly dives into the thick cloud layer.\n\nMasses of white cloud and mist sweep past in front of the camera, briefly covering the entire frame and forming a natural transition.\n\nThe camera enters the interior of the clouds and mist, and visibility gradually blurs.\n\nTwo points of golden light appear faintly in the distance, then the dragon's silhouette gradually emerges from the depths of the clouds and mist.\n\nThe cinnabar red sun in the background is dimly visible through the clouds.\n\nScene 6　The Divine Dragon Head-On\n00:09.20—00:12.30\n\nThe camera faces the dragon directly.\n\nThe dragon flies at high speed from the distance towards the camera, its body coiling behind it, creating strong spatial perspective and a visual sense of overwhelming pressure.\n\nAs the distance keeps shrinking, the dragon's head gradually fills the entire frame.\n\nThe golden dragon eyes gradually light up, and the horns, brow bones, nose bridge, whiskers, mane and golden facial markings are clearly visible.\n\nThe dragon slowly opens its mouth, revealing sharp fangs, and lets out a deep, awe-inspiring dragon roar.\n\nThe whiskers drift to both sides in the airflow, the mane whips violently, and the surrounding ink dust and clouds are blasted outward by the impact.\n\nThe visual and musical climax is reached at around 11.5 seconds.\n\nScene 7　Skimming Along the Body\n00:12.30—00:13.80\n\nAt the instant the dragon is about to hit the camera, the camera quickly shifts to the side.\n\nThe camera hugs the dragon's head as it sweeps past the eye, horns and mane, then travels at high speed along the neck and body.\n\nUse extreme close-ups to show the layer upon layer of black-gold dragon scales.\n\nThe scales show subtle changes in angle as the body moves, their golden edges flashing past the camera in succession.\n\nThe background mountains, red sun and clouds move rapidly, producing a natural sense of speed, motion blur and spatial parallax.\n\nFinally, a swath of thick ink sweeps across the front of the camera, completing the transition.\n\nScene 8　The Swimming Dragon Becomes a Circle\n00:13.80—00:16.90\n\nThe camera quickly pulls back, revealing the complete ink-wash landscape once more.\n\nThe dragon charges skyward from the lower left of the frame, then spirals towards the upper right, tracing a huge circular trajectory in a clockwise direction.\n\nThe dragon's body bends continuously, forming an elegant and powerful arc.\n\nAs the dragon circles, the positions its body has passed through gradually transform into thick black brushstrokes.\n\nThe dragon's tail turns into scattering ink dust, and the golden scales gradually disappear.\n\nFinally the entire dragon turns into an ink-wash ring full of power, with the wet-dry variation, flying white, ink dots and natural finishing stroke of real brush writing.\n\nScene 9　The Ink Dragon Sets Its Seal\n00:16.90—00:20.00\n\nThe camera gradually steadies, and the mountains, clouds and mist in the background slowly fade away, leaving faint ink-wash landscape outlines and the rice-paper texture.\n\nThe black ink-wash ring formed by the dragon remains in the centre of the frame.\n\nInside the ring, bold and powerful Chinese calligraphy appears stroke by stroke, in the manner of real brush writing.\n\n墨 (\"Ink\")\n龙 (\"Dragon\")\n\nThe text uses a vertical layout, with the character 墨 (\"Ink\") above and the character 龙 (\"Dragon\") below.\n\nThe typeface is a powerful traditional Chinese running-cursive script, with natural brush tips, distinct light and dark ink, variation in stroke thickness and flying-white effects.\n\nA vermilion traditional seal-carving stamp is pressed at the lower right of the text.\n\nFine ink dust drifts slowly away, and the image finally freezes on a complete Eastern ink-wash calligraphy composition.\n\nHold a still frame for about 1.5 seconds at the end.\n\n[Technical Highlights]\n\nRealistic fluid simulation.\nInk-wash diffusion and permeation simulation.\nParticle gathering and dispersal system on the scale of hundreds of thousands.\nProcedural Chinese dragon body generation.\nContinuous skeletal motion and body undulation.\nDynamic dragon scale generation and golden highlights.\nPhysical motion simulation of whiskers and mane.\nThree-dimensional ink-wash mountains and multi-layer spatial parallax.\nDynamic volumetric clouds and mist.\nRice-paper fibre material.\nBrush calligraphy stroke simulation.\nHigh-quality anti-aliasing.\nNatural motion blur.\nCinematic lighting and colour grading.\n\n[Music and Sound Effects]\n\nOriginal Chinese ancient-style film score, blending guqin, xiao (vertical bamboo flute), erhu, large Chinese drums and symphonic orchestra.\n\n0-3 seconds: open with ethereal guqin harmonics, the sound of a water drop and the sound of spreading ripples.\n\n3-5 seconds: add distant xiao, valley echoes and crane calls.\n\n5-8 seconds: deep, low Chinese drums and strings gradually enter, and the music begins to intensify.\n\n8-9 seconds: the music briefly draws in, highlighting the sound of wind and of passing through clouds and mist.\n\n9-12 seconds: the orchestra and war drums gradually reach a climax, adding the awe-inspiring, deep roar of the divine Eastern dragon.\n\n12-14 seconds: add the sound of high-speed airflow, low-frequency impacts and metallic scales sweeping past.\n\n14-17 seconds: the music unfolds magnificently, then gradually draws in.\n\n17-20 seconds: end with the sound of a brush rubbing against rice paper, the sound of the seal being pressed down and one long, lingering guqin note.\n\nThe musical rhythm must be precisely synchronised with the on-screen action, camera transitions and visual climax.\n\n[Negative Prompt]\n\nNo Western dragons, wings, dinosaur shapes, snake heads, crocodile heads, cartoon dragons, chibi styling, plastic texture, cheap game modelling, low poly, oversaturation, teal-green filters, cyberpunk, neon lights, modern buildings, people or cluttered backgrounds.\n\nNo broken dragon body, body clipping, horn deformation, drifting facial features, abnormal number of limbs, flickering scales, stiff movement, camera jumps, image shake or sudden cuts.\n\nApart from the \"墨龙\" (\"Ink Dragon\") calligraphy and seal specified for the ending, no other text, subtitles, logos or watermarks may appear.\n\n[Final Delivery Requirements]\n\nUse code to implement the complete animation; calling AI image generation or AI video generation services is prohibited.\n\nAll visual elements are to be implemented through procedural drawing, mathematical functions, particle systems and shaders.\n\nDirectly complete the animation production, rendering, music synthesis and video export, without stopping at the concept design stage.\n\nDuration strictly controlled at 20 seconds.\nResolution 3840×2160.\nAspect ratio 16:9.\n60FPS.\nMP4 video format.\nComplete audio-visual synchronisation.\nFinal delivery is a video file that can be played directly."
   }
 }
