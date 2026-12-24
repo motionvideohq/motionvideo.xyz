@@ -4,7 +4,6 @@ import { and, count, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { z } from "zod";
 
-import type { Plan } from "@/constants/plans";
 import { normalizeBrandInput } from "@/lib/brand-extract";
 import type { BrandExtraction } from "@/lib/brand-extract";
 import { BRAND_LIMITS, brandInputSchema } from "@/lib/brands";
@@ -13,7 +12,7 @@ import type { BrandKit, BrandRecord, BrandResult } from "@/lib/brands";
 import { getCurrentSession } from "./auth";
 import { BrandScanError, scanBrand } from "./brand-scan";
 import { brands } from "./db/brand-schema";
-import { liveOwnedRow, liveSeatRow } from "./plans";
+import { limitPlanOf } from "./plans";
 
 const requireSession = async () => {
   const session = await getCurrentSession();
@@ -21,18 +20,6 @@ const requireSession = async () => {
     throw new Error("Unauthorized");
   }
   return session;
-};
-
-/** The account's plan for limits: its own, else a Business seat. D1 only. */
-const planOf = async (user: {
-  id: string;
-  email: string;
-}): Promise<Plan | null> => {
-  const owned = await liveOwnedRow(user);
-  if (owned) {
-    return owned.plan;
-  }
-  return (await liveSeatRow(user)) ? "business" : null;
 };
 
 const toRecord = (row: typeof brands.$inferSelect): BrandRecord => ({
@@ -64,7 +51,7 @@ export const getBrandKit = createServerFn({ method: "GET" }).handler(
         .where(eq(brands.ownerUserId, session.user.id))
         .orderBy(desc(brands.updatedAt))
         .all(),
-      planOf(session.user),
+      limitPlanOf(session.user),
     ]);
     return {
       brands: rows.map(toRecord),
@@ -155,7 +142,7 @@ export const saveBrand = createServerFn({ method: "POST" })
         .from(brands)
         .where(eq(brands.ownerUserId, userId))
         .get(),
-      planOf(session.user),
+      limitPlanOf(session.user),
     ]);
     if ((owned?.total ?? 0) >= BRAND_LIMITS[plan ?? "free"]) {
       return { ok: false, error: "limit-reached" };
