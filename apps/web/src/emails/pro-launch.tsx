@@ -5,13 +5,12 @@ import { SITE } from "../constants/site";
 import { SITE_ORIGIN } from "../constants/url";
 import {
   CtaButton,
-  EmailLayout,
   INK,
   InlineLink,
   Item,
   List,
+  MarketingEmailLayout,
   Paragraph,
-  unsubscribeLink,
 } from "./_layout";
 
 export const proLaunchSubject = `${SITE.NAME} Pro is here`;
@@ -24,11 +23,10 @@ export const proLaunchSubject = `${SITE.NAME} Pro is here`;
 const url = (path: string) => `${SITE_ORIGIN}${path}`;
 
 const ProLaunchEmail = () => (
-  <EmailLayout
+  <MarketingEmailLayout
     heading={proLaunchSubject}
     preview="The Moves library, every prompt template, the Pro agent skill and Pro MCP tools."
     reason="You received this because you have an account on"
-    footer={unsubscribeLink}
   >
     <Paragraph>Hi {"{{{FIRST_NAME|there}}}"},</Paragraph>
     <Paragraph>
@@ -85,7 +83,7 @@ const ProLaunchEmail = () => (
       Questions or ideas? Just reply, it comes straight to me.
     </Paragraph>
     <Paragraph>— Aniket</Paragraph>
-  </EmailLayout>
+  </MarketingEmailLayout>
 );
 
 export default ProLaunchEmail;

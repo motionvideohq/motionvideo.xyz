@@ -8,7 +8,7 @@ import {
   SignOff,
   plansUrl,
 } from "./_black-friday";
-import { CtaButton, EmailLayout, Paragraph, unsubscribeLink } from "./_layout";
+import { CtaButton, MarketingEmailLayout, Paragraph } from "./_layout";
 
 // Black Friday draft 3 of 4, sent on Black Friday itself. Short: the launch
 // email already explained Pro. See _black-friday.tsx.
@@ -16,11 +16,10 @@ import { CtaButton, EmailLayout, Paragraph, unsubscribeLink } from "./_layout";
 export const blackFridayReminderSubject = `It’s Black Friday: ${BLACK_FRIDAY.percentOff}% off ${SITE.NAME} Pro`;
 
 const BlackFridayReminderEmail = () => (
-  <EmailLayout
+  <MarketingEmailLayout
     heading={`It’s Black Friday: ${BLACK_FRIDAY.percentOff}% off Pro`}
     preview={`Annual plans and Pro Lifetime, until the end of Cyber Monday, ${LAST_DAY}.`}
     reason="You received this because you have an account on"
-    footer={unsubscribeLink}
   >
     <Paragraph>Hi {"{{{FIRST_NAME|there}}}"},</Paragraph>
     <Paragraph>
@@ -33,7 +32,7 @@ const BlackFridayReminderEmail = () => (
     </CtaButton>
     <FinePrint />
     <SignOff />
-  </EmailLayout>
+  </MarketingEmailLayout>
 );
 
 export default BlackFridayReminderEmail;

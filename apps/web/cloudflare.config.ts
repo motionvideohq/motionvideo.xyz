@@ -1,33 +1,22 @@
 import { bindings, defineConfig, exports, triggers } from "cf/config";
 
+import intlayer from "./intlayer.config.ts";
+import { ROUTES, STATIC_PAGES } from "./src/constants/routes.ts";
+
 // Production stays on the custom domains; PR Previews use workers.dev.
 const COMPATIBILITY_DATE = "2026-09-27";
 
-// Pages with a prerendered file run the Worker first so it can apply the www
-// and locale redirects and serve the HTML through ASSETS: every prefixed
-// locale, plus the English (unprefixed) STATIC_PAGES in src/constants/routes.ts.
-// Scripts, styles, and images skip the Worker; other unprefixed pages have no
-// static file and reach the Worker anyway.
+const { defaultLocale, locales } = intlayer.internationalization;
+const DESIGN_PAGES = `${ROUTES.DESIGN}/`;
+
+// Prerendered pages run the Worker first so it can apply the www and locale
+// redirects. Cloudflare rejects a path that a wildcard already covers.
 const RUN_WORKER_FIRST = [
-  "/about",
-  "/brand",
-  "/contact",
-  "/design",
-  "/design/*",
-  "/privacy",
-  "/refunds",
-  "/terms",
-  "/subprocessors",
-  "/security",
-  "/dpa",
-  "/es/*",
-  "/fr/*",
-  "/zh/*",
-  "/ko/*",
-  "/ja/*",
-  "/de/*",
-  "/pt/*",
-  "/ru/*",
+  ...STATIC_PAGES.filter((page) => !page.startsWith(DESIGN_PAGES)),
+  `${DESIGN_PAGES}*`,
+  ...locales
+    .filter((locale) => locale !== defaultLocale)
+    .map((locale) => `/${locale}/*`),
 ];
 
 // Secrets are never read from files. Upload them with
