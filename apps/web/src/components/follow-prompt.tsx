@@ -75,9 +75,10 @@ export const FollowPrompt = () => {
           transition={reduceMotion ? { duration: 0.15 } : spring}
           // Above the bottom blur (z-35); hidden while printing. `left-auto
           // m-0 border-0` undo the dialog element's centring and border.
-          // While the Advent gift (64px) holds the corner, it sits beside it
-          // (above it on phones, where it is full width), 8px away.
-          className="bg-popover text-popover-foreground shadow-popover fixed right-4 bottom-4 left-auto z-50 m-0 flex w-[calc(100vw-2rem)] flex-col gap-4 rounded-2xl border-0 p-3 in-data-advent-launcher:bottom-22 sm:right-6 sm:bottom-6 sm:w-75 sm:in-data-advent-launcher:right-24 sm:in-data-advent-launcher:bottom-6 print:hidden"
+          // While the Advent gift (96px, 12px from the edges, 20px on wider
+          // screens) holds the corner, it sits beside it (above it on
+          // phones, where it is full width), 8px away.
+          className="bg-popover text-popover-foreground shadow-popover fixed right-4 bottom-4 left-auto z-50 m-0 flex w-[calc(100vw-2rem)] flex-col gap-4 rounded-2xl border-0 p-3 in-data-advent-launcher:bottom-29 sm:right-6 sm:bottom-6 sm:w-75 sm:in-data-advent-launcher:right-31 sm:in-data-advent-launcher:bottom-5 print:hidden"
         >
           <button
             type="button"

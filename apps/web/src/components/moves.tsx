@@ -226,8 +226,8 @@ export const MoveCard = ({
 // sidebar; dashed lines are only for the detail rows.
 const sectionClass = "flex flex-col gap-3";
 
-/** Pro (or an open Advent door): the copy-ready prompt, its parameters and a copy button. */
-export const PromptSection = ({ prompt }: { prompt: MovePrompt }) => {
+/** Pro: the copy-ready prompt, its parameters and a copy button. */
+const PromptSection = ({ prompt }: { prompt: MovePrompt }) => {
   const content = useIntlayer("moves");
   const id = useId();
   const [status, flash] = useTransientStatus<"idle" | "copied" | "failed">(

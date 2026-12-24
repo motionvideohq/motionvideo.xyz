@@ -2,36 +2,34 @@ import { Dialog } from "@base-ui/react/dialog";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import confetti from "canvas-confetti";
 import {
+  Suspense,
+  lazy,
   useCallback,
   useEffect,
   useRef,
   useState,
   useSyncExternalStore,
 } from "react";
-import type { ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import { useIntlayer, useLocale } from "react-intlayer";
 import { ArrowUpRight } from "reicon-react/icons/ArrowUpRight";
 import { ChevronLeft } from "reicon-react/icons/ChevronLeft";
-import { ChevronRight } from "reicon-react/icons/ChevronRight";
 import { Gift } from "reicon-react/icons/Gift";
 import { Lock } from "reicon-react/icons/Lock";
 import { Settings } from "reicon-react/icons/Settings";
 import { Share } from "reicon-react/icons/Share";
 
+import { CopyIcon } from "@/components/copy-icon";
 import { LocalizedLink as Link } from "@/components/localized-link";
 import {
-  DetailOverlay,
   MotionPreview,
   OverlayCloseButton,
   OverlayPlayer,
-  StepButton,
-  useArrowSteps,
 } from "@/components/motion-video";
 import {
   LockedPromptSection,
   MoveBody,
   MoveTitleCard,
-  PromptSection,
 } from "@/components/moves";
 import {
   Popover,
@@ -53,6 +51,7 @@ import {
   doorOpensAt,
   openDoorCount,
 } from "@/lib/advent";
+import type { MovePrompt } from "@/lib/moves";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/registry/ui/button";
 import { getAdventCalendar } from "@/server/advent-functions";
@@ -66,9 +65,9 @@ import type {
 // square cells, hung out of order like a paper calendar's. Shut doors show
 // their date; open ones loop their move's clip. The newest open door stays
 // shut until the visitor opens it (remembered in localStorage): its flap
-// swings open, and its gift opens as an overlay route over the grid. While
-// the calendar runs, a gift button in the bottom-right corner of every other
-// page opens it in a modal (AdventLauncher).
+// swings open onto the door's page (/advent/<day>). While the calendar runs,
+// a gift in the bottom-right corner of every other page opens it in a modal
+// (AdventLauncher).
 
 const HOUR_MS = 3_600_000;
 const STORAGE_KEY = `motionvideo-advent-${ADVENT_YEAR}`;
@@ -145,7 +144,8 @@ const clock = (ms: number) => {
   return `${pad(Math.floor(seconds / 3600))}:${pad(Math.floor((seconds % 3600) / 60))}:${pad(seconds % 60)}`;
 };
 
-/** A door's date ("Dec 7") and weekday ("Mon"), in the page's language. */
+/** A door's date ("Dec 7"), weekday ("Mon") and full date ("Tuesday,
+ * December 1"), in the page's language. */
 const useDoorDate = () => {
   const { locale } = useLocale();
   const date = new Intl.DateTimeFormat(locale, {
@@ -157,9 +157,16 @@ const useDoorDate = () => {
     weekday: "short",
     timeZone: "UTC",
   });
+  const long = new Intl.DateTimeFormat(locale, {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
   return {
     date: (day: number) => date.format(Date.UTC(ADVENT_YEAR, 11, day)),
     weekday: (day: number) => weekday.format(Date.UTC(ADVENT_YEAR, 11, day)),
+    long: (day: number) => long.format(Date.UTC(ADVENT_YEAR, 11, day)),
   };
 };
 
@@ -189,62 +196,62 @@ const Sparkles = () => (
   </span>
 );
 
+// React Bits' Gift Box (three.js), from the private Pro repo (see
+// scripts/pull-pro-content.mjs: its licence lets us use it on the site, not
+// publish its source here). Loaded on demand, so three.js stays out of the
+// pages' main bundle.
+const GiftBox = lazy(() => import("@/components/gift-box/GiftBox"));
+
+const subscribeDark = (onChange: () => void) => {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  return () => observer.disconnect();
+};
+const isDark = () => document.documentElement.classList.contains("dark");
+
 /**
- * The calendar's gift, drawn in the brand yellows: its lid lifts while a
- * `group/gift` ancestor is hovered. Decorative.
+ * The 3D gift in the brand colours (the CTA yellow box, a white ribbon),
+ * lit for the current theme. It idles with a little hop; with `onOpen` it
+ * unwraps on click and springs out its contents.
  */
-const GiftBox = ({ className }: { className?: string }) => (
-  <span aria-hidden="true" className={cn("relative block", className)}>
-    <svg viewBox="0 0 64 64" className="size-full overflow-visible">
-      <ellipse cx="32" cy="59" rx="17" ry="2.5" className="fill-black/15" />
-      <rect
-        x="13"
-        y="29"
-        width="38"
-        height="28"
-        rx="4"
-        fill="var(--color-cta-to)"
-      />
-      <rect
-        x="13"
-        y="29"
-        width="19"
-        height="28"
-        rx="4"
-        className="fill-white/20"
-      />
-      <rect x="13" y="29" width="38" height="4" className="fill-black/10" />
-      <rect x="28.5" y="29" width="7" height="28" className="fill-white" />
-      <g className="transform-box-fill origin-bottom transition-transform duration-300 ease-(--ease-out) group-hover/gift:-translate-y-1.5 group-hover/gift:-rotate-6 motion-reduce:transition-none">
-        <rect
-          x="10"
-          y="21"
-          width="44"
-          height="10"
-          rx="3"
-          fill="var(--color-cta-from)"
-        />
-        <rect x="28.5" y="21" width="7" height="10" className="fill-white" />
-        <path
-          d="M32 21c-3-7-12-10-13.5-5S26 22 32 21Zm0 0c3-7 12-10 13.5-5S38 22 32 21Z"
-          className="fill-white"
-          stroke="var(--color-cta-to)"
-          strokeWidth="1.5"
-          strokeLinejoin="round"
-        />
-        <circle
-          cx="32"
-          cy="20.5"
-          r="3"
-          className="fill-white"
-          stroke="var(--color-cta-to)"
-          strokeWidth="1.5"
-        />
-      </g>
-    </svg>
-    <Sparkles />
-  </span>
-);
+const Gift3D = ({
+  size,
+  grow,
+  label,
+  onOpen,
+  onReveal,
+  children,
+}: {
+  size: number;
+  grow?: number;
+  /** The unwrap button's name; without `onOpen` there's no button. */
+  label?: string;
+  onOpen?: () => void;
+  onReveal?: () => void;
+  children?: ReactNode;
+}) => {
+  const dark = useSyncExternalStore(subscribeDark, isDark, () => false);
+  return (
+    <Suspense fallback={null}>
+      <GiftBox
+        theme={dark ? "dark" : "light"}
+        size={size}
+        grow={grow}
+        boxColor="#ffbe25"
+        ribbonColor="#ffffff"
+        openOnClick={Boolean(onOpen)}
+        label={label}
+        onOpen={onOpen}
+        onReveal={onReveal}
+      >
+        {children}
+      </GiftBox>
+    </Suspense>
+  );
+};
 
 /**
  * The next door's opening time and the time now (null while hydrating).
@@ -450,7 +457,6 @@ const OpenDoor = ({
     <Link
       to={ROUTES.ADVENT_DOOR}
       params={{ day: String(door.day) }}
-      resetScroll={false}
       tabIndex={tabbable ? undefined : -1}
       aria-label={`${content.door.value} ${door.day}: ${door.move.name}`}
       className="group/door focus-visible:ring-ring relative block size-full rounded-xl transition-[translate] duration-300 ease-(--ease-out) outline-none hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-offset-2 motion-reduce:transition-none"
@@ -502,11 +508,10 @@ const FlapDoor = ({
   const [swinging, setSwinging] = useState(false);
   const animate = useOpeningAnimation();
   const go = () => {
-    rememberOpened(door.day);
+    // Not marked opened yet: the door's page unwraps the gift, then marks it.
     void navigate({
       to: ROUTES.ADVENT_DOOR,
       params: { day: String(door.day) },
-      resetScroll: false,
     });
   };
   const open = (target: HTMLElement) => {
@@ -592,14 +597,7 @@ const DoorTile = ({
 };
 
 /** The calendar: the intro tile, then the doors in their hanging order. */
-export const AdventGrid = ({
-  calendar,
-  paused,
-}: {
-  calendar: AdventCalendar;
-  /** A gift is open over the grid: hold the clips. */
-  paused: boolean;
-}) => {
+export const AdventGrid = ({ calendar }: { calendar: AdventCalendar }) => {
   const openedUpTo = useOpenedUpTo();
   return (
     <main
@@ -618,7 +616,7 @@ export const AdventGrid = ({
                 door={calendar.doors[day - 1]}
                 calendar={calendar}
                 openedUpTo={openedUpTo}
-                paused={paused}
+                paused={false}
               />
             </div>
           ))}
@@ -628,123 +626,33 @@ export const AdventGrid = ({
   );
 };
 
-/**
- * A door's gift, over the calendar: its move's example on the stage, and in
- * the sidebar the door's note, the move's prompt (free until the calendar
- * closes, then Pro) and the move's write-up.
- */
-export const AdventGiftOverlay = ({
-  gift,
-  signedIn,
-  prices,
-  onClose,
-  previous,
-  next,
-}: {
-  gift: Extract<AdventGift, { status: "open" }>;
-  signedIn: boolean;
-  prices: Promise<LocalPrices | null>;
-  onClose: () => void;
-  previous?: () => void;
-  next?: () => void;
-}) => {
-  const content = useIntlayer("advent");
-  const moves = useIntlayer("moves");
-  const gallery = useIntlayer("motion-gallery");
-  const [failed, setFailed] = useState<string | null>(null);
-  const { move } = gift;
-  const [example] = gift.examples;
-  useArrowSteps(previous, next);
-  // Opening a door by its link (not the flap) counts as opening it too.
-  useEffect(() => rememberOpened(gift.day), [gift.day]);
-
-  return (
-    <DetailOverlay
-      onClose={onClose}
-      glow={example?.poster}
-      stage={
-        example ? (
-          <OverlayPlayer
-            key={example.slug}
-            video={example}
-            onError={() => setFailed(example.slug)}
-          />
-        ) : (
-          <MoveTitleCard move={move} />
-        )
-      }
-    >
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-2">
-          <OverlayCloseButton label={content.closeGift.value} />
-          <div className="flex shrink-0 gap-2">
-            <StepButton
-              onStep={previous}
-              icon={ChevronLeft}
-              label={content.previousDoor.value}
-              endLabel={content.noPreviousDoor.value}
-            />
-            <StepButton
-              onStep={next}
-              icon={ChevronRight}
-              label={content.nextDoorButton.value}
-              endLabel={content.noNextDoor.value}
-            />
-          </div>
-        </div>
-        <div className="flex flex-col gap-1">
-          <span className="text-muted-foreground text-sm tabular-nums">
-            {content.door} {gift.day}
-          </span>
-          <Dialog.Title className="text-xl leading-tight font-semibold tracking-tight text-balance">
-            {move.name}
-          </Dialog.Title>
-        </div>
-        <Dialog.Description className="text-muted-foreground text-sm leading-relaxed text-pretty">
-          {gift.note}
-        </Dialog.Description>
-      </div>
-      {example && failed === example.slug && (
-        <p role="alert" className="text-destructive text-sm">
-          {gallery.videoError}
-        </p>
-      )}
-      {gift.prompt.locked ? (
-        <LockedPromptSection signedIn={signedIn} move={move} prices={prices} />
-      ) : (
-        <div className="flex flex-col gap-2">
-          <PromptSection prompt={gift.prompt.prompt} />
-          {gift.free && (
-            <p className="text-muted-foreground text-xs text-pretty">
-              {content.freeNote}{" "}
-              <Link
-                to={ROUTES.PRO}
-                data-track="advent_pro"
-                data-track-door={String(gift.day)}
-                className="text-foreground underline-offset-2 hover:underline"
-              >
-                {content.getPro}
-              </Link>
-            </p>
-          )}
-        </div>
-      )}
-      <Link
-        to={ROUTES.MOVE}
-        params={{ family: move.family, slug: move.slug }}
-        className={cn(buttonVariants({ variant: "outline" }), "self-start")}
-      >
-        {content.openMove}
-      </Link>
-      <section aria-label={moves.about.value} className="flex flex-col gap-3">
-        <h2 className="text-base font-medium">{moves.about}</h2>
-        <MoveBody body={move.body} />
-      </section>
-    </DetailOverlay>
-  );
-};
-
 // ── Launcher ───────────────────────────────────────────────────────────────
+
+/**
+ * Shares a page: the share sheet on touch screens, else copies the link
+ * (`shared` flashes after).
+ */
+const useShare = () => {
+  const [status, flash] = useTransientStatus<"idle" | "copied">("idle");
+  const share = async (path: string, title: string) => {
+    const url = new URL(path, window.location.origin).href;
+    if ("share" in navigator && matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title, url });
+      } catch {
+        // Dismissed, or the share sheet failed: nothing to undo.
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      flash("copied");
+    } catch {
+      // Clipboard denied: the address bar still has the link.
+    }
+  };
+  return { shared: status === "copied", share };
+};
 
 const subscribeNever = () => () => {
   /* Read once per page load; nothing to unsubscribe from. */
@@ -836,12 +744,14 @@ const CountdownTile = ({
     label = content.nextDoor;
   }
   return (
-    <div className="group/gift bg-card shadow-outline flex size-full items-center justify-between gap-4 rounded-xl px-5">
+    <div className="bg-card shadow-outline flex size-full items-center justify-between gap-4 rounded-xl pr-2 pl-5">
       <div className="flex min-w-0 flex-col gap-1">
         <span className="text-muted-foreground text-sm">{label}</span>
         {target && <TimeLeft ms={now === null ? null : target - now} />}
       </div>
-      <GiftBox className="size-20 shrink-0" />
+      <div aria-hidden="true" className="size-24 shrink-0">
+        <Gift3D size={96} />
+      </div>
     </div>
   );
 };
@@ -878,12 +788,7 @@ const AdventModal = ({
   const content = useIntlayer("advent");
   const { locale } = useLocale();
   const openedUpTo = useOpenedUpTo();
-  const [shared, flashShared] = useTransientStatus<"idle" | "copied">("idle");
-  const canShare = useSyncExternalStore(
-    subscribeNever,
-    () => "share" in navigator,
-    () => false
-  );
+  const { shared, share } = useShare();
   const animate = useOpeningAnimation();
   // The shut door under the pointer or focus, whose time the countdown shows.
   const [peek, setPeek] = useState<number | null>(null);
@@ -894,24 +799,6 @@ const AdventModal = ({
     year: "numeric",
     timeZone: "UTC",
   }).formatRange(FIRST_DATE, LAST_DATE);
-
-  const share = async () => {
-    const url = new URL(ROUTES.ADVENT, window.location.origin).href;
-    if (canShare) {
-      try {
-        await navigator.share({ title: content.title.value, url });
-      } catch {
-        // Dismissed, or the share sheet failed: nothing to undo.
-      }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      flashShared("copied");
-    } catch {
-      // Clipboard denied: the address bar still has the link.
-    }
-  };
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -935,11 +822,11 @@ const AdventModal = ({
                 variant="secondary"
                 size="lg"
                 className="rounded-full"
-                onClick={share}
+                onClick={() => share(ROUTES.ADVENT, content.title.value)}
                 data-track="advent_share"
               >
                 <Share aria-hidden="true" />
-                {shared === "copied" ? content.linkCopied : content.share}
+                {shared ? content.linkCopied : content.share}
               </Button>
               <Popover>
                 <PopoverTrigger
@@ -1017,23 +904,15 @@ const AdventModal = ({
 };
 
 /**
- * The gift button in the bottom-right corner while the calendar runs, on
- * every page but the calendar's own. It opens the calendar in a modal on
- * wide screens and goes to /advent on narrow ones. A dot marks a door the
- * visitor hasn't opened yet. While it shows, `<html data-advent-launcher>`
- * moves the follow prompt out of its corner (FollowPrompt), so the button
- * never moves under the pointer.
+ * The calendar modal for a page: `show` opens it and loads the calendar
+ * (each time, so a door that opened since shows); render `modal`. Going to
+ * another page (a door, from the modal) closes it behind.
  */
-export const AdventLauncher = () => {
-  const content = useIntlayer("advent");
+const useAdventModal = () => {
   const pathname = useRouterState({
     select: (state) => state.location.pathname,
   });
-  const running = useSyncExternalStore(subscribeNever, isRunning, () => false);
-  const openCount = useSyncExternalStore(subscribeNever, openNow, () => 0);
-  const openedUpTo = useOpenedUpTo();
   const [open, setOpen] = useState(false);
-  // Opening a door in the modal goes to the door's page: close behind it.
   const [shownOn, setShownOn] = useState(pathname);
   if (shownOn !== pathname) {
     setShownOn(pathname);
@@ -1049,7 +928,59 @@ export const AdventLauncher = () => {
       setCalendar("failed");
     }
   }, []);
-  const visible = running && !/\/advent(?:\/|$)/u.test(pathname);
+  const show = useCallback(() => {
+    setOpen(true);
+    void load();
+  }, [load]);
+  return {
+    pathname,
+    show,
+    modal: (
+      <AdventModal
+        open={open}
+        onOpenChange={setOpen}
+        calendar={calendar}
+        onReload={load}
+      />
+    ),
+  };
+};
+
+/**
+ * A link to /advent that opens the calendar modal instead on screens wide
+ * enough for it.
+ */
+const CalendarLink = ({
+  onShow,
+  ...props
+}: Omit<ComponentPropsWithRef<"a">, "href"> & { onShow: () => void }) => (
+  <Link
+    to={ROUTES.ADVENT}
+    onClick={(event) => {
+      if (matchMedia(MODAL_QUERY).matches) {
+        event.preventDefault();
+        onShow();
+      }
+    }}
+    {...props}
+  />
+);
+
+/**
+ * The gift in the bottom-right corner while the calendar runs, on every page
+ * but /advent itself (which is the calendar). It opens the calendar in a
+ * modal on wide screens and goes to /advent on narrow ones. A dot marks a
+ * door the visitor hasn't opened yet. While it shows, `<html
+ * data-advent-launcher>` moves the follow prompt out of its corner
+ * (FollowPrompt), so the gift never moves under the pointer.
+ */
+export const AdventLauncher = () => {
+  const content = useIntlayer("advent");
+  const running = useSyncExternalStore(subscribeNever, isRunning, () => false);
+  const openCount = useSyncExternalStore(subscribeNever, openNow, () => 0);
+  const openedUpTo = useOpenedUpTo();
+  const { pathname, show, modal } = useAdventModal();
+  const visible = running && !/\/advent\/?$/u.test(pathname);
 
   useEffect(() => {
     if (!visible) {
@@ -1067,23 +998,16 @@ export const AdventLauncher = () => {
   }
   return (
     <>
-      <Link
-        to={ROUTES.ADVENT}
+      <CalendarLink
+        onShow={show}
         aria-label={content.launcher.value}
         data-track="advent_launcher"
-        onClick={(event) => {
-          if (matchMedia(MODAL_QUERY).matches) {
-            event.preventDefault();
-            setOpen(true);
-            void load();
-          }
-        }}
         // Above the bottom blur (z-35), under dialogs; out of the way of
-        // overlays and print. Bobs gently; its lid lifts under the pointer.
-        className="group/gift focus-visible:ring-ring fixed right-4 bottom-4 z-40 block size-16 rounded-2xl outline-none focus-visible:ring-2 in-data-overlay-open:hidden sm:right-6 sm:bottom-6 print:hidden"
+        // overlays and print. The gift idles with its own hop.
+        className="focus-visible:ring-ring fixed right-3 bottom-3 z-40 block size-24 rounded-3xl outline-none focus-visible:ring-2 in-data-overlay-open:hidden sm:right-5 sm:bottom-5 print:hidden"
       >
-        <span className="motion-safe:animate-advent-bob block size-full">
-          <GiftBox className="size-full" />
+        <span aria-hidden="true" className="block size-full">
+          <Gift3D size={96} />
         </span>
         {openedUpTo < openCount && (
           <span
@@ -1091,13 +1015,247 @@ export const AdventLauncher = () => {
             className="bg-destructive ring-background absolute top-1 right-1 size-3 rounded-full ring-2"
           />
         )}
-      </Link>
-      <AdventModal
-        open={open}
-        onOpenChange={setOpen}
-        calendar={calendar}
-        onReload={load}
-      />
+      </CalendarLink>
+      {modal}
     </>
+  );
+};
+
+// ── A door's page ──────────────────────────────────────────────────────────
+
+/** A door's gift as React Bits shows it: tabs over a well, copy at the right. */
+const PromptWell = ({ prompt }: { prompt: MovePrompt }) => {
+  const moves = useIntlayer("moves");
+  const [tab, setTab] = useState<"prompt" | "parameters">("prompt");
+  const [status, flash] = useTransientStatus<"idle" | "copied" | "failed">(
+    "idle"
+  );
+  const tabs =
+    prompt.parameters.length > 0
+      ? (["prompt", "parameters"] as const)
+      : (["prompt"] as const);
+  const text =
+    tab === "prompt"
+      ? prompt.prompt
+      : prompt.parameters.map((parameter) => `- ${parameter}`).join("\n");
+  return (
+    <div className="bg-muted/70 overflow-hidden rounded-2xl shadow-[inset_0_1px_0_rgb(255_255_255/0.8)] dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06)]">
+      <div className="flex items-center justify-between gap-3 p-1.5">
+        <div
+          role="tablist"
+          aria-label={moves.prompt.value}
+          className="flex gap-0.5"
+        >
+          {tabs.map((name) => (
+            <button
+              key={name}
+              type="button"
+              role="tab"
+              aria-selected={tab === name}
+              onClick={() => setTab(name)}
+              className="text-muted-foreground hover:text-foreground aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-outline focus-visible:ring-ring h-8 rounded-[10px] px-3 font-mono text-[13px] font-medium transition-colors outline-none focus-visible:ring-2"
+            >
+              {name}.md
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          aria-label={
+            status === "copied" ? moves.copied.value : moves.copy.value
+          }
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(text);
+              flash("copied");
+            } catch {
+              flash("failed");
+            }
+          }}
+          className="text-muted-foreground hover:bg-background hover:text-foreground focus-visible:ring-ring grid size-8 place-items-center rounded-[10px] transition-colors outline-none focus-visible:ring-2"
+        >
+          <CopyIcon copied={status === "copied"} />
+        </button>
+      </div>
+      <div role="tabpanel" className="px-5 pt-2 pb-5">
+        {tab === "prompt" ? (
+          <p className="font-mono text-[13px] leading-relaxed whitespace-pre-wrap">
+            {prompt.prompt}
+          </p>
+        ) : (
+          <ul className="flex list-disc flex-col gap-1 pl-5 font-mono text-[13px] leading-relaxed">
+            {prompt.parameters.map((parameter) => (
+              <li key={parameter}>{parameter}</li>
+            ))}
+          </ul>
+        )}
+        <output className="text-destructive text-xs">
+          {status === "failed" && moves.copyError}
+        </output>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * A door's page, laid out like React Bits' gift pages: back to the calendar
+ * and Share, the day and date, the move's name and the door's note; its
+ * example on a stage; then "Get it" (the prompt, free until the calendar
+ * closes, then Pro) and the move's write-up.
+ */
+export const AdventGiftPage = ({
+  gift,
+  signedIn,
+  prices,
+}: {
+  gift: Extract<AdventGift, { status: "open" }>;
+  signedIn: boolean;
+  prices: Promise<LocalPrices | null>;
+}) => {
+  const content = useIntlayer("advent");
+  const moves = useIntlayer("moves");
+  const gallery = useIntlayer("motion-gallery");
+  const dates = useDoorDate();
+  const { shared, share } = useShare();
+  const { show, modal } = useAdventModal();
+  const [failed, setFailed] = useState<string | null>(null);
+  const { move } = gift;
+  const [example] = gift.examples;
+  const animate = useOpeningAnimation();
+  const openedUpTo = useOpenedUpTo();
+  // A door not opened here before comes wrapped: the gift unwraps on click
+  // and the example springs out. Once unwrapping, it stays this gift (even
+  // though the door now counts as opened), so the player isn't remounted.
+  const [unwrapping, setUnwrapping] = useState(false);
+  const wrapped = (animate && openedUpTo < gift.day) || unwrapping;
+  // With the animation off there's nothing to unwrap: arriving opens it.
+  useEffect(() => {
+    if (!animate) {
+      rememberOpened(gift.day);
+    }
+  }, [animate, gift.day]);
+
+  const stage = example ? (
+    <OverlayPlayer
+      key={example.slug}
+      video={example}
+      onError={() => setFailed(example.slug)}
+    />
+  ) : (
+    <MoveTitleCard move={move} />
+  );
+
+  const actionClass = cn(
+    buttonVariants({ variant: "secondary" }),
+    "h-9 gap-1.5 rounded-[11px] pr-3.5 pl-3 text-[13px]"
+  );
+  const sectionTitle = "mb-4.5 text-[22px] font-medium tracking-[-0.02em]";
+
+  return (
+    <main
+      id="main-content"
+      className="mx-auto w-full max-w-6xl px-4 pt-10 pb-24 sm:px-6"
+    >
+      <header className="mb-6 sm:mb-8">
+        <div className="mb-6 flex items-center justify-between gap-3">
+          <CalendarLink onShow={show} className={actionClass}>
+            <ChevronLeft aria-hidden="true" className="size-4" />
+            {content.calendar}
+          </CalendarLink>
+          <button
+            type="button"
+            className={actionClass}
+            onClick={() => share(window.location.pathname, move.name)}
+            data-track="advent_share"
+            data-track-door={String(gift.day)}
+          >
+            <Share aria-hidden="true" className="size-4" />
+            {shared ? content.linkCopied : content.share}
+          </button>
+        </div>
+        <p className="text-muted-foreground mb-2 flex items-baseline gap-2 text-[13px] font-medium">
+          <span className="text-amber-600 dark:text-amber-400">
+            {content.day} {gift.day}
+          </span>
+          <span aria-hidden="true">·</span>
+          {dates.long(gift.day)}
+        </p>
+        <h1 className="text-[clamp(2rem,4vw,2.75rem)] leading-[1.1] font-medium tracking-[-0.04em] text-balance">
+          {move.name}
+        </h1>
+        <p className="text-muted-foreground mt-2.5 max-w-[64ch] text-[15px] leading-relaxed text-pretty">
+          {gift.note}
+        </p>
+      </header>
+      <div className="bg-card relative isolate h-[clamp(440px,64vh,680px)] overflow-hidden rounded-[20px] shadow-[inset_0_0_0_1px_var(--border)]">
+        {wrapped ? (
+          <Gift3D
+            size={360}
+            grow={1.6}
+            label={`${content.openToday.value}: ${content.door.value} ${gift.day}`}
+            onOpen={() => setUnwrapping(true)}
+            onReveal={() => rememberOpened(gift.day)}
+          >
+            {/* Mounted as the lid pops, so the clip starts as it springs out. */}
+            <div className="[container-type:size] flex size-full items-center justify-center p-5">
+              {unwrapping && stage}
+            </div>
+          </Gift3D>
+        ) : (
+          <div className="[container-type:size] absolute inset-5 flex items-center justify-center">
+            {stage}
+          </div>
+        )}
+      </div>
+      {example && failed === example.slug && (
+        <p role="alert" className="text-destructive mt-3 text-sm">
+          {gallery.videoError}
+        </p>
+      )}
+      <section aria-labelledby="advent-get-it" className="mt-14">
+        <h2 id="advent-get-it" className={sectionTitle}>
+          {content.getIt}
+        </h2>
+        {gift.prompt.locked ? (
+          <LockedPromptSection
+            signedIn={signedIn}
+            move={move}
+            prices={prices}
+          />
+        ) : (
+          <>
+            <PromptWell prompt={gift.prompt.prompt} />
+            {gift.free && (
+              <p className="text-muted-foreground mt-3 text-sm text-pretty">
+                {content.freeNote}{" "}
+                <Link
+                  to={ROUTES.PRO}
+                  data-track="advent_pro"
+                  data-track-door={String(gift.day)}
+                  className="text-foreground font-medium underline-offset-2 hover:underline"
+                >
+                  {content.getPro}
+                </Link>
+              </p>
+            )}
+          </>
+        )}
+      </section>
+      <section aria-labelledby="advent-about" className="mt-14 max-w-[68ch]">
+        <h2 id="advent-about" className={sectionTitle}>
+          {moves.about}
+        </h2>
+        <MoveBody body={move.body} />
+        <Link
+          to={ROUTES.MOVE}
+          params={{ family: move.family, slug: move.slug }}
+          className={cn(actionClass, "mt-6")}
+        >
+          {content.openMove}
+          <ArrowUpRight aria-hidden="true" className="size-4" />
+        </Link>
+      </section>
+      {modal}
+    </main>
   );
 };
