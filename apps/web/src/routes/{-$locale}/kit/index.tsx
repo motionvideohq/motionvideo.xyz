@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { useIntlayer, useLocale } from "react-intlayer";
 import { Plus } from "reicon-react/icons/Plus";
 
+import { BriefUsageLine } from "@/components/kit/brief-usage";
 import { KitSelect, kitDate } from "@/components/kit/kit-select";
 import { LocalizedLink as Link } from "@/components/localized-link";
 import { AccountPageHeader, PageMain } from "@/components/page";
@@ -325,6 +326,9 @@ const KitIndexPage = () => {
             <p className="text-muted-foreground bg-muted/40 rounded-xl p-6 text-center text-sm">
               {content.empty}
             </p>
+          )}
+          {(index.kits.length > 0 || index.usage.total > 0) && (
+            <BriefUsageLine usage={index.usage} />
           )}
         </section>
 

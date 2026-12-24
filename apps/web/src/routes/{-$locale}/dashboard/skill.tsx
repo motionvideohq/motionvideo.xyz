@@ -8,6 +8,7 @@ import type { FormEvent } from "react";
 import { useIntlayer, useLocale } from "react-intlayer";
 
 import { CopyIcon } from "@/components/copy-icon";
+import { BriefUsageLine } from "@/components/kit/brief-usage";
 import { LocalizedLink as Link } from "@/components/localized-link";
 import { AccountPageHeader, PageMain } from "@/components/page";
 import {
@@ -373,7 +374,7 @@ const InstallCard = ({
 
 const Skills = () => {
   const content = useIntlayer("skills-page");
-  const { packs, tokens, origin } = routeApi.useLoaderData();
+  const { packs, tokens, usage, origin } = routeApi.useLoaderData();
   const [fresh, setFresh] = useState<string | null>(null);
 
   return (
@@ -396,6 +397,9 @@ const Skills = () => {
       {/* Without access, existing tokens stay listed so they can be revoked. */}
       {(packs.length > 0 || tokens.length > 0) && (
         <TokensCard tokens={tokens} fresh={fresh} onCreated={setFresh} />
+      )}
+      {(packs.length > 0 || usage.total > 0) && (
+        <BriefUsageLine usage={usage} className="px-1" />
       )}
       {packs.length > 0 && (
         <InstallCard

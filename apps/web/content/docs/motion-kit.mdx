@@ -40,7 +40,7 @@ Turn release types on or off, link a board to each, set the length and aspect ra
 
 Every save is a new version. The **Versions** list keeps your recent saves; restoring one saves it again as the newest version, so nothing is lost.
 
-The **Agent preview** shows the kit exactly as your agent receives it, with a button to copy the Markdown.
+The **Agent preview** shows the kit exactly as your agent receives it, with a button to copy the Markdown. It follows your edits before you save them (agents keep reading the saved version until you do), and its release type picker shows what an agent gets when it asks for one type.
 
 ## How agents read it
 
@@ -55,7 +55,7 @@ Everything you typed and everything read from your website sits inside fenced `b
 
 ## Release videos
 
-A kit can also turn one release's notes into a release brief: a beat sheet timed to the frame, in the structure of that release type, with the kit's rules, tokens and references. Try one with **Try a brief** in the kit editor. Agents get briefs from the MCP's `brief-motion-video` tool, and CI jobs from `/api/pro/kits` with a personal token. See [Release videos](/docs/release-videos), including a GitHub Actions workflow that makes a video for every release.
+A kit can also turn one release's notes into a release brief: a beat sheet timed to the frame, in the structure of that release type, with the kit's rules, tokens and references. Try one with **Try a brief** in the kit editor. Agents get briefs from the MCP's `brief-motion-video` tool, and CI jobs from `/api/pro/kits` with a personal token. Your Motion Kits page and the Skills page of your dashboard show how many briefs you asked for this month, from each. See [Release videos](/docs/release-videos), including a GitHub Actions workflow that makes a video for every release.
 
 ## Plans
 

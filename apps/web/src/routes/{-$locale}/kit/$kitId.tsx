@@ -5,7 +5,7 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 import { getIntlayer } from "intlayer";
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
 import { useIntlayer, useLocale } from "react-intlayer";
 import { Plus } from "reicon-react/icons/Plus";
@@ -66,6 +66,7 @@ import {
   seedKitRules,
 } from "@/lib/motion-kit";
 import type {
+  CompiledMotionKit,
   KitAspect,
   KitError,
   KitSnapshot,
@@ -88,6 +89,7 @@ import {
   getKit,
   getKitVersions,
   previewKitBrief,
+  previewKitDraft,
   restoreKitVersion,
   updateKit,
 } from "@/server/kit-functions";
@@ -865,10 +867,13 @@ const BriefFailure = ({ result }: { result: BriefState }) => {
   }
   let message: ReactNode = common.errors.generic;
   if (result !== "generic") {
-    message =
-      result.error === "not-found"
-        ? common.errors["not-found"]
-        : content.briefErrors[result.error];
+    if (result.error === "not-found") {
+      message = common.errors["not-found"];
+    } else if (result.error === "rate-limited") {
+      message = content.briefRateLimited;
+    } else {
+      message = content.briefErrors[result.error];
+    }
   }
   return (
     <p role="alert" className="text-destructive text-sm">
@@ -1051,6 +1056,165 @@ const BriefSection = ({
             {result.value.markdown}
           </pre>
         </>
+      )}
+    </EditorSection>
+  );
+};
+
+const PREVIEW_DELAY_MS = 400;
+
+/** The last draft preview the server answered, keyed by what was asked. */
+interface DraftPreview {
+  key: string;
+  compiled: CompiledMotionKit | null;
+  failed: boolean;
+}
+
+/**
+ * The agent preview: the draft compiled on the server by the code behind
+ * the MCP's get-motion-kit, a moment after each edit, for no release type
+ * or one (the MCP's `selected`). The saved kit needs no round trip.
+ */
+const PreviewSection = ({
+  id,
+  kit,
+  saved,
+  snapshot,
+  enabled,
+  dirty,
+  valid,
+}: {
+  id: string;
+  kit: MotionKitRecord;
+  /** The saved kit compiled without a release type. */
+  saved: CompiledMotionKit;
+  snapshot: KitSnapshot;
+  /** The draft's enabled release types. */
+  enabled: readonly ReleaseType[];
+  dirty: boolean;
+  valid: boolean;
+}) => {
+  const content = useIntlayer("kit-editor-page");
+  const boardText = useIntlayer("boards");
+  const [releaseType, setReleaseType] = useState<ReleaseType | null>(null);
+  const [preview, setPreview] = useState<DraftPreview>({
+    key: "",
+    compiled: null,
+    failed: false,
+  });
+  const onSaved = !dirty && releaseType === null;
+  const key = JSON.stringify({ id: kit.id, snapshot, releaseType });
+
+  useEffect(() => {
+    if (onSaved || !valid) {
+      return;
+    }
+    let live = true;
+    const refresh = async () => {
+      // SAFETY: `key` is this effect's request, serialized above.
+      const request = JSON.parse(key) as {
+        id: string;
+        snapshot: KitSnapshot;
+        releaseType: ReleaseType | null;
+      };
+      let compiled: CompiledMotionKit | null = null;
+      try {
+        compiled = await previewKitDraft({
+          data: {
+            ...request.snapshot,
+            id: request.id,
+            releaseType: request.releaseType,
+          },
+        });
+      } catch {
+        // Shown as `failed`; the last preview stays.
+      }
+      if (live) {
+        setPreview((last) => ({
+          key,
+          compiled: compiled ?? last.compiled,
+          failed: compiled === null,
+        }));
+      }
+    };
+    const timer = setTimeout(() => {
+      void refresh();
+    }, PREVIEW_DELAY_MS);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [key, onSaved, valid]);
+
+  const current = preview.key === key;
+  const shown = onSaved ? saved : (preview.compiled ?? saved);
+  const updating = !onSaved && valid && !current;
+  let status: ReactNode = null;
+  if (!onSaved && !valid) {
+    status = content.previewInvalid;
+  } else if (updating) {
+    status = content.previewUpdating;
+  } else if (!onSaved && preview.failed) {
+    status = content.previewFailed;
+  }
+
+  return (
+    <EditorSection
+      id={id}
+      title={content.previewTitle}
+      intro={content.previewIntro}
+      actions={<CopyMarkdownButton markdown={shown.markdown} />}
+    >
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="flex min-w-56 flex-col gap-1.5">
+          <Label htmlFor={`${id}-type`}>{content.previewType}</Label>
+          <ChoiceSelect
+            id={`${id}-type`}
+            value={releaseType ?? "any"}
+            onChange={(next) => setReleaseType(next === "any" ? null : next)}
+            options={[
+              { value: "any" as const, label: content.previewAllTypes },
+              ...RELEASE_TYPES.map((type) => ({
+                value: type,
+                label: enabled.includes(type) ? (
+                  boardText.releaseTypes[type]
+                ) : (
+                  <>
+                    {boardText.releaseTypes[type]}
+                    <span className="text-muted-foreground">
+                      {" · "}
+                      {content.previewOff}
+                    </span>
+                  </>
+                ),
+              })),
+            ]}
+          />
+        </div>
+        <output aria-live="polite" className={cn(helpClass, "pb-2")}>
+          {status}
+        </output>
+      </div>
+      {dirty && (
+        <p className={helpClass}>
+          {content.previewDirty({ version: String(kit.version) }).value}
+        </p>
+      )}
+      <pre
+        aria-busy={updating}
+        className="bg-muted max-h-[32rem] overflow-auto rounded-lg p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap"
+      >
+        {shown.markdown}
+      </pre>
+      {releaseType !== null && (
+        <details className="text-xs">
+          <summary className="text-muted-foreground cursor-pointer">
+            {content.previewSelected}
+          </summary>
+          <pre className="bg-muted mt-2 max-h-80 overflow-auto rounded-lg p-4 font-mono leading-relaxed">
+            {JSON.stringify(shown.kit.selected, null, 2)}
+          </pre>
+        </details>
       )}
     </EditorSection>
   );
@@ -1274,17 +1438,17 @@ const KitEditorPage = () => {
           />
         </EditorSection>
 
-        <EditorSection
+        <PreviewSection
           id={`${id}-preview`}
-          title={content.previewTitle}
-          intro={content.previewIntro}
-          actions={<CopyMarkdownButton markdown={compiled.markdown} />}
-        >
-          {dirty && <p className={helpClass}>{content.previewStale}</p>}
-          <pre className="bg-muted max-h-[32rem] overflow-auto rounded-lg p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap">
-            {compiled.markdown}
-          </pre>
-        </EditorSection>
+          kit={kit}
+          saved={compiled}
+          snapshot={snapshot}
+          enabled={draft.releaseTypes
+            .filter((row) => row.enabled)
+            .map((row) => row.releaseType)}
+          dirty={dirty}
+          valid={valid}
+        />
 
         <BriefSection id={`${id}-brief`} kit={kit} dirty={dirty} />
 
