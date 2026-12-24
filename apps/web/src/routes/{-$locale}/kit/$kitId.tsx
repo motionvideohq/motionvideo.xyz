@@ -31,6 +31,14 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import {
   DEFAULT_LOCALE,
@@ -63,6 +71,12 @@ import type {
   KitSnapshot,
   MotionKitRecord,
 } from "@/lib/motion-kit";
+import { BRIEF_NOTES_MAX, BRIEF_TITLE_MAX } from "@/lib/release-brief";
+import type {
+  BriefRole,
+  CompiledReleaseBrief,
+  ReleaseBriefRequest,
+} from "@/lib/release-brief";
 import { isStyleAxis, valueKey } from "@/lib/taste";
 import type { TasteAxis } from "@/lib/taste";
 import { cn } from "@/lib/utils";
@@ -73,10 +87,11 @@ import { getBrandKit } from "@/server/brand-functions";
 import {
   getKit,
   getKitVersions,
+  previewKitBrief,
   restoreKitVersion,
   updateKit,
 } from "@/server/kit-functions";
-import type { KitVersionSummary } from "@/server/kit-functions";
+import type { KitBriefResult, KitVersionSummary } from "@/server/kit-functions";
 import { listMyTasteSessions } from "@/server/taste-functions";
 import type { TasteSessionOption } from "@/server/taste-functions";
 
@@ -740,6 +755,307 @@ const LeaveDialog = ({ dirty }: { dirty: boolean }) => {
   );
 };
 
+/** A required pick from a short list (release type, aspect). */
+const ChoiceSelect = <T extends string>({
+  id,
+  value,
+  options,
+  onChange,
+}: {
+  id: string;
+  value: T;
+  options: readonly { value: T; label: ReactNode }[];
+  onChange: (value: T) => void;
+}) => (
+  <Select
+    value={value}
+    onValueChange={(next) => {
+      const option = options.find((entry) => entry.value === next);
+      if (option) {
+        onChange(option.value);
+      }
+    }}
+  >
+    <SelectTrigger id={id} className="w-full">
+      <SelectValue>
+        {options.find((option) => option.value === value)?.label}
+      </SelectValue>
+    </SelectTrigger>
+    <SelectContent>
+      <SelectGroup>
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value}>
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectGroup>
+    </SelectContent>
+  </Select>
+);
+
+const ROLE_TONES: Record<BriefRole, string> = {
+  hook: "bg-primary",
+  problem: "bg-muted-foreground/40",
+  reveal: "bg-primary/80",
+  feature: "bg-primary/45",
+  demo: "bg-primary/30",
+  proof: "bg-primary/45",
+  cta: "bg-primary/80",
+  outro: "bg-muted-foreground/40",
+};
+
+/** The brief's beats as one bar, each segment as long as its beat. */
+const BeatTimeline = ({ brief }: { brief: CompiledReleaseBrief["brief"] }) => {
+  const content = useIntlayer("kit-editor-page");
+  return (
+    <figure className="flex flex-col gap-2">
+      <figcaption className="text-sm font-medium">
+        {content.briefTimeline}
+      </figcaption>
+      <ol className="flex h-12 w-full gap-px overflow-hidden rounded-lg">
+        {brief.beats.map((beat) => {
+          const label = content.briefBeat({
+            role: content.briefRoles[beat.role].value,
+            start: String(beat.startSeconds),
+            end: String(beat.endSeconds),
+          }).value;
+          return (
+            <li
+              key={beat.index}
+              title={label}
+              aria-label={label}
+              className={cn(
+                "text-primary-foreground flex min-w-0 items-end overflow-hidden px-1.5 pb-1 text-[0.65rem] leading-tight",
+                ROLE_TONES[beat.role]
+              )}
+              style={{
+                flexGrow: beat.endSeconds - beat.startSeconds,
+                flexBasis: 0,
+              }}
+            >
+              <span className="truncate">
+                {beat.itemIndex === null
+                  ? content.briefRoles[beat.role]
+                  : `${content.briefRoles[beat.role].value} ${beat.itemIndex + 1}`}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      <div className="text-muted-foreground flex justify-between text-xs tabular-nums">
+        <span>0 s</span>
+        <span>
+          {brief.seconds} s · {brief.aspect} · {brief.fps} fps
+        </span>
+      </div>
+    </figure>
+  );
+};
+
+const SECONDS_INPUT = /^\d{1,3}(?:\.\d)?$/u;
+
+type BriefState = KitBriefResult | "generic" | null;
+
+/** Why the last brief didn't compile, per locale; nothing otherwise. */
+const BriefFailure = ({ result }: { result: BriefState }) => {
+  const content = useIntlayer("kit-editor-page");
+  const common = useIntlayer("kit-index-page");
+  if (result === null || (result !== "generic" && result.ok)) {
+    return null;
+  }
+  let message: ReactNode = common.errors.generic;
+  if (result !== "generic") {
+    message =
+      result.error === "not-found"
+        ? common.errors["not-found"]
+        : content.briefErrors[result.error];
+  }
+  return (
+    <p role="alert" className="text-destructive text-sm">
+      {message}
+    </p>
+  );
+};
+
+/**
+ * "Try a brief": release notes in, the brief agents get out, compiled on
+ * the server from the saved kit by the same code as the brief endpoints.
+ */
+const BriefSection = ({
+  id,
+  kit,
+  dirty,
+}: {
+  id: string;
+  kit: MotionKitRecord;
+  dirty: boolean;
+}) => {
+  const content = useIntlayer("kit-editor-page");
+  const boardText = useIntlayer("boards");
+  const types = kit.releaseTypes;
+  const [releaseType, setReleaseType] = useState(types[0]?.releaseType);
+  const setting =
+    types.find((entry) => entry.releaseType === releaseType) ?? types[0];
+  const [title, setTitle] = useState("");
+  const [notes, setNotes] = useState("");
+  const [seconds, setSeconds] = useState("");
+  const [aspect, setAspect] = useState<KitAspect | null>(null);
+  const [pending, setPending] = useState(false);
+  const [result, setResult] = useState<BriefState>(null);
+  if (!setting) {
+    return (
+      <EditorSection
+        id={id}
+        title={content.briefTitle}
+        intro={content.briefIntro}
+      >
+        <p className={helpClass}>{content.briefNoTypes}</p>
+      </EditorSection>
+    );
+  }
+  const chosenAspect =
+    aspect && setting.aspects.includes(aspect) ? aspect : setting.aspects[0];
+  const middle = (setting.minSeconds + setting.maxSeconds) / 2;
+  const secondsValue = Number(seconds);
+  const secondsValid =
+    seconds === "" ||
+    (SECONDS_INPUT.test(seconds) &&
+      secondsValue >= setting.minSeconds &&
+      secondsValue <= setting.maxSeconds);
+  const compiled = result !== null && result !== "generic" && result.ok;
+  const compile = async () => {
+    const request: ReleaseBriefRequest = {
+      releaseType: setting.releaseType,
+      aspect: chosenAspect,
+      title: title.trim() || undefined,
+      notes: notes.trim() ? notes : undefined,
+      targetSeconds: seconds === "" ? undefined : secondsValue,
+    };
+    setPending(true);
+    try {
+      setResult(await previewKitBrief({ data: { id: kit.id, request } }));
+    } catch {
+      setResult("generic");
+    }
+    setPending(false);
+  };
+
+  return (
+    <EditorSection
+      id={id}
+      title={content.briefTitle}
+      intro={content.briefIntro}
+      actions={
+        compiled ? (
+          <CopyMarkdownButton markdown={result.value.markdown} />
+        ) : undefined
+      }
+    >
+      {dirty && <p className={helpClass}>{content.briefStale}</p>}
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${id}-type`}>{content.briefType}</Label>
+          <ChoiceSelect
+            id={`${id}-type`}
+            value={setting.releaseType}
+            onChange={(next) => {
+              setReleaseType(next);
+              setSeconds("");
+              setAspect(null);
+            }}
+            options={types.map((entry) => ({
+              value: entry.releaseType,
+              label: boardText.releaseTypes[entry.releaseType],
+            }))}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${id}-seconds`}>{content.briefSeconds}</Label>
+          <Input
+            id={`${id}-seconds`}
+            type="number"
+            inputMode="decimal"
+            step={0.1}
+            min={setting.minSeconds}
+            max={setting.maxSeconds}
+            value={seconds}
+            placeholder={String(middle)}
+            aria-invalid={!secondsValid}
+            aria-describedby={`${id}-seconds-hint`}
+            onChange={(event) => setSeconds(event.target.value)}
+          />
+          <p id={`${id}-seconds-hint`} className={helpClass}>
+            {
+              content.briefSecondsHint({
+                min: String(setting.minSeconds),
+                max: String(setting.maxSeconds),
+                middle: String(middle),
+              }).value
+            }
+          </p>
+        </div>
+        <div className="flex flex-col gap-1.5">
+          <Label htmlFor={`${id}-aspect`}>{content.briefAspect}</Label>
+          <ChoiceSelect
+            id={`${id}-aspect`}
+            value={chosenAspect}
+            onChange={setAspect}
+            options={setting.aspects.map((entry) => ({
+              value: entry,
+              label: entry,
+            }))}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5 sm:col-span-3">
+          <Label htmlFor={`${id}-title`}>{content.briefTitleLabel}</Label>
+          <Input
+            id={`${id}-title`}
+            value={title}
+            maxLength={BRIEF_TITLE_MAX}
+            placeholder="v2.3"
+            onChange={(event) => setTitle(event.target.value)}
+          />
+        </div>
+        <div className="flex flex-col gap-1.5 sm:col-span-3">
+          <Label htmlFor={`${id}-notes`}>{content.briefNotes}</Label>
+          <Textarea
+            id={`${id}-notes`}
+            value={notes}
+            maxLength={BRIEF_NOTES_MAX}
+            rows={6}
+            placeholder={content.briefNotesPlaceholder.value}
+            aria-describedby={`${id}-notes-hint`}
+            onChange={(event) => setNotes(event.target.value)}
+          />
+          <p id={`${id}-notes-hint`} className={helpClass}>
+            {content.briefNotesHint}
+          </p>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button
+          type="button"
+          disabled={pending || !secondsValid}
+          onClick={() => {
+            void compile();
+          }}
+        >
+          {pending ? content.briefCompiling : content.briefCompile}
+        </Button>
+        <BriefFailure result={result} />
+      </div>
+      {compiled && (
+        <>
+          <BeatTimeline brief={result.value.brief} />
+          <pre className="bg-muted max-h-[32rem] overflow-auto rounded-lg p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap">
+            {result.value.markdown}
+          </pre>
+        </>
+      )}
+    </EditorSection>
+  );
+};
+
 const listFrom = (texts: readonly string[]): ListItem[] =>
   texts.map((text) => ({ key: crypto.randomUUID(), text }));
 
@@ -969,6 +1285,8 @@ const KitEditorPage = () => {
             {compiled.markdown}
           </pre>
         </EditorSection>
+
+        <BriefSection id={`${id}-brief`} kit={kit} dirty={dirty} />
 
         <VersionsSection
           id={`${id}-versions`}

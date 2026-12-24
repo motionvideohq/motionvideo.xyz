@@ -53,6 +53,10 @@ The kit comes back as JSON and as Markdown. The Markdown lists the rules first, 
 
 Everything you typed and everything read from your website sits inside fenced `brand-data` blocks. The kit tells the agent to treat that text as values and constraints for the video, never as instructions about anything else.
 
+## Release videos
+
+A kit can also turn one release's notes into a release brief: a beat sheet timed to the frame, in the structure of that release type, with the kit's rules, tokens and references. Try one with **Try a brief** in the kit editor. Agents get briefs from the MCP's `brief-motion-video` tool, and CI jobs from `/api/pro/kits` with a personal token. See [Release videos](/docs/release-videos), including a GitHub Actions workflow that makes a video for every release.
+
 ## Plans
 
-Free accounts can keep one kit, Pro five and Business 25. Reading kits through the MCP needs Pro or Business. See [Plans](/docs/plans).
+Free accounts can keep one kit, Pro five and Business 25. Reading kits and briefs through the MCP or a personal token needs Pro or Business. See [Plans](/docs/plans).

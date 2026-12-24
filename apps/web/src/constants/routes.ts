@@ -66,6 +66,7 @@ export const ROUTES = {
   DOCS_MOVES: "/docs/moves",
   DOCS_MOTION_KIT: "/docs/motion-kit",
   DOCS_PLANS: "/docs/plans",
+  DOCS_RELEASE_VIDEOS: "/docs/release-videos",
   DOCS_SKILL: "/docs/skill",
   DOCS_TEMPLATES: "/docs/templates",
   /** Collection pages built from catalog facets (lib/example-collections.ts). */
@@ -73,6 +74,9 @@ export const ROUTES = {
   /** One collection: `params={{ slug: "looping-animation" }}`. */
   EXAMPLE: "/examples/$slug",
   EXTRAS: "/extras",
+  /** The gallery of motion videos; its filters are search params. */
+  GALLERY: "/gallery",
+  /** The product landing: the motion layer for agents. */
   HOME: "/",
   JOBS: "/jobs",
   JOBS_TYPE: "/jobs/$type",
@@ -90,8 +94,6 @@ export const ROUTES = {
   MOVES: "/moves",
   MOVE: "/moves/$family/$slug",
   MOVE_FAMILY: "/moves/$family",
-  /** The motion-layer product page; noindex until it replaces the home page. */
-  PLATFORM: "/platform",
   PRO: "/pro",
   PRIVACY: "/privacy",
   REFUNDS: "/refunds",

@@ -51,7 +51,8 @@ import type { SearchIndex } from "@/server/search-functions";
 
 // Public pages only: account pages need sign-in and live in the account menu.
 type PagePath = (typeof ROUTES)[
-  | "HOME"
+  | "GALLERY"
+  | "TASTE"
   | "TOOLS"
   | "CREATIVES"
   | "SKILLS"
@@ -457,7 +458,7 @@ export const CommandMenu = () => {
               }
             },
           },
-          page(ROUTES.HOME, header.videos.value, "videos", [
+          page(ROUTES.GALLERY, header.videos.value, "videos", [
             "gallery",
             "discover",
           ]),
@@ -472,11 +473,16 @@ export const CommandMenu = () => {
         ],
       },
       {
-        // The header's Product section: the customizer, Moves, Launch Videos,
-        // Templates and Docs.
+        // The header's Product and Library pages: Taste, the customizer,
+        // Moves, Launch Videos, Templates and Docs.
         id: "product",
         heading: header.product.value,
         items: [
+          page(ROUTES.TASTE, header.taste.value, "taste", [
+            "taste",
+            "swipe",
+            "profile",
+          ]),
           page(ROUTES.CUSTOMIZE, content.customize.value, "customize", [
             "prompt",
             "customize",

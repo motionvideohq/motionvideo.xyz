@@ -17,7 +17,7 @@
   A directory of motion videos made with AI and code, with the prompts and skills behind them.<br /> Plus agent skills that teach your coding agent timing, easing, and choreography.
 </p>
 
-[Website](https://motionvideo.xyz) · [About](https://motionvideo.xyz/about) · [Contact](https://motionvideo.xyz/contact) · [Sponsor](https://motionvideo.xyz/sponsor)
+[Website](https://motionvideo.xyz) · [Gallery](https://motionvideo.xyz/gallery) · [About](https://motionvideo.xyz/about) · [Contact](https://motionvideo.xyz/contact) · [Sponsor](https://motionvideo.xyz/sponsor)
 
 </div>
 
@@ -25,7 +25,7 @@
 
 ## Features
 
-- 🎬 **Motion library** — A directory of AI-made motion videos, each with the original prompt and the skill behind it.
+- 🎬 **Motion library** — A [gallery](https://motionvideo.xyz/gallery) of AI-made motion videos, each with the original prompt and the skill behind it.
 - 🧩 **Agent skills** — Skills that teach your coding agent motion design: timing, easing, springs, transitions, and choreography.
 - 🎞️ **Rendered from code** — Videos are written in code, not timelines, so every frame stays editable, repeatable, and version-controlled.
 - 🤖 **Works with any agent** — Built for Claude Code, Codex, Cursor, GitHub Copilot, and other coding agents.

@@ -27,6 +27,7 @@ import { Route as ChangelogAtomDotxmlRouteImport } from './routes/changelog.atom
 import { Route as ChangelogFeedDotjsonRouteImport } from './routes/changelog.feed[.]json'
 import { Route as ChangelogRssDotxmlRouteImport } from './routes/changelog.rss[.]xml'
 import { Route as SitemapFileRouteImport } from './routes/sitemap.$file'
+import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
 import { Route as Char123LocaleChar125SplatRouteImport } from './routes/{-$locale}/$'
 import { Route as Char123LocaleChar125GalleryRouteImport } from './routes/{-$locale}/_gallery'
 import { Route as Char123LocaleChar125PagesRouteImport } from './routes/{-$locale}/_pages'
@@ -50,7 +51,6 @@ import { Route as Char123LocaleChar125ListingsRouteImport } from './routes/{-$lo
 import { Route as Char123LocaleChar125MotionvideoMcpRouteImport } from './routes/{-$locale}/motionvideo-mcp'
 import { Route as Char123LocaleChar125MotionvideoSkillRouteImport } from './routes/{-$locale}/motionvideo-skill'
 import { Route as Char123LocaleChar125MovesRouteImport } from './routes/{-$locale}/moves'
-import { Route as Char123LocaleChar125PlatformRouteImport } from './routes/{-$locale}/platform'
 import { Route as Char123LocaleChar125ProRouteImport } from './routes/{-$locale}/pro'
 import { Route as Char123LocaleChar125SettingsRouteImport } from './routes/{-$locale}/settings'
 import { Route as Char123LocaleChar125ShowcaseRouteImport } from './routes/{-$locale}/showcase'
@@ -71,7 +71,7 @@ import { Route as ApiMcpBookmarksRouteImport } from './routes/api/mcp/bookmarks'
 import { Route as ApiMcpFeaturedRouteImport } from './routes/api/mcp/featured'
 import { Route as ApiMovesIndexRouteImport } from './routes/api/moves/index'
 import { Route as ApiWebhookDodoRouteImport } from './routes/api/webhook/dodo'
-import { Route as Char123LocaleChar125GalleryIndexRouteImport } from './routes/{-$locale}/_gallery/index'
+import { Route as Char123LocaleChar125GalleryGalleryRouteImport } from './routes/{-$locale}/_gallery/gallery'
 import { Route as Char123LocaleChar125PagesAboutRouteImport } from './routes/{-$locale}/_pages/about'
 import { Route as Char123LocaleChar125PagesContactRouteImport } from './routes/{-$locale}/_pages/contact'
 import { Route as Char123LocaleChar125PagesDpaRouteImport } from './routes/{-$locale}/_pages/dpa'
@@ -145,6 +145,8 @@ import { Route as ApiMcpLaunchVideosSearchRouteImport } from './routes/api/mcp/l
 import { Route as ApiMcpMovesIndexRouteImport } from './routes/api/mcp/moves/index'
 import { Route as ApiMcpMovesSlugRouteImport } from './routes/api/mcp/moves/$slug'
 import { Route as ApiProClaudeMarketplaceDotjsonRouteImport } from './routes/api/pro/claude/marketplace[.]json'
+import { Route as ApiProKitsIndexRouteImport } from './routes/api/pro/kits/index'
+import { Route as ApiProKitsKitIdRouteImport } from './routes/api/pro/kits/$kitId'
 import { Route as ApiProSkillsIndexRouteImport } from './routes/api/pro/skills/index'
 import { Route as ApiProSkillsFileRouteImport } from './routes/api/pro/skills/$file'
 import { Route as Char123LocaleChar125GalleryCategoryCategoryRouteImport } from './routes/{-$locale}/_gallery/category.$category'
@@ -169,6 +171,8 @@ import { Route as Char123LocaleChar125TemplatesTemplateIdIndexRouteImport } from
 import { Route as Char123LocaleChar125TemplatesTemplateIdCustomizeRouteImport } from './routes/{-$locale}/templates/$templateId.customize'
 import { Route as Char123LocaleChar125TemplatesLaunchFilmIndexRouteImport } from './routes/{-$locale}/templates/launch-film.index'
 import { Route as Char123LocaleChar125TemplatesLaunchFilmCustomizeRouteImport } from './routes/{-$locale}/templates/launch-film.customize'
+import { Route as ApiMcpKitsKitIdBriefRouteImport } from './routes/api/mcp/kits/$kitId.brief'
+import { Route as ApiProKitsKitIdBriefRouteImport } from './routes/api/pro/kits/$kitId.brief'
 import { Route as ApiProSkillsPackFileRouteImport } from './routes/api/pro/skills/$pack.$file'
 import { Route as Char123LocaleChar125GalleryCategoryCategoryIndexRouteImport } from './routes/{-$locale}/_gallery/category.$category.index'
 import { Route as Char123LocaleChar125GalleryColorColorIndexRouteImport } from './routes/{-$locale}/_gallery/color.$color.index'
@@ -271,6 +275,12 @@ const SitemapFileRoute = SitemapFileRouteImport.update({
   path: '/sitemap/$file',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char123LocaleChar125IndexRoute =
+  Char123LocaleChar125IndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 const Char123LocaleChar125SplatRoute =
   Char123LocaleChar125SplatRouteImport.update({
     id: '/$',
@@ -407,12 +417,6 @@ const Char123LocaleChar125MovesRoute =
     path: '/moves',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
-const Char123LocaleChar125PlatformRoute =
-  Char123LocaleChar125PlatformRouteImport.update({
-    id: '/platform',
-    path: '/platform',
-    getParentRoute: () => Char123LocaleChar125RouteRoute,
-  } as any)
 const Char123LocaleChar125ProRoute = Char123LocaleChar125ProRouteImport.update({
   id: '/pro',
   path: '/pro',
@@ -523,10 +527,10 @@ const ApiWebhookDodoRoute = ApiWebhookDodoRouteImport.update({
   path: '/api/webhook/dodo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char123LocaleChar125GalleryIndexRoute =
-  Char123LocaleChar125GalleryIndexRouteImport.update({
-    id: '/',
-    path: '/',
+const Char123LocaleChar125GalleryGalleryRoute =
+  Char123LocaleChar125GalleryGalleryRouteImport.update({
+    id: '/gallery',
+    path: '/gallery',
     getParentRoute: () => Char123LocaleChar125GalleryRoute,
   } as any)
 const Char123LocaleChar125PagesAboutRoute =
@@ -962,6 +966,16 @@ const ApiProClaudeMarketplaceDotjsonRoute =
     path: '/api/pro/claude/marketplace.json',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiProKitsIndexRoute = ApiProKitsIndexRouteImport.update({
+  id: '/api/pro/kits/',
+  path: '/api/pro/kits/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiProKitsKitIdRoute = ApiProKitsKitIdRouteImport.update({
+  id: '/api/pro/kits/$kitId',
+  path: '/api/pro/kits/$kitId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiProSkillsIndexRoute = ApiProSkillsIndexRouteImport.update({
   id: '/api/pro/skills/',
   path: '/api/pro/skills/',
@@ -1104,6 +1118,16 @@ const Char123LocaleChar125TemplatesLaunchFilmCustomizeRoute =
     path: '/launch-film/customize',
     getParentRoute: () => Char123LocaleChar125TemplatesRoute,
   } as any)
+const ApiMcpKitsKitIdBriefRoute = ApiMcpKitsKitIdBriefRouteImport.update({
+  id: '/brief',
+  path: '/brief',
+  getParentRoute: () => ApiMcpKitsKitIdRoute,
+} as any)
+const ApiProKitsKitIdBriefRoute = ApiProKitsKitIdBriefRouteImport.update({
+  id: '/brief',
+  path: '/brief',
+  getParentRoute: () => ApiProKitsKitIdRoute,
+} as any)
 const ApiProSkillsPackFileRoute = ApiProSkillsPackFileRouteImport.update({
   id: '/api/pro/skills/$pack/$file',
   path: '/api/pro/skills/$pack/$file',
@@ -1204,7 +1228,6 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/motionvideo-mcp': typeof Char123LocaleChar125MotionvideoMcpRoute
   '/{-$locale}/motionvideo-skill': typeof Char123LocaleChar125MotionvideoSkillRoute
   '/{-$locale}/moves': typeof Char123LocaleChar125MovesRouteWithChildren
-  '/{-$locale}/platform': typeof Char123LocaleChar125PlatformRoute
   '/{-$locale}/pro': typeof Char123LocaleChar125ProRoute
   '/{-$locale}/settings': typeof Char123LocaleChar125SettingsRoute
   '/{-$locale}/showcase': typeof Char123LocaleChar125ShowcaseRoute
@@ -1216,6 +1239,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/templates': typeof Char123LocaleChar125TemplatesRouteWithChildren
   '/{-$locale}/tools': typeof Char123LocaleChar125ToolsRouteWithChildren
   '/{-$locale}/welcome': typeof Char123LocaleChar125WelcomeRoute
+  '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/catalog/directories': typeof ApiCatalogDirectoriesRoute
   '/api/catalog/facets': typeof ApiCatalogFacetsRoute
@@ -1223,6 +1247,7 @@ export interface FileRoutesByFullPath {
   '/api/mcp/bookmarks': typeof ApiMcpBookmarksRoute
   '/api/mcp/featured': typeof ApiMcpFeaturedRoute
   '/api/webhook/dodo': typeof ApiWebhookDodoRoute
+  '/{-$locale}/gallery': typeof Char123LocaleChar125GalleryGalleryRoute
   '/{-$locale}/about': typeof Char123LocaleChar125PagesAboutRoute
   '/{-$locale}/contact': typeof Char123LocaleChar125PagesContactRoute
   '/{-$locale}/dpa': typeof Char123LocaleChar125PagesDpaRoute
@@ -1268,7 +1293,6 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/tools/$category': typeof Char123LocaleChar125ToolsCategoryRoute
   '/api/catalog/': typeof ApiCatalogIndexRoute
   '/api/moves/': typeof ApiMovesIndexRoute
-  '/{-$locale}/': typeof Char123LocaleChar125GalleryIndexRoute
   '/{-$locale}/admin/': typeof Char123LocaleChar125AdminIndexRoute
   '/{-$locale}/blog/': typeof Char123LocaleChar125BlogIndexRoute
   '/{-$locale}/boards/': typeof Char123LocaleChar125BoardsIndexRoute
@@ -1291,12 +1315,13 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/tools/': typeof Char123LocaleChar125ToolsIndexRoute
   '/api/catalog/directories/search': typeof ApiCatalogDirectoriesSearchRoute
   '/api/catalog/videos/$slug': typeof ApiCatalogVideosSlugRoute
-  '/api/mcp/kits/$kitId': typeof ApiMcpKitsKitIdRoute
+  '/api/mcp/kits/$kitId': typeof ApiMcpKitsKitIdRouteWithChildren
   '/api/mcp/launch-videos/compose': typeof ApiMcpLaunchVideosComposeRoute
   '/api/mcp/launch-videos/prompt': typeof ApiMcpLaunchVideosPromptRoute
   '/api/mcp/launch-videos/search': typeof ApiMcpLaunchVideosSearchRoute
   '/api/mcp/moves/$slug': typeof ApiMcpMovesSlugRoute
   '/api/pro/claude/marketplace.json': typeof ApiProClaudeMarketplaceDotjsonRoute
+  '/api/pro/kits/$kitId': typeof ApiProKitsKitIdRouteWithChildren
   '/api/pro/skills/$file': typeof ApiProSkillsFileRoute
   '/{-$locale}/category/$category': typeof Char123LocaleChar125GalleryCategoryCategoryRouteWithChildren
   '/{-$locale}/color/$color': typeof Char123LocaleChar125GalleryColorColorRouteWithChildren
@@ -1315,6 +1340,7 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/templates/launch-film/customize': typeof Char123LocaleChar125TemplatesLaunchFilmCustomizeRoute
   '/api/mcp/kits/': typeof ApiMcpKitsIndexRoute
   '/api/mcp/moves/': typeof ApiMcpMovesIndexRoute
+  '/api/pro/kits/': typeof ApiProKitsIndexRoute
   '/api/pro/skills/': typeof ApiProSkillsIndexRoute
   '/{-$locale}/changelog/': typeof Char123LocaleChar125PagesChangelogIndexRoute
   '/{-$locale}/compare/': typeof Char123LocaleChar125PagesCompareIndexRoute
@@ -1323,6 +1349,8 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/moves/$family/': typeof Char123LocaleChar125MovesFamilyIndexRoute
   '/{-$locale}/templates/$templateId/': typeof Char123LocaleChar125TemplatesTemplateIdIndexRoute
   '/{-$locale}/templates/launch-film/': typeof Char123LocaleChar125TemplatesLaunchFilmIndexRoute
+  '/api/mcp/kits/$kitId/brief': typeof ApiMcpKitsKitIdBriefRoute
+  '/api/pro/kits/$kitId/brief': typeof ApiProKitsKitIdBriefRoute
   '/api/pro/skills/$pack/$file': typeof ApiProSkillsPackFileRoute
   '/{-$locale}/category/$category/': typeof Char123LocaleChar125GalleryCategoryCategoryIndexRoute
   '/{-$locale}/color/$color/': typeof Char123LocaleChar125GalleryColorColorIndexRoute
@@ -1335,7 +1363,6 @@ export interface FileRoutesByFullPath {
   '/{-$locale}/type/$type/videos/$slug': typeof Char123LocaleChar125GalleryTypeTypeVideosSlugRoute
 }
 export interface FileRoutesByTo {
-  '/{-$locale}': typeof Char123LocaleChar125GalleryIndexRoute
   '/design.md': typeof DesignDotmdRoute
   '/docs.md': typeof DocsDotmdRoute
   '/llms-full.txt': typeof LlmsFullDottxtRoute
@@ -1354,6 +1381,7 @@ export interface FileRoutesByTo {
   '/changelog/rss.xml': typeof ChangelogRssDotxmlRoute
   '/sitemap/$file': typeof SitemapFileRoute
   '/{-$locale}/$': typeof Char123LocaleChar125SplatRoute
+  '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/benchmarks': typeof Char123LocaleChar125BenchmarksRoute
   '/{-$locale}/bookmarks': typeof Char123LocaleChar125BookmarksRoute
   '/{-$locale}/brand': typeof Char123LocaleChar125BrandRoute
@@ -1364,7 +1392,6 @@ export interface FileRoutesByTo {
   '/{-$locale}/listings': typeof Char123LocaleChar125ListingsRoute
   '/{-$locale}/motionvideo-mcp': typeof Char123LocaleChar125MotionvideoMcpRoute
   '/{-$locale}/motionvideo-skill': typeof Char123LocaleChar125MotionvideoSkillRoute
-  '/{-$locale}/platform': typeof Char123LocaleChar125PlatformRoute
   '/{-$locale}/pro': typeof Char123LocaleChar125ProRoute
   '/{-$locale}/settings': typeof Char123LocaleChar125SettingsRoute
   '/{-$locale}/showcase': typeof Char123LocaleChar125ShowcaseRoute
@@ -1380,6 +1407,7 @@ export interface FileRoutesByTo {
   '/api/mcp/bookmarks': typeof ApiMcpBookmarksRoute
   '/api/mcp/featured': typeof ApiMcpFeaturedRoute
   '/api/webhook/dodo': typeof ApiWebhookDodoRoute
+  '/{-$locale}/gallery': typeof Char123LocaleChar125GalleryGalleryRoute
   '/{-$locale}/about': typeof Char123LocaleChar125PagesAboutRoute
   '/{-$locale}/contact': typeof Char123LocaleChar125PagesContactRoute
   '/{-$locale}/dpa': typeof Char123LocaleChar125PagesDpaRoute
@@ -1446,12 +1474,13 @@ export interface FileRoutesByTo {
   '/{-$locale}/tools': typeof Char123LocaleChar125ToolsIndexRoute
   '/api/catalog/directories/search': typeof ApiCatalogDirectoriesSearchRoute
   '/api/catalog/videos/$slug': typeof ApiCatalogVideosSlugRoute
-  '/api/mcp/kits/$kitId': typeof ApiMcpKitsKitIdRoute
+  '/api/mcp/kits/$kitId': typeof ApiMcpKitsKitIdRouteWithChildren
   '/api/mcp/launch-videos/compose': typeof ApiMcpLaunchVideosComposeRoute
   '/api/mcp/launch-videos/prompt': typeof ApiMcpLaunchVideosPromptRoute
   '/api/mcp/launch-videos/search': typeof ApiMcpLaunchVideosSearchRoute
   '/api/mcp/moves/$slug': typeof ApiMcpMovesSlugRoute
   '/api/pro/claude/marketplace.json': typeof ApiProClaudeMarketplaceDotjsonRoute
+  '/api/pro/kits/$kitId': typeof ApiProKitsKitIdRouteWithChildren
   '/api/pro/skills/$file': typeof ApiProSkillsFileRoute
   '/{-$locale}/videos/$slug': typeof Char123LocaleChar125GalleryVideosSlugRoute
   '/{-$locale}/changelog/$slug': typeof Char123LocaleChar125PagesChangelogSlugRoute
@@ -1465,6 +1494,7 @@ export interface FileRoutesByTo {
   '/{-$locale}/templates/launch-film/customize': typeof Char123LocaleChar125TemplatesLaunchFilmCustomizeRoute
   '/api/mcp/kits': typeof ApiMcpKitsIndexRoute
   '/api/mcp/moves': typeof ApiMcpMovesIndexRoute
+  '/api/pro/kits': typeof ApiProKitsIndexRoute
   '/api/pro/skills': typeof ApiProSkillsIndexRoute
   '/{-$locale}/changelog': typeof Char123LocaleChar125PagesChangelogIndexRoute
   '/{-$locale}/compare': typeof Char123LocaleChar125PagesCompareIndexRoute
@@ -1473,6 +1503,8 @@ export interface FileRoutesByTo {
   '/{-$locale}/moves/$family': typeof Char123LocaleChar125MovesFamilyIndexRoute
   '/{-$locale}/templates/$templateId': typeof Char123LocaleChar125TemplatesTemplateIdIndexRoute
   '/{-$locale}/templates/launch-film': typeof Char123LocaleChar125TemplatesLaunchFilmIndexRoute
+  '/api/mcp/kits/$kitId/brief': typeof ApiMcpKitsKitIdBriefRoute
+  '/api/pro/kits/$kitId/brief': typeof ApiProKitsKitIdBriefRoute
   '/api/pro/skills/$pack/$file': typeof ApiProSkillsPackFileRoute
   '/{-$locale}/category/$category': typeof Char123LocaleChar125GalleryCategoryCategoryIndexRoute
   '/{-$locale}/color/$color': typeof Char123LocaleChar125GalleryColorColorIndexRoute
@@ -1527,7 +1559,6 @@ export interface FileRoutesById {
   '/{-$locale}/motionvideo-mcp': typeof Char123LocaleChar125MotionvideoMcpRoute
   '/{-$locale}/motionvideo-skill': typeof Char123LocaleChar125MotionvideoSkillRoute
   '/{-$locale}/moves': typeof Char123LocaleChar125MovesRouteWithChildren
-  '/{-$locale}/platform': typeof Char123LocaleChar125PlatformRoute
   '/{-$locale}/pro': typeof Char123LocaleChar125ProRoute
   '/{-$locale}/settings': typeof Char123LocaleChar125SettingsRoute
   '/{-$locale}/showcase': typeof Char123LocaleChar125ShowcaseRoute
@@ -1539,6 +1570,7 @@ export interface FileRoutesById {
   '/{-$locale}/templates': typeof Char123LocaleChar125TemplatesRouteWithChildren
   '/{-$locale}/tools': typeof Char123LocaleChar125ToolsRouteWithChildren
   '/{-$locale}/welcome': typeof Char123LocaleChar125WelcomeRoute
+  '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/catalog/directories': typeof ApiCatalogDirectoriesRoute
   '/api/catalog/facets': typeof ApiCatalogFacetsRoute
@@ -1546,6 +1578,7 @@ export interface FileRoutesById {
   '/api/mcp/bookmarks': typeof ApiMcpBookmarksRoute
   '/api/mcp/featured': typeof ApiMcpFeaturedRoute
   '/api/webhook/dodo': typeof ApiWebhookDodoRoute
+  '/{-$locale}/_gallery/gallery': typeof Char123LocaleChar125GalleryGalleryRoute
   '/{-$locale}/_pages/about': typeof Char123LocaleChar125PagesAboutRoute
   '/{-$locale}/_pages/contact': typeof Char123LocaleChar125PagesContactRoute
   '/{-$locale}/_pages/dpa': typeof Char123LocaleChar125PagesDpaRoute
@@ -1591,7 +1624,6 @@ export interface FileRoutesById {
   '/{-$locale}/tools/$category': typeof Char123LocaleChar125ToolsCategoryRoute
   '/api/catalog/': typeof ApiCatalogIndexRoute
   '/api/moves/': typeof ApiMovesIndexRoute
-  '/{-$locale}/_gallery/': typeof Char123LocaleChar125GalleryIndexRoute
   '/{-$locale}/admin/': typeof Char123LocaleChar125AdminIndexRoute
   '/{-$locale}/blog/': typeof Char123LocaleChar125BlogIndexRoute
   '/{-$locale}/boards/': typeof Char123LocaleChar125BoardsIndexRoute
@@ -1614,12 +1646,13 @@ export interface FileRoutesById {
   '/{-$locale}/tools/': typeof Char123LocaleChar125ToolsIndexRoute
   '/api/catalog/directories_/search': typeof ApiCatalogDirectoriesSearchRoute
   '/api/catalog/videos/$slug': typeof ApiCatalogVideosSlugRoute
-  '/api/mcp/kits/$kitId': typeof ApiMcpKitsKitIdRoute
+  '/api/mcp/kits/$kitId': typeof ApiMcpKitsKitIdRouteWithChildren
   '/api/mcp/launch-videos/compose': typeof ApiMcpLaunchVideosComposeRoute
   '/api/mcp/launch-videos/prompt': typeof ApiMcpLaunchVideosPromptRoute
   '/api/mcp/launch-videos/search': typeof ApiMcpLaunchVideosSearchRoute
   '/api/mcp/moves/$slug': typeof ApiMcpMovesSlugRoute
   '/api/pro/claude/marketplace.json': typeof ApiProClaudeMarketplaceDotjsonRoute
+  '/api/pro/kits/$kitId': typeof ApiProKitsKitIdRouteWithChildren
   '/api/pro/skills/$file': typeof ApiProSkillsFileRoute
   '/{-$locale}/_gallery/category/$category': typeof Char123LocaleChar125GalleryCategoryCategoryRouteWithChildren
   '/{-$locale}/_gallery/color/$color': typeof Char123LocaleChar125GalleryColorColorRouteWithChildren
@@ -1638,6 +1671,7 @@ export interface FileRoutesById {
   '/{-$locale}/templates/launch-film/customize': typeof Char123LocaleChar125TemplatesLaunchFilmCustomizeRoute
   '/api/mcp/kits/': typeof ApiMcpKitsIndexRoute
   '/api/mcp/moves/': typeof ApiMcpMovesIndexRoute
+  '/api/pro/kits/': typeof ApiProKitsIndexRoute
   '/api/pro/skills/': typeof ApiProSkillsIndexRoute
   '/{-$locale}/_pages/changelog/': typeof Char123LocaleChar125PagesChangelogIndexRoute
   '/{-$locale}/_pages/compare/': typeof Char123LocaleChar125PagesCompareIndexRoute
@@ -1646,6 +1680,8 @@ export interface FileRoutesById {
   '/{-$locale}/moves/$family/': typeof Char123LocaleChar125MovesFamilyIndexRoute
   '/{-$locale}/templates/$templateId/': typeof Char123LocaleChar125TemplatesTemplateIdIndexRoute
   '/{-$locale}/templates/launch-film/': typeof Char123LocaleChar125TemplatesLaunchFilmIndexRoute
+  '/api/mcp/kits/$kitId/brief': typeof ApiMcpKitsKitIdBriefRoute
+  '/api/pro/kits/$kitId/brief': typeof ApiProKitsKitIdBriefRoute
   '/api/pro/skills/$pack/$file': typeof ApiProSkillsPackFileRoute
   '/{-$locale}/_gallery/category/$category/': typeof Char123LocaleChar125GalleryCategoryCategoryIndexRoute
   '/{-$locale}/_gallery/color/$color/': typeof Char123LocaleChar125GalleryColorColorIndexRoute
@@ -1699,7 +1735,6 @@ export interface FileRouteTypes {
     | '/{-$locale}/motionvideo-mcp'
     | '/{-$locale}/motionvideo-skill'
     | '/{-$locale}/moves'
-    | '/{-$locale}/platform'
     | '/{-$locale}/pro'
     | '/{-$locale}/settings'
     | '/{-$locale}/showcase'
@@ -1711,6 +1746,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/templates'
     | '/{-$locale}/tools'
     | '/{-$locale}/welcome'
+    | '/{-$locale}/'
     | '/api/auth/$'
     | '/api/catalog/directories'
     | '/api/catalog/facets'
@@ -1718,6 +1754,7 @@ export interface FileRouteTypes {
     | '/api/mcp/bookmarks'
     | '/api/mcp/featured'
     | '/api/webhook/dodo'
+    | '/{-$locale}/gallery'
     | '/{-$locale}/about'
     | '/{-$locale}/contact'
     | '/{-$locale}/dpa'
@@ -1763,7 +1800,6 @@ export interface FileRouteTypes {
     | '/{-$locale}/tools/$category'
     | '/api/catalog/'
     | '/api/moves/'
-    | '/{-$locale}/'
     | '/{-$locale}/admin/'
     | '/{-$locale}/blog/'
     | '/{-$locale}/boards/'
@@ -1792,6 +1828,7 @@ export interface FileRouteTypes {
     | '/api/mcp/launch-videos/search'
     | '/api/mcp/moves/$slug'
     | '/api/pro/claude/marketplace.json'
+    | '/api/pro/kits/$kitId'
     | '/api/pro/skills/$file'
     | '/{-$locale}/category/$category'
     | '/{-$locale}/color/$color'
@@ -1810,6 +1847,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/templates/launch-film/customize'
     | '/api/mcp/kits/'
     | '/api/mcp/moves/'
+    | '/api/pro/kits/'
     | '/api/pro/skills/'
     | '/{-$locale}/changelog/'
     | '/{-$locale}/compare/'
@@ -1818,6 +1856,8 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family/'
     | '/{-$locale}/templates/$templateId/'
     | '/{-$locale}/templates/launch-film/'
+    | '/api/mcp/kits/$kitId/brief'
+    | '/api/pro/kits/$kitId/brief'
     | '/api/pro/skills/$pack/$file'
     | '/{-$locale}/category/$category/'
     | '/{-$locale}/color/$color/'
@@ -1830,7 +1870,6 @@ export interface FileRouteTypes {
     | '/{-$locale}/type/$type/videos/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/{-$locale}'
     | '/design.md'
     | '/docs.md'
     | '/llms-full.txt'
@@ -1849,6 +1888,7 @@ export interface FileRouteTypes {
     | '/changelog/rss.xml'
     | '/sitemap/$file'
     | '/{-$locale}/$'
+    | '/{-$locale}'
     | '/{-$locale}/benchmarks'
     | '/{-$locale}/bookmarks'
     | '/{-$locale}/brand'
@@ -1859,7 +1899,6 @@ export interface FileRouteTypes {
     | '/{-$locale}/listings'
     | '/{-$locale}/motionvideo-mcp'
     | '/{-$locale}/motionvideo-skill'
-    | '/{-$locale}/platform'
     | '/{-$locale}/pro'
     | '/{-$locale}/settings'
     | '/{-$locale}/showcase'
@@ -1875,6 +1914,7 @@ export interface FileRouteTypes {
     | '/api/mcp/bookmarks'
     | '/api/mcp/featured'
     | '/api/webhook/dodo'
+    | '/{-$locale}/gallery'
     | '/{-$locale}/about'
     | '/{-$locale}/contact'
     | '/{-$locale}/dpa'
@@ -1947,6 +1987,7 @@ export interface FileRouteTypes {
     | '/api/mcp/launch-videos/search'
     | '/api/mcp/moves/$slug'
     | '/api/pro/claude/marketplace.json'
+    | '/api/pro/kits/$kitId'
     | '/api/pro/skills/$file'
     | '/{-$locale}/videos/$slug'
     | '/{-$locale}/changelog/$slug'
@@ -1960,6 +2001,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/templates/launch-film/customize'
     | '/api/mcp/kits'
     | '/api/mcp/moves'
+    | '/api/pro/kits'
     | '/api/pro/skills'
     | '/{-$locale}/changelog'
     | '/{-$locale}/compare'
@@ -1968,6 +2010,8 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family'
     | '/{-$locale}/templates/$templateId'
     | '/{-$locale}/templates/launch-film'
+    | '/api/mcp/kits/$kitId/brief'
+    | '/api/pro/kits/$kitId/brief'
     | '/api/pro/skills/$pack/$file'
     | '/{-$locale}/category/$category'
     | '/{-$locale}/color/$color'
@@ -2021,7 +2065,6 @@ export interface FileRouteTypes {
     | '/{-$locale}/motionvideo-mcp'
     | '/{-$locale}/motionvideo-skill'
     | '/{-$locale}/moves'
-    | '/{-$locale}/platform'
     | '/{-$locale}/pro'
     | '/{-$locale}/settings'
     | '/{-$locale}/showcase'
@@ -2033,6 +2076,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/templates'
     | '/{-$locale}/tools'
     | '/{-$locale}/welcome'
+    | '/{-$locale}/'
     | '/api/auth/$'
     | '/api/catalog/directories'
     | '/api/catalog/facets'
@@ -2040,6 +2084,7 @@ export interface FileRouteTypes {
     | '/api/mcp/bookmarks'
     | '/api/mcp/featured'
     | '/api/webhook/dodo'
+    | '/{-$locale}/_gallery/gallery'
     | '/{-$locale}/_pages/about'
     | '/{-$locale}/_pages/contact'
     | '/{-$locale}/_pages/dpa'
@@ -2085,7 +2130,6 @@ export interface FileRouteTypes {
     | '/{-$locale}/tools/$category'
     | '/api/catalog/'
     | '/api/moves/'
-    | '/{-$locale}/_gallery/'
     | '/{-$locale}/admin/'
     | '/{-$locale}/blog/'
     | '/{-$locale}/boards/'
@@ -2114,6 +2158,7 @@ export interface FileRouteTypes {
     | '/api/mcp/launch-videos/search'
     | '/api/mcp/moves/$slug'
     | '/api/pro/claude/marketplace.json'
+    | '/api/pro/kits/$kitId'
     | '/api/pro/skills/$file'
     | '/{-$locale}/_gallery/category/$category'
     | '/{-$locale}/_gallery/color/$color'
@@ -2132,6 +2177,7 @@ export interface FileRouteTypes {
     | '/{-$locale}/templates/launch-film/customize'
     | '/api/mcp/kits/'
     | '/api/mcp/moves/'
+    | '/api/pro/kits/'
     | '/api/pro/skills/'
     | '/{-$locale}/_pages/changelog/'
     | '/{-$locale}/_pages/compare/'
@@ -2140,6 +2186,8 @@ export interface FileRouteTypes {
     | '/{-$locale}/moves/$family/'
     | '/{-$locale}/templates/$templateId/'
     | '/{-$locale}/templates/launch-film/'
+    | '/api/mcp/kits/$kitId/brief'
+    | '/api/pro/kits/$kitId/brief'
     | '/api/pro/skills/$pack/$file'
     | '/{-$locale}/_gallery/category/$category/'
     | '/{-$locale}/_gallery/color/$color/'
@@ -2182,15 +2230,17 @@ export interface RootRouteChildren {
   ApiMovesIndexRoute: typeof ApiMovesIndexRoute
   ApiCatalogDirectoriesSearchRoute: typeof ApiCatalogDirectoriesSearchRoute
   ApiCatalogVideosSlugRoute: typeof ApiCatalogVideosSlugRoute
-  ApiMcpKitsKitIdRoute: typeof ApiMcpKitsKitIdRoute
+  ApiMcpKitsKitIdRoute: typeof ApiMcpKitsKitIdRouteWithChildren
   ApiMcpLaunchVideosComposeRoute: typeof ApiMcpLaunchVideosComposeRoute
   ApiMcpLaunchVideosPromptRoute: typeof ApiMcpLaunchVideosPromptRoute
   ApiMcpLaunchVideosSearchRoute: typeof ApiMcpLaunchVideosSearchRoute
   ApiMcpMovesSlugRoute: typeof ApiMcpMovesSlugRoute
   ApiProClaudeMarketplaceDotjsonRoute: typeof ApiProClaudeMarketplaceDotjsonRoute
+  ApiProKitsKitIdRoute: typeof ApiProKitsKitIdRouteWithChildren
   ApiProSkillsFileRoute: typeof ApiProSkillsFileRoute
   ApiMcpKitsIndexRoute: typeof ApiMcpKitsIndexRoute
   ApiMcpMovesIndexRoute: typeof ApiMcpMovesIndexRoute
+  ApiProKitsIndexRoute: typeof ApiProKitsIndexRoute
   ApiProSkillsIndexRoute: typeof ApiProSkillsIndexRoute
   ApiProSkillsPackFileRoute: typeof ApiProSkillsPackFileRoute
 }
@@ -2322,6 +2372,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/sitemap/$file'
       preLoaderRoute: typeof SitemapFileRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/{-$locale}/': {
+      id: '/{-$locale}/'
+      path: '/'
+      fullPath: '/{-$locale}/'
+      preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/$': {
       id: '/{-$locale}/$'
@@ -2484,13 +2541,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125MovesRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/{-$locale}/platform': {
-      id: '/{-$locale}/platform'
-      path: '/platform'
-      fullPath: '/{-$locale}/platform'
-      preLoaderRoute: typeof Char123LocaleChar125PlatformRouteImport
-      parentRoute: typeof Char123LocaleChar125RouteRoute
-    }
     '/{-$locale}/pro': {
       id: '/{-$locale}/pro'
       path: '/pro'
@@ -2631,11 +2681,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiWebhookDodoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/{-$locale}/_gallery/': {
-      id: '/{-$locale}/_gallery/'
-      path: '/'
-      fullPath: '/{-$locale}/'
-      preLoaderRoute: typeof Char123LocaleChar125GalleryIndexRouteImport
+    '/{-$locale}/_gallery/gallery': {
+      id: '/{-$locale}/_gallery/gallery'
+      path: '/gallery'
+      fullPath: '/{-$locale}/gallery'
+      preLoaderRoute: typeof Char123LocaleChar125GalleryGalleryRouteImport
       parentRoute: typeof Char123LocaleChar125GalleryRoute
     }
     '/{-$locale}/_pages/about': {
@@ -3149,6 +3199,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiProClaudeMarketplaceDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/pro/kits/': {
+      id: '/api/pro/kits/'
+      path: '/api/pro/kits'
+      fullPath: '/api/pro/kits/'
+      preLoaderRoute: typeof ApiProKitsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pro/kits/$kitId': {
+      id: '/api/pro/kits/$kitId'
+      path: '/api/pro/kits/$kitId'
+      fullPath: '/api/pro/kits/$kitId'
+      preLoaderRoute: typeof ApiProKitsKitIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/pro/skills/': {
       id: '/api/pro/skills/'
       path: '/api/pro/skills'
@@ -3317,6 +3381,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125TemplatesLaunchFilmCustomizeRouteImport
       parentRoute: typeof Char123LocaleChar125TemplatesRoute
     }
+    '/api/mcp/kits/$kitId/brief': {
+      id: '/api/mcp/kits/$kitId/brief'
+      path: '/brief'
+      fullPath: '/api/mcp/kits/$kitId/brief'
+      preLoaderRoute: typeof ApiMcpKitsKitIdBriefRouteImport
+      parentRoute: typeof ApiMcpKitsKitIdRoute
+    }
+    '/api/pro/kits/$kitId/brief': {
+      id: '/api/pro/kits/$kitId/brief'
+      path: '/brief'
+      fullPath: '/api/pro/kits/$kitId/brief'
+      preLoaderRoute: typeof ApiProKitsKitIdBriefRouteImport
+      parentRoute: typeof ApiProKitsKitIdRoute
+    }
     '/api/pro/skills/$pack/$file': {
       id: '/api/pro/skills/$pack/$file'
       path: '/api/pro/skills/$pack/$file'
@@ -3478,7 +3556,7 @@ const Char123LocaleChar125GalleryTypeTypeRouteWithChildren =
   )
 
 interface Char123LocaleChar125GalleryRouteChildren {
-  Char123LocaleChar125GalleryIndexRoute: typeof Char123LocaleChar125GalleryIndexRoute
+  Char123LocaleChar125GalleryGalleryRoute: typeof Char123LocaleChar125GalleryGalleryRoute
   Char123LocaleChar125GalleryCategoryCategoryRoute: typeof Char123LocaleChar125GalleryCategoryCategoryRouteWithChildren
   Char123LocaleChar125GalleryColorColorRoute: typeof Char123LocaleChar125GalleryColorColorRouteWithChildren
   Char123LocaleChar125GalleryCreatorsCreatorRoute: typeof Char123LocaleChar125GalleryCreatorsCreatorRouteWithChildren
@@ -3489,8 +3567,8 @@ interface Char123LocaleChar125GalleryRouteChildren {
 
 const Char123LocaleChar125GalleryRouteChildren: Char123LocaleChar125GalleryRouteChildren =
   {
-    Char123LocaleChar125GalleryIndexRoute:
-      Char123LocaleChar125GalleryIndexRoute,
+    Char123LocaleChar125GalleryGalleryRoute:
+      Char123LocaleChar125GalleryGalleryRoute,
     Char123LocaleChar125GalleryCategoryCategoryRoute:
       Char123LocaleChar125GalleryCategoryCategoryRouteWithChildren,
     Char123LocaleChar125GalleryColorColorRoute:
@@ -3890,7 +3968,6 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125MotionvideoMcpRoute: typeof Char123LocaleChar125MotionvideoMcpRoute
   Char123LocaleChar125MotionvideoSkillRoute: typeof Char123LocaleChar125MotionvideoSkillRoute
   Char123LocaleChar125MovesRoute: typeof Char123LocaleChar125MovesRouteWithChildren
-  Char123LocaleChar125PlatformRoute: typeof Char123LocaleChar125PlatformRoute
   Char123LocaleChar125ProRoute: typeof Char123LocaleChar125ProRoute
   Char123LocaleChar125SettingsRoute: typeof Char123LocaleChar125SettingsRoute
   Char123LocaleChar125ShowcaseRoute: typeof Char123LocaleChar125ShowcaseRoute
@@ -3902,6 +3979,7 @@ interface Char123LocaleChar125RouteRouteChildren {
   Char123LocaleChar125TemplatesRoute: typeof Char123LocaleChar125TemplatesRouteWithChildren
   Char123LocaleChar125ToolsRoute: typeof Char123LocaleChar125ToolsRouteWithChildren
   Char123LocaleChar125WelcomeRoute: typeof Char123LocaleChar125WelcomeRoute
+  Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
   Char123LocaleChar125BlogSlugRoute: typeof Char123LocaleChar125BlogSlugRoute
   Char123LocaleChar125DocsSplatRoute: typeof Char123LocaleChar125DocsSplatRoute
   Char123LocaleChar125JobsTypeRoute: typeof Char123LocaleChar125JobsTypeRoute
@@ -3956,7 +4034,6 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
     Char123LocaleChar125MotionvideoSkillRoute:
       Char123LocaleChar125MotionvideoSkillRoute,
     Char123LocaleChar125MovesRoute: Char123LocaleChar125MovesRouteWithChildren,
-    Char123LocaleChar125PlatformRoute: Char123LocaleChar125PlatformRoute,
     Char123LocaleChar125ProRoute: Char123LocaleChar125ProRoute,
     Char123LocaleChar125SettingsRoute: Char123LocaleChar125SettingsRoute,
     Char123LocaleChar125ShowcaseRoute: Char123LocaleChar125ShowcaseRoute,
@@ -3970,6 +4047,7 @@ const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChil
       Char123LocaleChar125TemplatesRouteWithChildren,
     Char123LocaleChar125ToolsRoute: Char123LocaleChar125ToolsRouteWithChildren,
     Char123LocaleChar125WelcomeRoute: Char123LocaleChar125WelcomeRoute,
+    Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
     Char123LocaleChar125BlogSlugRoute: Char123LocaleChar125BlogSlugRoute,
     Char123LocaleChar125DocsSplatRoute: Char123LocaleChar125DocsSplatRoute,
     Char123LocaleChar125JobsTypeRoute: Char123LocaleChar125JobsTypeRoute,
@@ -3997,6 +4075,30 @@ const Char123LocaleChar125RouteRouteWithChildren =
   Char123LocaleChar125RouteRoute._addFileChildren(
     Char123LocaleChar125RouteRouteChildren,
   )
+
+interface ApiMcpKitsKitIdRouteChildren {
+  ApiMcpKitsKitIdBriefRoute: typeof ApiMcpKitsKitIdBriefRoute
+}
+
+const ApiMcpKitsKitIdRouteChildren: ApiMcpKitsKitIdRouteChildren = {
+  ApiMcpKitsKitIdBriefRoute: ApiMcpKitsKitIdBriefRoute,
+}
+
+const ApiMcpKitsKitIdRouteWithChildren = ApiMcpKitsKitIdRoute._addFileChildren(
+  ApiMcpKitsKitIdRouteChildren,
+)
+
+interface ApiProKitsKitIdRouteChildren {
+  ApiProKitsKitIdBriefRoute: typeof ApiProKitsKitIdBriefRoute
+}
+
+const ApiProKitsKitIdRouteChildren: ApiProKitsKitIdRouteChildren = {
+  ApiProKitsKitIdBriefRoute: ApiProKitsKitIdBriefRoute,
+}
+
+const ApiProKitsKitIdRouteWithChildren = ApiProKitsKitIdRoute._addFileChildren(
+  ApiProKitsKitIdRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   Char123LocaleChar125RouteRoute: Char123LocaleChar125RouteRouteWithChildren,
@@ -4028,15 +4130,17 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMovesIndexRoute: ApiMovesIndexRoute,
   ApiCatalogDirectoriesSearchRoute: ApiCatalogDirectoriesSearchRoute,
   ApiCatalogVideosSlugRoute: ApiCatalogVideosSlugRoute,
-  ApiMcpKitsKitIdRoute: ApiMcpKitsKitIdRoute,
+  ApiMcpKitsKitIdRoute: ApiMcpKitsKitIdRouteWithChildren,
   ApiMcpLaunchVideosComposeRoute: ApiMcpLaunchVideosComposeRoute,
   ApiMcpLaunchVideosPromptRoute: ApiMcpLaunchVideosPromptRoute,
   ApiMcpLaunchVideosSearchRoute: ApiMcpLaunchVideosSearchRoute,
   ApiMcpMovesSlugRoute: ApiMcpMovesSlugRoute,
   ApiProClaudeMarketplaceDotjsonRoute: ApiProClaudeMarketplaceDotjsonRoute,
+  ApiProKitsKitIdRoute: ApiProKitsKitIdRouteWithChildren,
   ApiProSkillsFileRoute: ApiProSkillsFileRoute,
   ApiMcpKitsIndexRoute: ApiMcpKitsIndexRoute,
   ApiMcpMovesIndexRoute: ApiMcpMovesIndexRoute,
+  ApiProKitsIndexRoute: ApiProKitsIndexRoute,
   ApiProSkillsIndexRoute: ApiProSkillsIndexRoute,
   ApiProSkillsPackFileRoute: ApiProSkillsPackFileRoute,
 }

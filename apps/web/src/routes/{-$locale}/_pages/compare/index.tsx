@@ -59,7 +59,7 @@ const CompareIndex = () => {
       </ul>
       <div className="flex flex-wrap gap-2">
         <Link
-          to={ROUTES.HOME}
+          to={ROUTES.GALLERY}
           className={buttonVariants({ size: "lg", variant: "gradient" })}
         >
           {content.ctaGallery}

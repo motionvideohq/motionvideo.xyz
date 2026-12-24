@@ -14,13 +14,8 @@ import { Brand } from "@/components/brand";
 import { CommandMenu } from "@/components/command-menu";
 import { OnlineCount } from "@/components/live-presence";
 import { LocalizedLink as Link } from "@/components/localized-link";
-import {
-  NavCardMenu,
-  NavPreviewMenu,
-  loadNavPreviews,
-} from "@/components/nav-previews";
+import { NavPreviewMenu, loadNavPreviews } from "@/components/nav-previews";
 import type {
-  NavCardItem,
   NavPreviewItem,
   NavPreviewsPromise,
 } from "@/components/nav-previews";
@@ -44,84 +39,84 @@ import { ROUTES } from "@/constants/routes";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/registry/ui/button";
 
-// Explore's sections: key (nav preview data), path and section (its name and
-// icon, shared with the command menu).
-const EXPLORE_ROUTES = [
-  ["discover", ROUTES.HOME, "videos"],
-  ["tools", ROUTES.TOOLS, "tools"],
-  ["creatives", ROUTES.CREATIVES, "creatives"],
-  ["skills", ROUTES.SKILLS, "skills"],
-  ["extras", ROUTES.EXTRAS, "extras"],
-  ["jobs", ROUTES.JOBS, "jobs"],
-] as const;
-
-// The pages under each menu: the product itself, what agents use, and the
-// site's own pages.
-// Launch Videos sits next to Moves once its release flag is on.
-const PRODUCT_LINKS = LAUNCH_VIDEOS_LIVE
-  ? (["customize", "moves", "launchVideos", "templates"] as const)
-  : (["customize", "moves", "templates"] as const);
-const AI_LINKS = ["mcp", "skill"] as const;
+// The header's menus: Product is what you set up for your agents, Library
+// the catalog they learn from, Resources the directories and the site's own
+// writing. Launch Videos sits next to Moves once its release flag is on.
+const PRODUCT_LINKS = ["kit", "taste", "mcp", "skill", "docs"] as const;
+const LIBRARY_LINKS = LAUNCH_VIDEOS_LIVE
+  ? (["gallery", "moves", "launchVideos", "templates", "customize"] as const)
+  : (["gallery", "moves", "templates", "customize"] as const);
 const RESOURCE_LINKS = [
-  "about",
-  "design",
+  "tools",
+  "creatives",
+  "skills",
+  "extras",
   "blog",
   "changelog",
-  "contact",
-  "sponsor",
+  "jobs",
+  "compare",
 ] as const;
 
-// The docs pages, listed under Docs in the mobile menu (content/docs).
-const DOCS_PAGES = [
-  ["", "quickstart"],
-  ["mcp", "mcpServer"],
-  ["skill", "agentSkill"],
-  ["moves", "usingMoves"],
-  ["templates", "usingTemplates"],
-  ["plans", "plansBilling"],
-  ["api", "publicApi"],
-] as const;
-// The sections an Explore link leads to, gallery pages aside (`/_gallery`).
-const EXPLORE_PATHS = EXPLORE_ROUTES.flatMap(([, to]) =>
-  to === ROUTES.HOME ? [] : [to]
-);
-
-const MENUS = ["explore", "product", "ai", "resources"] as const;
+const MENUS = ["product", "library", "resources"] as const;
 type MenuName = (typeof MENUS)[number];
-// The menus that preview their items, and the item each shows when it opens.
+// The item each menu previews when it opens.
 const FIRST_ITEM = {
-  explore: "discover",
-  product: "customize",
-  resources: "about",
-} as const;
-type PreviewMenuName = keyof typeof FIRST_ITEM;
+  product: PRODUCT_LINKS[0],
+  library: LIBRARY_LINKS[0],
+  resources: RESOURCE_LINKS[0],
+} as const satisfies Record<MenuName, string>;
 
 // Every panel is as tall as the longest list (32px rows, 1px apart, inside
 // the panel's 4px padding) and as wide as the nav row (the menu is
 // `anchored`: the popup sits under the whole row), so it keeps one size and one
 // place whichever menu is open.
-const PANEL_ROWS = Math.max(EXPLORE_ROUTES.length, RESOURCE_LINKS.length);
+const PANEL_ROWS = Math.max(
+  PRODUCT_LINKS.length,
+  LIBRARY_LINKS.length,
+  RESOURCE_LINKS.length
+);
 const panelStyle = {
   height: `calc(${PANEL_ROWS} * 2rem + ${PANEL_ROWS - 1}px + 0.5rem)`,
 };
 
 // Every page a top-level link (or a menu item) points at.
 const NAV_LINKS = {
+  kit: ROUTES.KIT,
+  taste: ROUTES.TASTE,
+  mcp: ROUTES.MOTIONVIDEO_MCP,
+  skill: ROUTES.MOTIONVIDEO_SKILL,
+  docs: ROUTES.DOCS,
+  gallery: ROUTES.GALLERY,
   moves: ROUTES.MOVES,
   launchVideos: ROUTES.LAUNCH_VIDEOS,
   templates: ROUTES.TEMPLATES,
   customize: ROUTES.CUSTOMIZE,
-  mcp: ROUTES.MOTIONVIDEO_MCP,
-  skill: ROUTES.MOTIONVIDEO_SKILL,
-  docs: ROUTES.DOCS,
-  about: ROUTES.ABOUT,
-  design: ROUTES.DESIGN,
+  tools: ROUTES.TOOLS,
+  creatives: ROUTES.CREATIVES,
+  skills: ROUTES.SKILLS,
+  extras: ROUTES.EXTRAS,
   blog: ROUTES.BLOG,
   changelog: ROUTES.CHANGELOG,
-  contact: ROUTES.CONTACT,
-  sponsor: ROUTES.SPONSOR,
+  jobs: ROUTES.JOBS,
+  compare: ROUTES.COMPARE,
+  pricing: ROUTES.PRO,
 } as const;
 type TopLinkName = keyof typeof NAV_LINKS;
+type MenuItemName =
+  | (typeof PRODUCT_LINKS)[number]
+  | (typeof LIBRARY_LINKS)[number]
+  | (typeof RESOURCE_LINKS)[number];
+
+const MENU_LINKS: Record<MenuName, readonly MenuItemName[]> = {
+  product: PRODUCT_LINKS,
+  library: LIBRARY_LINKS,
+  resources: RESOURCE_LINKS,
+};
+
+/** A menu item's icon; the gallery shares the videos section's. */
+const NavIcon = ({ name }: { name: MenuItemName }) => (
+  <SectionIcon section={name === "gallery" ? "videos" : name} />
+);
 
 // Muted until hovered, open, or holding the current page; the list's pill
 // supplies the hover fill.
@@ -158,10 +153,8 @@ const GetProLink = ({
   );
 };
 
-type Section = MenuName | "docs" | null;
-
-/** Which menu or docs link holds the current page, to mark it. */
-const useCurrentSection = (): Section => {
+/** Which menu holds the current page, to mark it. */
+const useCurrentSection = (): MenuName | null => {
   const inGallery = useMatch({
     from: "/{-$locale}/_gallery",
     shouldThrow: false,
@@ -170,41 +163,20 @@ const useCurrentSection = (): Section => {
   const pathname = useRouterState({
     select: (state) => getPathWithoutLocale(state.location.pathname),
   });
-  const under = (path: string) =>
-    pathname === path || pathname.startsWith(`${path}/`);
-  if (inGallery || EXPLORE_PATHS.some(under)) {
-    return "explore";
+  const under = (name: MenuItemName) => {
+    const path = NAV_LINKS[name];
+    return pathname === path || pathname.startsWith(`${path}/`);
+  };
+  // Every gallery page (/category/…, /videos/…) belongs to the Library.
+  if (inGallery) {
+    return "library";
   }
-  if (
-    under(ROUTES.MOVES) ||
-    under(ROUTES.LAUNCH_VIDEOS) ||
-    under(ROUTES.TEMPLATES) ||
-    under(ROUTES.CUSTOMIZE)
-  ) {
-    return "product";
-  }
-  if (under(ROUTES.MOTIONVIDEO_MCP) || under(ROUTES.MOTIONVIDEO_SKILL)) {
-    return "ai";
-  }
-  if (under(ROUTES.DOCS)) {
-    return "docs";
-  }
-  if (
-    under(ROUTES.ABOUT) ||
-    under(ROUTES.DESIGN) ||
-    under(ROUTES.BLOG) ||
-    under(ROUTES.CHANGELOG) ||
-    under(ROUTES.CONTACT) ||
-    under(ROUTES.SPONSOR)
-  ) {
-    return "resources";
-  }
-  return null;
+  return MENUS.find((menu) => MENU_LINKS[menu].some(under)) ?? null;
 };
 
 /**
- * One page link, marked when the current page is it or sits under it. Product
- * pages share a menu, so the mark follows the link, not its menu.
+ * One page link, marked when the current page is it or sits under it. A
+ * menu's pages share it, so the mark follows the link, not its menu.
  */
 const TopLink = ({
   name,
@@ -254,107 +226,90 @@ const NavMenu = ({
 };
 
 /**
- * Desktop: Explore, Product, AI, Resources and Docs. Explore and Resources
- * list their pages beside a preview; Product and AI show theirs as cards.
+ * Desktop: Product, Library and Resources list their pages beside a preview
+ * of the one under the pointer; Pricing is a plain link.
  */
 const DesktopNav = () => {
   const content = useIntlayer("site-header");
   const section = useCurrentSection();
   const [open, setOpen] = useState<MenuName | null>(null);
-  const [active, setActive] =
-    useState<Record<PreviewMenuName, string>>(FIRST_ITEM);
+  const [active, setActive] = useState<Record<MenuName, string>>(FIRST_ITEM);
   // Fetched the first time a menu is about to open; shared after that.
   const [previews, setPreviews] = useState<NavPreviewsPromise | null>(null);
   const warm = () => {
     setPreviews(loadNavPreviews());
   };
 
-  const jobsIcon = <SectionIcon section="jobs" />;
-  const exploreItems = EXPLORE_ROUTES.map(
-    ([key, to, name]): NavPreviewItem => ({
-      key,
-      link: <Link to={to} />,
-      title: content[name],
-      icon: <SectionIcon section={name} />,
-      count: (data) => data[key].count,
-      detail: () => content.menuNotes[key],
-      media: (data) => {
-        if (key === "discover") {
-          return { kind: "video", video: data.discover.video };
-        }
-        if (key === "jobs") {
-          // No open roles: the icon tile, like the other pages without
-          // imagery; the caption still says what the page is.
-          return data.jobs.listings.length > 0
-            ? { kind: "jobs", listings: data.jobs.listings }
-            : { kind: "icon", icon: jobsIcon };
-        }
-        return { kind: "cover", src: data[key].cover };
-      },
+  const item = (
+    name: MenuItemName,
+    preview: Pick<NavPreviewItem, "count" | "detail" | "media">
+  ): NavPreviewItem => ({
+    key: name,
+    link: <TopLink name={name} />,
+    title: content[name],
+    icon: <NavIcon name={name} />,
+    ...preview,
+  });
+
+  // Motion Kit and Taste preview a gallery clip; MCP, Skill and Docs their
+  // icon. Library pages show a clip and how many entries they list.
+  const productItems = PRODUCT_LINKS.map((name) => {
+    const icon = <NavIcon name={name} />;
+    return item(name, {
+      detail: () => content.menuNotes[name],
+      media: (data) =>
+        name === "kit" || name === "taste"
+          ? { kind: "video", video: data[name].video }
+          : { kind: "icon", icon },
+    });
+  });
+  const libraryItems = LIBRARY_LINKS.map((name) =>
+    item(name, {
+      count: (data) => data[name].count,
+      detail: () => content.menuNotes[name],
+      media: (data) => ({ kind: "video", video: data[name].video }),
     })
   );
-
-  // The blog and changelog show their newest entry; About the site's share
-  // image; the other pages their icon.
-  const resourceItems = RESOURCE_LINKS.map((name): NavPreviewItem => {
-    const icon = <SectionIcon section={name} />;
-    const item = {
-      key: name,
-      link: <TopLink name={name} />,
-      title: content[name],
-      icon,
-    };
+  // Directories show their first cover; the blog and changelog their newest
+  // entry; Jobs its open roles; Compare its icon.
+  const resourceItems = RESOURCE_LINKS.map((name) => {
     if (name === "blog" || name === "changelog") {
-      return {
-        ...item,
+      return item(name, {
         count: (data) => data[name].count,
         detail: (data) => data[name].title,
         media: (data) => ({ kind: "video", video: data[name].video }),
-      };
+      });
     }
-    return {
-      ...item,
-      detail: () => content.menuNotes[name],
-      media: () =>
-        name === "about"
-          ? { kind: "cover", src: "/og.jpg" }
-          : { kind: "icon", icon },
-    };
-  });
-
-  // Moves and templates show a gallery example; MCP and Skill their icon.
-  const cards = (
-    names: readonly (typeof PRODUCT_LINKS | typeof AI_LINKS)[number][]
-  ) =>
-    names.map((name): NavCardItem => {
-      const icon = <SectionIcon section={name} />;
-      return {
-        key: name,
-        link: <TopLink name={name} />,
-        title: content[name],
-        icon,
-        detail: content.menuNotes[name],
+    const icon = <NavIcon name={name} />;
+    if (name === "jobs") {
+      return item(name, {
+        count: (data) => data.jobs.count,
+        detail: () => content.menuNotes.jobs,
+        // No open roles: the icon tile, like the other pages without
+        // imagery; the caption still says what the page is.
         media: (data) =>
-          name === "moves" || name === "templates" || name === "customize"
-            ? { kind: "video", video: data[name].video }
+          data.jobs.listings.length > 0
+            ? { kind: "jobs", listings: data.jobs.listings }
             : { kind: "icon", icon },
-      };
-    });
-
-  // Product pages list vertically with their descriptions and share the
-  // preview on the right, like Explore and Resources.
-  const productItems: NavPreviewItem[] = PRODUCT_LINKS.map((name) => {
-    const icon = <SectionIcon section={name} />;
-    return {
-      key: name,
-      link: <TopLink name={name} />,
-      title: content[name],
-      icon,
-      listDetail: content.menuNotes[name],
+      });
+    }
+    if (name === "compare") {
+      return item(name, {
+        detail: () => content.menuNotes.compare,
+        media: () => ({ kind: "icon", icon }),
+      });
+    }
+    return item(name, {
+      count: (data) => data[name].count,
       detail: () => content.menuNotes[name],
-      media: (data) => ({ kind: "video", video: data[name].video }),
-    };
+      media: (data) => ({ kind: "cover", src: data[name].cover }),
+    });
   });
+  const menuItems: Record<MenuName, NavPreviewItem[]> = {
+    product: productItems,
+    library: libraryItems,
+    resources: resourceItems,
+  };
 
   return (
     <NavigationMenu
@@ -364,69 +319,37 @@ const DesktopNav = () => {
         const menu = MENUS.find((name) => name === value) ?? null;
         if (menu && menu !== open) {
           // Each opening starts on the menu's first item.
-          if (
-            menu === "explore" ||
-            menu === "product" ||
-            menu === "resources"
-          ) {
-            setActive((current) => ({ ...current, [menu]: FIRST_ITEM[menu] }));
-          }
+          setActive((current) => ({ ...current, [menu]: FIRST_ITEM[menu] }));
           warm();
         }
         setOpen(menu);
       }}
     >
       <NavigationMenuList>
-        <NavMenu name="explore" current={section === "explore"} onWarm={warm}>
-          <NavPreviewMenu
-            items={exploreItems}
-            active={active.explore}
-            onActive={(key) =>
-              setActive((current) => ({ ...current, explore: key }))
-            }
-            previews={previews}
-            open={open === "explore"}
-          />
-        </NavMenu>
-        <NavMenu name="product" current={section === "product"} onWarm={warm}>
-          <NavPreviewMenu
-            items={productItems}
-            active={active.product}
-            onActive={(key) =>
-              setActive((current) => ({ ...current, product: key }))
-            }
-            previews={previews}
-            open={open === "product"}
-          />
-        </NavMenu>
-        <NavMenu name="ai" current={section === "ai"} onWarm={warm}>
-          <NavCardMenu
-            items={cards(AI_LINKS)}
-            previews={previews}
-            open={open === "ai"}
-          />
-        </NavMenu>
-        <NavMenu
-          name="resources"
-          current={section === "resources"}
-          onWarm={warm}
-        >
-          <NavPreviewMenu
-            items={resourceItems}
-            active={active.resources}
-            onActive={(key) =>
-              setActive((current) => ({ ...current, resources: key }))
-            }
-            previews={previews}
-            open={open === "resources"}
-          />
-        </NavMenu>
+        {MENUS.map((menu) => (
+          <NavMenu
+            key={menu}
+            name={menu}
+            current={section === menu}
+            onWarm={warm}
+          >
+            <NavPreviewMenu
+              items={menuItems[menu]}
+              active={active[menu]}
+              onActive={(key) =>
+                setActive((current) => ({ ...current, [menu]: key }))
+              }
+              previews={previews}
+              open={open === menu}
+            />
+          </NavMenu>
+        ))}
         <NavigationMenuItem>
           <NavigationMenuLink
-            render={<TopLink name="docs" />}
+            render={<TopLink name="pricing" />}
             className={cn(topLevelClass, "p-0 px-3")}
           >
-            {content.docs}
+            {content.pricing}
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>
@@ -434,19 +357,14 @@ const DesktopNav = () => {
   );
 };
 
-/**
- * A collapsible group in the mobile sheet: its pages indent under it like
- * Explore's.
- */
+/** A collapsible group in the mobile sheet: its pages indent under it. */
 const MobileNavGroup = ({
   name,
-  items,
   section,
   onNavigate,
 }: {
-  name: Exclude<MenuName, "explore">;
-  items: readonly TopLinkName[];
-  section: Section;
+  name: MenuName;
+  section: MenuName | null;
   onNavigate: () => void;
 }) => {
   const content = useIntlayer("site-header");
@@ -456,20 +374,23 @@ const MobileNavGroup = ({
         className={cn(mobileLinkClass, "group w-full justify-between")}
       >
         {content[name]}
+        {/* Centred on the close button's icon: the trigger ends at the
+            popup's padding, and the 32px round button centres its icon
+            16px in, so the 16px chevron gets an 8px inset. */}
         <ChevronDown
           aria-hidden="true"
           className="me-2 size-4 transition-transform group-data-panel-open:rotate-180"
         />
       </CollapsibleTrigger>
       <CollapsibleContent className="flex flex-col">
-        {items.map((item) => (
+        {MENU_LINKS[name].map((item) => (
           <TopLink
             key={item}
             name={item}
             onClick={onNavigate}
             className={mobileSubLinkClass}
           >
-            <SectionIcon section={item} />
+            <NavIcon name={item} />
             {content[item]}
           </TopLink>
         ))}
@@ -479,14 +400,13 @@ const MobileNavGroup = ({
 };
 
 /**
- * Below lg: Explore, Product, AI, Resources and Docs open in place with their
- * pages indented under them, all the same size, with the Get Pro CTA at the
- * bottom. Account items and preferences stay in the avatar popover, as on
- * desktop.
+ * Below lg: Product, Library and Resources open in place with their pages
+ * indented under them, then Pricing, all the same size, with the Get Pro CTA
+ * at the bottom. Account items and preferences stay in the avatar popover,
+ * as on desktop.
  */
 const MobileMenu = () => {
   const content = useIntlayer("site-header");
-  const footer = useIntlayer("site-footer");
   const section = useCurrentSection();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -520,92 +440,17 @@ const MobileMenu = () => {
             aria-label={content.navigation.value}
             className="mt-9 flex flex-col"
           >
-            <Collapsible defaultOpen={section === "explore"}>
-              <CollapsibleTrigger
-                className={cn(mobileLinkClass, "group w-full justify-between")}
-              >
-                {content.explore}
-                {/* Centred on the close button's icon: the trigger ends at the
-                    popup's padding, and the 32px round button centres its icon
-                    16px in, so the 16px chevron gets an 8px inset. */}
-                <ChevronDown
-                  aria-hidden="true"
-                  className="me-2 size-4 transition-transform group-data-panel-open:rotate-180"
-                />
-              </CollapsibleTrigger>
-              <CollapsibleContent className="flex flex-col">
-                {EXPLORE_ROUTES.map(([key, to, name]) => (
-                  <Link
-                    key={key}
-                    to={to}
-                    // Videos points home, which fuzzy-matches every route; it
-                    // is the current page only on the home page itself.
-                    activeOptions={
-                      to === ROUTES.HOME ? { exact: true } : undefined
-                    }
-                    onClick={close}
-                    className={mobileSubLinkClass}
-                  >
-                    <SectionIcon section={name} />
-                    {content[name]}
-                  </Link>
-                ))}
-              </CollapsibleContent>
-            </Collapsible>
-            <MobileNavGroup
-              name="product"
-              items={PRODUCT_LINKS}
-              section={section}
-              onNavigate={close}
-            />
-            <MobileNavGroup
-              name="ai"
-              items={AI_LINKS}
-              section={section}
-              onNavigate={close}
-            />
-            <MobileNavGroup
-              name="resources"
-              items={RESOURCE_LINKS}
-              section={section}
-              onNavigate={close}
-            />
-            <Collapsible defaultOpen={section === "docs"}>
-              <CollapsibleTrigger
-                className={cn(mobileLinkClass, "group w-full justify-between")}
-              >
-                {content.docs}
-                <ChevronDown
-                  aria-hidden="true"
-                  className="me-2 size-4 transition-transform group-data-panel-open:rotate-180"
-                />
-              </CollapsibleTrigger>
-              <CollapsibleContent className="flex flex-col">
-                {DOCS_PAGES.map(([splat, label]) =>
-                  splat ? (
-                    <Link
-                      key={splat}
-                      to={ROUTES.DOCS_PAGE}
-                      params={{ _splat: splat }}
-                      onClick={close}
-                      className={mobileSubLinkClass}
-                    >
-                      {footer[label]}
-                    </Link>
-                  ) : (
-                    <Link
-                      key="index"
-                      to={ROUTES.DOCS}
-                      activeOptions={{ exact: true }}
-                      onClick={close}
-                      className={mobileSubLinkClass}
-                    >
-                      {footer[label]}
-                    </Link>
-                  )
-                )}
-              </CollapsibleContent>
-            </Collapsible>
+            {MENUS.map((menu) => (
+              <MobileNavGroup
+                key={menu}
+                name={menu}
+                section={section}
+                onNavigate={close}
+              />
+            ))}
+            <TopLink name="pricing" onClick={close} className={mobileLinkClass}>
+              {content.pricing}
+            </TopLink>
           </nav>
           <div className="mt-auto flex flex-col pt-8">
             <GetProLink onClick={close} variant="gradient" size="xl" />

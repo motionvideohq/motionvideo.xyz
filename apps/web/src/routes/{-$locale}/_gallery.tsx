@@ -756,7 +756,7 @@ const Gallery = () => {
           className="no-scrollbar scroll-fade-x -mx-1 -my-1 flex min-w-0 flex-1 gap-2 overflow-x-auto px-1 py-1 lg:flex-none lg:basis-[65%]"
         >
           <CategoryChip
-            to={scope?.kind === "creator" ? "/creators/$creator" : "/"}
+            to={scope?.kind === "creator" ? ROUTES.CREATOR : ROUTES.GALLERY}
             params={
               scope?.kind === "creator" ? { creator: scope.creator } : undefined
             }
@@ -784,7 +784,7 @@ const Gallery = () => {
             return active ? (
               <CategoryChip
                 key={id}
-                to={ROUTES.HOME}
+                to={ROUTES.GALLERY}
                 search={chipSearch}
                 active
                 label={content.categories[id]}

@@ -269,7 +269,7 @@ const FreeCard = ({
       </CardContent>
       <CardFooter className="border-t-0 bg-transparent pt-0">
         <Link
-          to={signedIn ? ROUTES.HOME : ROUTES.SIGN_IN}
+          to={signedIn ? ROUTES.GALLERY : ROUTES.SIGN_IN}
           data-track={signedIn ? undefined : "free_join"}
           className={buttonVariants({
             className: "w-full",

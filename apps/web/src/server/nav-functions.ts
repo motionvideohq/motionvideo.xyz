@@ -50,8 +50,15 @@ export interface NavJob {
   logo: string | null;
 }
 
+/** A page with no listing of its own: one gallery clip shows what it's for. */
+export interface NavFeature {
+  video: NavVideo | null;
+}
+
 export interface NavPreviews {
-  discover: { count: number; video: NavVideo | null };
+  kit: NavFeature;
+  taste: NavFeature;
+  gallery: { count: number; video: NavVideo | null };
   tools: NavSection;
   creatives: NavSection;
   skills: NavSection;
@@ -95,13 +102,20 @@ const latest = (
   };
 };
 
-// Discover leads with the gallery's first clip, in its default (curated) order.
+// The gallery leads with its first clip, in its default (curated) order.
 const [leadVideo] = catalog.videos;
 // The customizer starts from a gallery prompt; count and one to preview.
 const promptVideos = catalog.videos.filter((video) => video.prompt);
+// Motion Kit and Taste are about product videos: the two newest product UI
+// clips with a prompt.
+const [kitVideo, tasteVideo] = promptVideos
+  .filter((video) => video.contentTags.includes("product-ui"))
+  .toSorted((a, b) => b.date.localeCompare(a.date));
 
 const STATIC_PREVIEWS = {
-  discover: {
+  kit: { video: kitVideo ? toNavVideo(kitVideo) : null },
+  taste: { video: tasteVideo ? toNavVideo(tasteVideo) : null },
+  gallery: {
     count: catalog.videos.length,
     video: leadVideo ? toNavVideo(leadVideo) : null,
   },

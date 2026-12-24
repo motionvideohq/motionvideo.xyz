@@ -96,12 +96,14 @@ const localeRedirect = (request: Request): Response | null => {
 };
 
 /**
- * Short URLs kept in docs and agent configs for the two product pages. Applied
- * before locale negotiation so `/fr/mcp` lands on the translated page instead
- * of a 404 under the old name.
+ * Short URLs kept in docs and agent configs for the two product pages, and
+ * `/platform`, the landing's address before it replaced the gallery at `/`.
+ * Applied before locale negotiation so `/fr/mcp` lands on the translated page
+ * instead of a 404 under the old name.
  */
 const PAGE_ALIASES = {
   "/mcp": ROUTES.MOTIONVIDEO_MCP,
+  "/platform": ROUTES.HOME,
   "/skill": ROUTES.MOTIONVIDEO_SKILL,
 } as const;
 
@@ -124,6 +126,33 @@ const aliasRedirect = (request: Request): Response | null => {
     return null;
   }
   url.pathname = locale ? localizedPath(target, locale) : target;
+  return Response.redirect(url.toString(), 301);
+};
+
+/**
+ * The gallery's filters, from when it was the home page. `/` now serves the
+ * landing, so a shared `/?category=…` (or `/fr?sort=newest`) link keeps
+ * working at `/gallery` with its query intact.
+ */
+const GALLERY_PARAMS = ["q", "category", "type", "model", "color", "sort"];
+
+/** Permanently move an old gallery search on `/` to `/gallery`. */
+const galleryRedirect = (request: Request): Response | null => {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return null;
+  }
+  const url = new URL(request.url);
+  if (!GALLERY_PARAMS.some((param) => url.searchParams.has(param))) {
+    return null;
+  }
+  const [, first, ...rest] = url.pathname.replace(/\/+$/u, "").split("/");
+  const locale = isLocale(first) ? first : undefined;
+  if (rest.length > 0 || (first && !locale)) {
+    return null;
+  }
+  url.pathname = locale
+    ? localizedPath(ROUTES.GALLERY, locale)
+    : ROUTES.GALLERY;
   return Response.redirect(url.toString(), 301);
 };
 
@@ -193,7 +222,7 @@ const route = async (request: Request): Promise<Response> => {
     url.hostname = SITE.DOMAIN;
     return Response.redirect(url.toString(), 301);
   }
-  const aliased = aliasRedirect(request);
+  const aliased = aliasRedirect(request) ?? galleryRedirect(request);
   if (aliased) {
     return aliased;
   }

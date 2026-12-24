@@ -151,7 +151,7 @@ const SubmissionForm = ({
           </div>
         </div>
         <Link
-          to={ROUTES.HOME}
+          to={ROUTES.GALLERY}
           className="w-fit text-sm underline underline-offset-4"
         >
           {content.back}
