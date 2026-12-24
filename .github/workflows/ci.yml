@@ -33,12 +33,10 @@ jobs:
       - name: Lint and format
         run: pnpm check
 
-      # Pro prompts live in the private motionvideohq/motionvideo-pro repo
-      # (see apps/web/scripts/pull-pro-content.mjs). Fail if one is committed
-      # here; only the redacted samples are public.
+      # Only redacted samples may be checked in under the private data root.
       - name: No Pro content in the repo
         run: |
-          tracked=$(git ls-files ':(glob)apps/web/src/server/data/*.json' 'apps/web/src/server/data/.pro-content')
+          tracked=$(git ls-files -- apps/web/src/server/data/ ':!apps/web/src/server/data/samples/')
           if [ -n "$tracked" ]; then
             echo "::error::Pro content is committed to this public repo:"
             echo "$tracked"

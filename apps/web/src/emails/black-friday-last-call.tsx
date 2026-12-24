@@ -7,7 +7,7 @@ import {
   SignOff,
   plansUrl,
 } from "./_black-friday";
-import { CtaButton, EmailLayout, Paragraph, unsubscribeLink } from "./_layout";
+import { CtaButton, MarketingEmailLayout, Paragraph } from "./_layout";
 
 // Black Friday draft 4 of 4, sent the morning of Cyber Monday, the last day.
 // See _black-friday.tsx.
@@ -15,11 +15,10 @@ import { CtaButton, EmailLayout, Paragraph, unsubscribeLink } from "./_layout";
 export const blackFridayLastCallSubject = `Last day: ${BLACK_FRIDAY.percentOff}% off ${SITE.NAME} Pro ends tonight`;
 
 const BlackFridayLastCallEmail = () => (
-  <EmailLayout
+  <MarketingEmailLayout
     heading="Last day of the Black Friday sale"
     preview={`${BLACK_FRIDAY.percentOff}% off annual plans and Pro Lifetime ends at midnight, Pacific time.`}
     reason="You received this because you have an account on"
-    footer={unsubscribeLink}
   >
     <Paragraph>Hi {"{{{FIRST_NAME|there}}}"},</Paragraph>
     <Paragraph>
@@ -32,7 +31,7 @@ const BlackFridayLastCallEmail = () => (
     </CtaButton>
     <FinePrint />
     <SignOff />
-  </EmailLayout>
+  </MarketingEmailLayout>
 );
 
 export default BlackFridayLastCallEmail;

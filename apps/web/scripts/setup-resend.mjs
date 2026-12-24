@@ -140,6 +140,9 @@ const renderProLaunch = () => {
 };
 
 const HTML = renderProLaunch();
+if (!HTML.includes('href="{{{RESEND_UNSUBSCRIBE_URL}}}"')) {
+  throw new Error("The broadcast must have a Resend unsubscribe link");
+}
 
 // Broadcasts take the inline fallback (`{{{FIRST_NAME|there}}}`); Templates
 // reject the pipe, and FIRST_NAME is a reserved Contact variable they can't

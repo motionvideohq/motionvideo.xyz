@@ -89,7 +89,7 @@ export const CtaButton = ({
 );
 
 /** Footer link Resend fills in per Contact (Broadcasts). */
-export const unsubscribeLink = (
+const unsubscribeLink = (
   <Link
     href="{{{RESEND_UNSUBSCRIBE_URL}}}"
     style={{ color: MUTED, textDecoration: "underline" }}
@@ -101,6 +101,17 @@ export const unsubscribeLink = (
 // Logo, heading, copy, the sign-in code in a large box (when there is one), and
 // a footer explaining why the email was sent. Email clients ignore web fonts
 // and <style> blocks, so everything is inline with a system font stack.
+interface EmailLayoutProps {
+  /** One-time sign-in code, shown large and easy to copy. */
+  code?: string;
+  children: ReactNode;
+  footer?: ReactNode;
+  heading: string;
+  preview: string;
+  /** Why the recipient got this email; the domain link is appended. */
+  reason: string;
+}
+
 export const EmailLayout = ({
   code,
   children,
@@ -108,17 +119,7 @@ export const EmailLayout = ({
   heading,
   preview,
   reason,
-}: {
-  /** One-time sign-in code, shown large and easy to copy. */
-  code?: string;
-  children: ReactNode;
-  /** Appended to the footer line, e.g. an unsubscribe link. */
-  footer?: ReactNode;
-  heading: string;
-  preview: string;
-  /** Why the recipient got this email; the domain link is appended. */
-  reason: string;
-}) => (
+}: EmailLayoutProps) => (
   <Html lang="en">
     <Head>
       <meta name="color-scheme" content="light only" />
@@ -204,3 +205,7 @@ export const EmailLayout = ({
     </Body>
   </Html>
 );
+
+export const MarketingEmailLayout = (
+  props: Omit<EmailLayoutProps, "code" | "footer">
+) => <EmailLayout {...props} footer={unsubscribeLink} />;
