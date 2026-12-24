@@ -26,9 +26,12 @@ import {
 const read = async (path) =>
   JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf-8"));
 
+const recipePath = process.argv.includes("--samples")
+  ? "src/server/data/samples/launch-recipes.json"
+  : "src/server/data/launch-recipes.json";
 const [publicData, recipes, movesFile] = await Promise.all([
   read("src/data/launch-videos.json"),
-  read("src/server/data/launch-recipes.json"),
+  read(recipePath),
   read("src/data/moves.json"),
 ]);
 

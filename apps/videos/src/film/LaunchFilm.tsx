@@ -11,10 +11,8 @@ import type { CalculateMetadataFunction } from "remotion";
 import { FONT, INK, LOGOMARK_BOX, LOGOMARK_PATH } from "../brand";
 import film from "./shots.json";
 
-// The launch film, shot on the light stage (the site's brand is light; see
-// the cinematic-shot skill): hero shots of the site's real components,
-// recorded by scripts/capture-film.mjs, set on a tilted slab with optical
-// depth of field, a soft on-plane key and a lens vignette.
+// The launch film uses the site's light theme. The renderer puts real UI
+// captures on a tilted slab with depth of field and an on-plane key.
 //
 // Everything is laid out in a 1920×1080 design space and scaled to the
 // composition. Grain is added after the render (see package.json).

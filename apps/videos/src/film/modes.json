@@ -1,0 +1,4 @@
+{
+  "preview": { "fps": 30, "width": 960, "height": 540, "samples": 2 },
+  "final": { "fps": 60, "width": 1920, "height": 1080, "samples": 4 }
+}

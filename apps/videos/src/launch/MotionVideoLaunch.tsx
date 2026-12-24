@@ -35,8 +35,6 @@ import {
   TRIM,
 } from "./timeline";
 
-export { DURATION, FPS };
-
 /** Every beat: its length in frames and what plays. Order is the cut. */
 type Beat = { id: string; frames: number; node: ReactNode; next?: SlideDirection };
 

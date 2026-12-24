@@ -2,7 +2,9 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import modes from "../src/film/modes.json" with { type: "json" };
 import film from "../src/film/shots.json" with { type: "json" };
+import { checkFilmPlan } from "./check-film-plan.mjs";
 
 // Records the launch film's takes from the site's real components: the
 // dev-only stage at apps/web/src/routes/{-$locale}/film.tsx (run `pnpm dev` in
@@ -21,9 +23,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const final = process.argv.includes("--final");
 const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice(7);
 const mode = final ? "final" : "preview";
-const fps = final ? 60 : 30;
-// Output frame height over 1080: the preview renders 960×540.
-const outputScale = final ? 1 : 0.5;
+const { fps, height } = modes[mode];
+const outputScale = height / modes.final.height;
 const contextScale = 1.5 * outputScale;
 const url = process.env.FILM_URL ?? "http://localhost:3000/film";
 const { width: W, height: H } = film.ui;
@@ -33,49 +34,6 @@ const metaPath = path.join(dir, "capture.json");
 const HERO = "lukasersil-0ed38e";
 const HERO_TITLE = "Motion techniques showreel";
 const QUERY = "motion techniques";
-
-const browser = await chromium.launch({
-  headless: true,
-  channel: "chrome",
-  // GPU compositing drops isolated dialog/backdrop layers at high clip scales.
-  args: ["--disable-gpu", "--autoplay-policy=no-user-gesture-required"],
-});
-const context = await browser.newContext({
-  viewport: { width: W, height: H },
-  deviceScaleFactor: 1,
-  colorScheme: "light",
-  reducedMotion: "no-preference",
-  permissions: ["clipboard-read", "clipboard-write"],
-});
-await context.route(/posthog|google-analytics|doubleclick/, (route) =>
-  route.abort(),
-);
-const page = await context.newPage();
-const cdp = await context.newCDPSession(page);
-
-await page.clock.install({ time: new Date("2026-11-05T12:00:00Z") });
-// Site chrome that is not part of the story: the follow prompt (it stays away
-// for a day after a dismissal) appears 15 s into a visit.
-await context.addInitScript(() =>
-  localStorage.setItem(
-    "motionvideo:follow-prompt-dismissed",
-    String(Date.parse("2026-11-05T12:30:00Z")),
-  ),
-);
-await page.goto(url, { waitUntil: "load", timeout: 120_000 });
-await page.waitForFunction(() => window.__film, null, { timeout: 120_000 });
-await page.evaluate(() => document.fonts.ready);
-await page.addStyleTag({
-  content: "*{cursor:none!important}html{scrollbar-width:none}",
-});
-// TanStack devtools' floating trigger is dev chrome, not product UI.
-await page.evaluate(() => {
-  for (const button of document.querySelectorAll('body > div button[class^="go"]')) {
-    button.closest("body > div").style.display = "none";
-  }
-});
-await page.clock.pauseAt(new Date("2026-11-05T13:00:00Z"));
-await page.clock.runFor(1500);
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // Real time for network work (posters, video metadata), fake time held still.
@@ -334,6 +292,54 @@ const TAKES = {
     };
   },
 };
+
+checkFilmPlan(film, Object.keys(TAKES));
+if (only !== undefined && !Object.hasOwn(TAKES, only)) {
+  throw new Error(`Unknown capture take: ${only}`);
+}
+
+const browser = await chromium.launch({
+  headless: true,
+  channel: "chrome",
+  // GPU compositing drops isolated dialog/backdrop layers at high clip scales.
+  args: ["--disable-gpu", "--autoplay-policy=no-user-gesture-required"],
+});
+const context = await browser.newContext({
+  viewport: { width: W, height: H },
+  deviceScaleFactor: 1,
+  colorScheme: "light",
+  reducedMotion: "no-preference",
+  permissions: ["clipboard-read", "clipboard-write"],
+});
+await context.route(/posthog|google-analytics|doubleclick/, (route) =>
+  route.abort(),
+);
+const page = await context.newPage();
+const cdp = await context.newCDPSession(page);
+
+await page.clock.install({ time: new Date("2026-11-05T12:00:00Z") });
+// Site chrome that is not part of the story: the follow prompt (it stays away
+// for a day after a dismissal) appears 15 s into a visit.
+await context.addInitScript(() =>
+  localStorage.setItem(
+    "motionvideo:follow-prompt-dismissed",
+    String(Date.parse("2026-11-05T12:30:00Z")),
+  ),
+);
+await page.goto(url, { waitUntil: "load", timeout: 120_000 });
+await page.waitForFunction(() => window.__film, null, { timeout: 120_000 });
+await page.evaluate(() => document.fonts.ready);
+await page.addStyleTag({
+  content: "*{cursor:none!important}html{scrollbar-width:none}",
+});
+// TanStack devtools' floating trigger is dev chrome, not product UI.
+await page.evaluate(() => {
+  for (const button of document.querySelectorAll('body > div button[class^="go"]')) {
+    button.closest("body > div").style.display = "none";
+  }
+});
+await page.clock.pauseAt(new Date("2026-11-05T13:00:00Z"));
+await page.clock.runFor(1500);
 
 await mkdir(dir, { recursive: true });
 const meta = { mode, fps, outputScale, contextScale, shots: [] };

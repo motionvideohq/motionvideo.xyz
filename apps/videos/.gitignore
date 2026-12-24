@@ -1,5 +1,6 @@
 node_modules
 out
+/build/
 # Timeless Sans is licensed for website embedding only; never commit it.
 public/fonts
 # Captured inputs: screen recordings of motionvideo.xyz, directory page

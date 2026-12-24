@@ -33,17 +33,45 @@ jobs:
       - name: Lint and format
         run: pnpm check
 
-      # Pro prompts live in the private motionvideohq/motionvideo-pro repo
-      # (see apps/web/scripts/pull-pro-content.mjs). Fail if one is committed
-      # here; only the redacted samples are public.
+      # Only redacted samples may be checked in under the private data root.
       - name: No Pro content in the repo
         run: |
-          tracked=$(git ls-files ':(glob)apps/web/src/server/data/*.json' 'apps/web/src/server/data/.pro-content')
+          tracked=$(git ls-files -- apps/web/src/server/data/ ':!apps/web/src/server/data/samples/')
           if [ -n "$tracked" ]; then
             echo "::error::Pro content is committed to this public repo:"
             echo "$tracked"
             exit 1
           fi
+
+      - name: No local video bundles or licensed inputs in the repo
+        run: |
+          tracked=$(git ls-files -- apps/videos/build/ apps/videos/public/fonts/ apps/videos/audio/assets/music/ apps/web/public/fonts/timeless/)
+          if [ -n "$tracked" ]; then
+            echo "::error::Remove the local video bundles or licensed inputs:"
+            echo "$tracked"
+            exit 1
+          fi
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Tests
+        run: pnpm -r test
+
+      - name: Install Chromium for the offline film smoke test
+        run: pnpm --filter @motionvideo/videos exec playwright install --with-deps chromium
+
+      - name: Render one film frame without network access
+        run: pnpm --filter @motionvideo/videos test:film-render
+
+      - name: Launch catalog and redacted recipes
+        working-directory: apps/web
+        run: pnpm launch:check --samples
 
   typecheck:
     name: Typecheck

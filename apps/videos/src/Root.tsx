@@ -1,7 +1,8 @@
 import "./index.css";
 import { Composition, Folder } from "remotion";
-import { DURATION, FPS, MotionVideoLaunch } from "./launch/MotionVideoLaunch";
+import { DURATION, FPS } from "./launch/timeline";
 import { LaunchFilm, calculateLaunchFilmMetadata } from "./film/LaunchFilm";
+import filmModes from "./film/modes.json";
 import film from "./film/shots.json";
 import {
   OG_DURATION,
@@ -22,28 +23,32 @@ export const RemotionRoot = () => (
       <Composition
         id="LaunchFilmPreview"
         component={LaunchFilm}
-        durationInFrames={film.duration * 30}
-        fps={30}
-        width={960}
-        height={540}
-        defaultProps={{ mode: "preview" as const, samples: 2, capture: null }}
+        durationInFrames={film.duration * filmModes.preview.fps}
+        fps={filmModes.preview.fps}
+        width={filmModes.preview.width}
+        height={filmModes.preview.height}
+        defaultProps={{ mode: "preview" as const, samples: filmModes.preview.samples, capture: null }}
         calculateMetadata={calculateLaunchFilmMetadata}
       />
       <Composition
         id="LaunchFilm"
         component={LaunchFilm}
-        durationInFrames={film.duration * 60}
-        fps={60}
-        width={1920}
-        height={1080}
-        defaultProps={{ mode: "final" as const, samples: 4, capture: null }}
+        durationInFrames={film.duration * filmModes.final.fps}
+        fps={filmModes.final.fps}
+        width={filmModes.final.width}
+        height={filmModes.final.height}
+        defaultProps={{ mode: "final" as const, samples: filmModes.final.samples, capture: null }}
         calculateMetadata={calculateLaunchFilmMetadata}
       />
     </Folder>
+    {/* The original film loads remote fonts; don't load them for other compositions. */}
     <Folder name="launch">
       <Composition
         id="MotionVideoLaunch"
-        component={MotionVideoLaunch}
+        lazyComponent={async () => {
+          const { MotionVideoLaunch } = await import("./launch/MotionVideoLaunch");
+          return { default: MotionVideoLaunch };
+        }}
         durationInFrames={DURATION}
         fps={FPS}
         width={1280}
