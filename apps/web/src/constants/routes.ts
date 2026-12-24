@@ -66,6 +66,7 @@ export const ROUTES = {
   DOCS_MOVES: "/docs/moves",
   DOCS_MOTION_KIT: "/docs/motion-kit",
   DOCS_PLANS: "/docs/plans",
+  DOCS_RELEASE_VIDEOS: "/docs/release-videos",
   DOCS_SKILL: "/docs/skill",
   DOCS_TEMPLATES: "/docs/templates",
   /** Collection pages built from catalog facets (lib/example-collections.ts). */

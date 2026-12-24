@@ -19,6 +19,14 @@ import type {
   MotionKitRecord,
   MotionKitSummary,
 } from "@/lib/motion-kit";
+import {
+  compileReleaseBrief,
+  releaseBriefRequestSchema,
+} from "@/lib/release-brief";
+import type {
+  CompiledReleaseBrief,
+  ReleaseBriefError,
+} from "@/lib/release-brief";
 
 import { getCurrentSession } from "./auth";
 import { brands } from "./db/brand-schema";
@@ -335,4 +343,29 @@ export const deleteKit = createServerFn({ method: "POST" })
     const session = await requireSession();
     await deleteKitRow(session.user.id, data.id);
     return { id: data.id };
+  });
+
+export type KitBriefResult =
+  | { ok: true; value: CompiledReleaseBrief }
+  | { ok: false; error: "not-found" | ReleaseBriefError["code"] };
+
+/**
+ * The editor's "Try a brief": a release brief from the saved kit, exactly
+ * as `POST /api/pro/kits/{id}/brief` answers it.
+ */
+export const previewKitBrief = createServerFn({ method: "POST" })
+  .validator(z.object({ id: kitIdSchema, request: releaseBriefRequestSchema }))
+  .handler(async ({ data }): Promise<KitBriefResult> => {
+    const session = await requireSession();
+    const row = await findKitRow(session.user.id, data.id);
+    if (!row) {
+      return { ok: false, error: "not-found" };
+    }
+    const compiled = await compileKitFor(
+      session.user.id,
+      toKitRecord(row),
+      data.request.releaseType
+    );
+    const result = compileReleaseBrief(compiled.kit, data.request);
+    return result.ok ? result : { ok: false, error: result.error.code };
   });
