@@ -61,7 +61,7 @@ A brief request takes `releaseType` (`launch`, `feature`, `changelog`, `teaser`,
 | 403 | `{ "error": "no_plan" }` | The account has no Pro or Business plan |
 | 404 | `{ "error": "not_found" }` | No such kit |
 | 422 | `{ "error": "invalid_request", "message", "details" }` | A bad body, a release type the kit doesn't make, or a length or aspect outside its settings |
-| 429 | `{ "error": "rate_limited" }` | More than 10 briefs a minute |
+| 429 | `{ "error": "rate_limited" }` | More than 30 briefs a minute (per account, shared with the MCP and the kit editor) |
 
 Responses are never cached (`Cache-Control: private, no-store`).
 

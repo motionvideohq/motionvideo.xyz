@@ -236,7 +236,8 @@ const ItemCount = ({
 /**
  * A menu panel: the items as a list on the left, and a large preview of the
  * one under the pointer (or focus) on the right; the first by default. It
- * fills the panel; the list and the preview split its width.
+ * fills the panel; the list and the preview split its width, the list
+ * taking more when its longest title needs it.
  */
 export const NavPreviewMenu = ({
   items,
@@ -257,7 +258,7 @@ export const NavPreviewMenu = ({
   return (
     // The panel's padding (NavigationMenuContent's p-1) and this gap match,
     // so the list and the preview sit evenly in the popup.
-    <div className="grid size-full grid-cols-2 gap-1">
+    <div className="grid size-full grid-cols-[minmax(max-content,1fr)_minmax(0,1fr)] gap-1">
       <ul className="flex min-w-0 flex-col gap-px">
         {items.map((item) => (
           <li key={item.key}>

@@ -122,6 +122,10 @@ const previewEnv = (workerName: string) => ({
     namespace: "1004",
     simple: { limit: 10, period: 60 },
   }),
+  BRIEF_LIMITER: bindings.rateLimit({
+    namespace: "1006",
+    simple: { limit: 30, period: 60 },
+  }),
   ASSETS: bindings.assets(),
 });
 
@@ -166,6 +170,12 @@ const productionWorker = {
     UPLOAD_LIMITER: bindings.rateLimit({
       namespace: "1003",
       simple: { limit: 10, period: 60 },
+    }),
+    // Release briefs (MCP, personal tokens, the kit editor): 30 per minute
+    // per account; each brief reads the kit's brand, taste and boards.
+    BRIEF_LIMITER: bindings.rateLimit({
+      namespace: "1005",
+      simple: { limit: 30, period: 60 },
     }),
     ASSETS: bindings.assets(),
   },

@@ -6,8 +6,10 @@ import { z } from "zod";
 
 import { SKILL } from "@/constants/skill";
 import type { SkillPackId } from "@/constants/skill";
+import type { BriefUsage } from "@/lib/brief-usage";
 
 import { getCurrentSession } from "./auth";
+import { briefUsageFor } from "./brief-usage";
 import { personalTokens } from "./db/token-schema";
 import { hashToken } from "./pro-access";
 import { skillPacksFor } from "./skills-access";
@@ -39,6 +41,8 @@ export interface PersonalToken {
 export interface MySkills {
   packs: SkillPackSummary[];
   tokens: PersonalToken[];
+  /** Release briefs this month, per source (MCP, tokens, the kit editor). */
+  usage: BriefUsage;
   /** This deployment's origin, for the install commands. */
   origin: string;
 }
@@ -77,9 +81,10 @@ export const getMySkills = createServerFn({ method: "GET" }).handler(
     if (!session) {
       return null;
     }
-    const [packs, tokens] = await Promise.all([
+    const [packs, tokens, usage] = await Promise.all([
       skillPacksFor(session.user),
       listTokens(session.user.id),
+      briefUsageFor(session.user.id),
     ]);
     return {
       packs: skillPackDetails(packs).map(
@@ -93,6 +98,7 @@ export const getMySkills = createServerFn({ method: "GET" }).handler(
         })
       ),
       tokens,
+      usage,
       origin: env.BETTER_AUTH_URL,
     };
   }
