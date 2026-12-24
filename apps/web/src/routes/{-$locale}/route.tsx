@@ -57,6 +57,13 @@ export const Route = createFileRoute("/{-$locale}")({
         meta: [{ content: "noindex, nofollow", name: "robots" }, localeMeta],
       };
     }
+    // An Advent door's gift repeats its move's own page and lasts a season:
+    // reachable and shared, but /advent and the move are what's indexed.
+    if (leaf.routeId === "/{-$locale}/advent/$day") {
+      return {
+        meta: [{ content: "noindex, follow", name: "robots" }, localeMeta],
+      };
+    }
     // Creators with only a video or two: the page works (the video sidebar
     // links every creator) but stays out of search, crawlable so the
     // directive is read. See MIN_INDEXED_CREATOR_VIDEOS.

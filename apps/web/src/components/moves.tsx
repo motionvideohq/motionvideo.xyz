@@ -276,7 +276,7 @@ const PromptSection = ({ prompt }: { prompt: MovePrompt }) => {
 };
 
 /** Everyone else: the upgrade panel in place of the prompt. */
-const LockedPromptSection = ({
+export const LockedPromptSection = ({
   signedIn,
   move,
   prices,
@@ -305,7 +305,7 @@ const LockedPromptSection = ({
 };
 
 /** Without a gallery example, the stage shows the move as a title card. */
-const MoveTitleCard = ({ move }: { move: Move }) => {
+export const MoveTitleCard = ({ move }: { move: Move }) => {
   const content = useIntlayer("moves");
   return (
     <div

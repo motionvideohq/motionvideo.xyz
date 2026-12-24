@@ -8,6 +8,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { getHTMLTextDir } from "intlayer";
 
+import { AdventLauncher } from "@/components/advent";
 import { ClickTracking } from "@/components/click-tracking";
 import { FeedbackDialogProvider } from "@/components/feedback-dialog";
 import { FollowPrompt } from "@/components/follow-prompt";
@@ -56,6 +57,7 @@ const RootDocument = ({ children }: { children: React.ReactNode }) => {
               </FeedbackDialogProvider>
             </SignInDialogProvider>
             <FollowPrompt />
+            <AdventLauncher />
           </LocaleProvider>
         </ProTransition>
         <PageBottomBlur />
