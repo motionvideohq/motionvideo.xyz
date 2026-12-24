@@ -7,8 +7,9 @@
 export const MCP_RESOURCE = "https://mcp.motionvideo.xyz/mcp";
 
 /**
- * The scope every signed-in tool on the MCP server needs: bookmarks,
- * featured submissions and, with a Pro or Business plan, the Pro Moves tools.
+ * The scope every signed-in tool on the MCP server needs: boards (read and
+ * save), bookmarks, featured submissions and, with a Pro or Business plan,
+ * the Pro tools.
  */
 export const MCP_SCOPE = "account";
 

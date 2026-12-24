@@ -112,7 +112,18 @@ export interface NewBoard {
   description?: string | null;
 }
 
-/** Creates a board at the end of `userId`'s boards; returns its id. */
+/** Thrown by `createBoardRow` when the user already has `BOARDS_MAX` boards. */
+export class BoardLimitError extends Error {
+  constructor() {
+    super("Too many boards");
+    this.name = "BoardLimitError";
+  }
+}
+
+/**
+ * Creates a board at the end of `userId`'s boards; returns its id. Throws
+ * `BoardLimitError` at the per-user board limit.
+ */
 export const createBoardRow = async (
   userId: string,
   board: NewBoard
@@ -124,7 +135,7 @@ export const createBoardRow = async (
     .where(eq(boards.userId, userId))
     .get();
   if ((stats?.boards ?? 0) >= BOARDS_MAX) {
-    throw new Error("Too many boards");
+    throw new BoardLimitError();
   }
   const id = newBoardId();
   const now = new Date();
@@ -240,6 +251,31 @@ export const topPosition = async (boardId: string) => {
     .where(eq(boardItems.boardId, boardId))
     .get();
   return (first?.position ?? 1) - 1;
+};
+
+/**
+ * Sets or clears (`null` or blank) the note on one of a board's items and
+ * touches the board. The caller checks the board is the user's.
+ */
+export const setItemNote = async (
+  boardId: string,
+  item: BoardItemRef,
+  note: string | null
+) => {
+  const db = database();
+  await db.batch([
+    db
+      .update(boardItems)
+      .set({ note: note?.trim() || null })
+      .where(
+        and(
+          eq(boardItems.boardId, boardId),
+          eq(boardItems.kind, item.kind),
+          eq(boardItems.itemId, item.id)
+        )
+      ),
+    touchBoard(boardId),
+  ]);
 };
 
 const userBoards = (userId: string) =>
