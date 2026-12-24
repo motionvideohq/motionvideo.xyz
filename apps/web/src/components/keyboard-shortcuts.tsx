@@ -71,7 +71,7 @@ export const KeyboardShortcutsProvider = ({
   const modifier = useIsMac() ? "⌘" : "Ctrl";
 
   const routes = [
-    [SHORTCUT_KEYS.discover, ROUTES.HOME, header.videos],
+    [SHORTCUT_KEYS.discover, ROUTES.GALLERY, header.videos],
     [SHORTCUT_KEYS.tools, ROUTES.TOOLS, header.tools],
     [SHORTCUT_KEYS.creatives, ROUTES.CREATIVES, header.creatives],
     [SHORTCUT_KEYS.skills, ROUTES.SKILLS, header.skills],
@@ -101,7 +101,7 @@ export const KeyboardShortcutsProvider = ({
     void navigate({ to });
   };
   // One hook per key keeps each registration stable across renders.
-  useHotkey(SHORTCUT_KEYS.discover, go(ROUTES.HOME));
+  useHotkey(SHORTCUT_KEYS.discover, go(ROUTES.GALLERY));
   useHotkey(SHORTCUT_KEYS.tools, go(ROUTES.TOOLS));
   useHotkey(SHORTCUT_KEYS.creatives, go(ROUTES.CREATIVES));
   useHotkey(SHORTCUT_KEYS.skills, go(ROUTES.SKILLS));

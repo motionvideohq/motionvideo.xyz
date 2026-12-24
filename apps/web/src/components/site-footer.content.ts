@@ -259,7 +259,7 @@ export default {
       ru: "И другие",
     }),
     // Page names (footer page titles, breadcrumbs, the legal column). The
-    // footer's Product, AI and Resources groups reuse the header's labels.
+    // footer's Product, Library and Resources groups reuse the header's labels.
     blog: t({
       en: "Blog",
       es: "Blog",

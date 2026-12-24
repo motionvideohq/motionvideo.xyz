@@ -39,10 +39,10 @@ import { getLandingData } from "@/server/functions";
 import { getPlatformShowcase } from "@/server/platform-functions";
 import type { PlatformVideo } from "@/server/platform-functions";
 
-// The motion-layer product page. Off the sitemap and noindexed until it
-// replaces the home page with a route swap; nothing links to it yet.
+// The product landing at `/`: the motion layer for agents. `/platform`, its
+// address before it replaced the gallery here, redirects (src/server.ts).
 
-const routeApi = getRouteApi("/{-$locale}/platform");
+const routeApi = getRouteApi("/{-$locale}/");
 
 // The example kit: a made-up brand, labelled as an example wherever it shows.
 // Palette roles and values follow the kit contract's `brand.palette`.
@@ -536,7 +536,7 @@ const Platform = () => {
             ))}
           </ul>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <Link to={ROUTES.HOME} className={TEXT_LINK}>
+            <Link to={ROUTES.GALLERY} className={TEXT_LINK}>
               {content.browseGallery}
               <ArrowRight aria-hidden="true" className="size-3.5" />
             </Link>
@@ -566,9 +566,10 @@ const Platform = () => {
               {content.teamsBody}
             </p>
           </div>
-          {/* The contact form takes no subject preset (only `inquiry=removal`). */}
+          {/* Design partners: the contact form opens on the partnership inquiry. */}
           <Link
             to={ROUTES.CONTACT}
+            search={{ inquiry: "partnership" }}
             className={buttonVariants({ size: "lg", variant: "outline" })}
           >
             {content.talkToUs}
@@ -605,10 +606,8 @@ const Platform = () => {
   );
 };
 
-export const Route = createFileRoute("/{-$locale}/platform")({
+export const Route = createFileRoute("/{-$locale}/")({
   component: Platform,
-  // Out of search until it replaces the home page.
-  staticData: { noIndex: true },
   loader: async () => {
     const [landing, showcase, facts] = await Promise.all([
       getLandingData(),
@@ -618,13 +617,13 @@ export const Route = createFileRoute("/{-$locale}/platform")({
     return { ...landing, showcase, facts };
   },
   head: ({ params }) => {
-    const content = getIntlayer(
-      "platform",
+    const meta = getIntlayer(
+      "home-meta",
       isLocale(params.locale) ? params.locale : DEFAULT_LOCALE
     );
     return createMetadata({
-      title: content.metaTitle,
-      description: content.metaDescription,
+      title: meta.title,
+      description: meta.description,
     });
   },
 });

@@ -79,7 +79,7 @@ export const websiteJsonLd = (locale?: string) => {
   return jsonLdScript({
     "@id": `${url}#website`,
     "@type": "WebSite",
-    description: getIntlayer("gallery-meta", resolved).home.description,
+    description: getIntlayer("home-meta", resolved).description,
     inLanguage: resolved,
     name: SITE.NAME,
     publisher: { "@id": ORGANIZATION_ID },

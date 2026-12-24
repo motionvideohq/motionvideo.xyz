@@ -534,7 +534,7 @@ const BoardPage = ({ board }: { board: BoardDetail }) => {
             <EmptyDescription>{content.emptyDescription}</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
-            <Link to={ROUTES.HOME} className={buttonVariants()}>
+            <Link to={ROUTES.GALLERY} className={buttonVariants()}>
               {content.discover}
             </Link>
           </EmptyContent>

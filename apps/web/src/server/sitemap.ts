@@ -68,7 +68,9 @@ interface SitemapPage {
 // (/studios, /tools/skills), and utility pages (/checkout, /welcome) stay out.
 // Videos carry their publish date as `lastmod`; the rest change with deploys.
 const PAGES: SitemapPage[] = [
+  // The product landing first, then the gallery and its collection pages.
   { path: ROUTES.HOME },
+  { path: ROUTES.GALLERY },
   ...MOTION_CATEGORIES.map((category) => ({
     path: categoryPath(category),
   })),

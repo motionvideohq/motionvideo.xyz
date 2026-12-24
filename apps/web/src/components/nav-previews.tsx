@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Suspense, use, useState } from "react";
+import { Suspense, use } from "react";
 import type { ReactElement, ReactNode } from "react";
 
 import { CompanyLogo } from "@/components/company-logo";
@@ -45,8 +45,6 @@ export interface NavPreviewItem {
   title: ReactNode;
   /** Before the title in the list. */
   icon: ReactNode;
-  /** A description shown under the title in the list (e.g. the Product menu). */
-  listDetail?: ReactNode;
   /** Shown beside the title in the list once the previews load. */
   count?: (data: NavPreviews) => number;
   /** The caption's second line. */
@@ -262,30 +260,16 @@ export const NavPreviewMenu = ({
     <div className="grid size-full grid-cols-2 gap-1">
       <ul className="flex min-w-0 flex-col gap-px">
         {items.map((item) => (
-          <li key={item.key} className={item.listDetail ? "flex flex-1" : ""}>
+          <li key={item.key}>
             <NavigationMenuLink
               render={item.link}
               data-previewing={item.key === shown?.key ? "" : undefined}
               onPointerEnter={() => onActive(item.key)}
               onFocus={() => onActive(item.key)}
-              className={cn(
-                "text-muted-foreground data-previewing:bg-nav-hover data-previewing:text-foreground w-full rounded-lg px-3 py-1.5 font-medium transition-colors",
-                item.listDetail
-                  ? "h-full items-start"
-                  : "h-auto min-h-8 items-center"
-              )}
+              className="text-muted-foreground data-previewing:bg-nav-hover data-previewing:text-foreground h-auto min-h-8 w-full items-center rounded-lg px-3 py-1.5 font-medium transition-colors"
             >
-              <span className={cn("shrink-0", item.listDetail && "mt-0.5")}>
-                {item.icon}
-              </span>
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate">{item.title}</span>
-                {item.listDetail && (
-                  <span className="text-muted-foreground line-clamp-2 text-xs font-normal">
-                    {item.listDetail}
-                  </span>
-                )}
-              </span>
+              <span className="shrink-0">{item.icon}</span>
+              <span className="min-w-0 flex-1 truncate">{item.title}</span>
               {previews && (
                 <Suspense fallback={null}>
                   <ItemCount item={item} previews={previews} />
@@ -305,97 +289,5 @@ export const NavPreviewMenu = ({
         )}
       </div>
     </div>
-  );
-};
-
-export interface NavCardItem {
-  key: string;
-  /** The router link the card renders as. */
-  link: ReactElement;
-  title: ReactNode;
-  /** Before the title. */
-  icon: ReactNode;
-  /** One or two lines under the title. */
-  detail: ReactNode;
-  media: (data: NavPreviews) => NavMedia;
-}
-
-const CardMedia = ({
-  item,
-  previews,
-  playing,
-}: {
-  item: NavCardItem;
-  previews: NavPreviewsPromise;
-  playing: boolean;
-}) => {
-  const data = use(previews);
-  return data ? (
-    <span className="absolute inset-0">
-      <PreviewMedia media={item.media(data)} playing={playing} />
-    </span>
-  ) : null;
-};
-
-/**
- * A menu panel for a few pages: one card each, side by side, filling the
- * panel. A card's clip plays while it's under the pointer (or focused).
- */
-export const NavCardMenu = ({
-  items,
-  previews,
-  open,
-}: {
-  items: NavCardItem[];
-  /** `null` until a menu first opens. */
-  previews: NavPreviewsPromise | null;
-  /** Whether this panel's menu is open; clips only play while it is. */
-  open: boolean;
-}) => {
-  const reduceMotion = useReducedMotion() ?? false;
-  const [hovered, setHovered] = useState<string | null>(null);
-  return (
-    <ul
-      className="grid size-full auto-cols-fr grid-flow-col gap-1"
-      onPointerLeave={() => setHovered(null)}
-    >
-      {items.map((item) => (
-        <li key={item.key} className="flex min-w-0">
-          <NavigationMenuLink
-            render={item.link}
-            onPointerEnter={() => setHovered(item.key)}
-            onFocus={() => setHovered(item.key)}
-            onBlur={() => setHovered(null)}
-            className="text-muted-foreground hover:text-foreground focus:text-foreground h-full w-full flex-col items-stretch gap-0 p-1 transition-colors"
-          >
-            <span
-              aria-hidden="true"
-              className="bg-muted shadow-outline relative min-h-0 flex-1 overflow-hidden rounded-md"
-            >
-              {previews ? (
-                <Suspense fallback={<PreviewSkeleton />}>
-                  <CardMedia
-                    item={item}
-                    previews={previews}
-                    playing={open && hovered === item.key && !reduceMotion}
-                  />
-                </Suspense>
-              ) : (
-                <PreviewSkeleton />
-              )}
-            </span>
-            <span className="flex flex-col gap-0.5 px-1.5 pt-2 pb-1">
-              <span className="flex items-center gap-2 font-medium">
-                {item.icon}
-                <span className="truncate">{item.title}</span>
-              </span>
-              <span className="text-muted-foreground line-clamp-2 text-xs">
-                {item.detail}
-              </span>
-            </span>
-          </NavigationMenuLink>
-        </li>
-      ))}
-    </ul>
   );
 };

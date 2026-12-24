@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 
 import type { MotionVideo } from "@/lib/motion-catalog";
 
-// Server-only: the gallery videos the /platform page shows as proof, read
+// Server-only: the gallery videos the landing page (/) shows as proof, read
 // from the catalog the MCP serves. The catalog is ~1 MB, so only the few
 // cards' posters, previews and titles reach the browser.
 
@@ -84,7 +84,7 @@ const loadShowcase = async () => {
   return buildShowcase(catalog.videos);
 };
 
-/** Real catalog entries for the /platform page's step and library visuals. */
+/** Real catalog entries for the landing page's step and library visuals. */
 export const getPlatformShowcase = createServerFn({ method: "GET" }).handler(
   () => {
     showcase ??= loadShowcase();
