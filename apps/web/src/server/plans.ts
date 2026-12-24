@@ -219,6 +219,21 @@ export const planAccessFor = async (user: {
 export const hasLivePlan = async (user: { id: string; email: string }) =>
   (await liveOwnedRow(user)) !== null || (await liveSeatRow(user)) !== null;
 
+/**
+ * The account's plan for limits (brands, kits): its own, else "business"
+ * for a Business seat. D1 only.
+ */
+export const limitPlanOf = async (user: {
+  id: string;
+  email: string;
+}): Promise<Plan | null> => {
+  const owned = await liveOwnedRow(user);
+  if (owned) {
+    return owned.plan;
+  }
+  return (await liveSeatRow(user)) ? "business" : null;
+};
+
 /** Seats on a Business row, oldest first. */
 export const seatsOf = (rowId: string) =>
   drizzle(env.DB)

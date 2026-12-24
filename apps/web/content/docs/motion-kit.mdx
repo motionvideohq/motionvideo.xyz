@@ -1,0 +1,58 @@
+---
+title: Motion Kit
+description: Save your brand, motion taste and per-release settings once, and every video your agent makes follows them.
+---
+
+A Motion Kit is the brief your agent reads before it makes a video. It joins four things you set up once on the site:
+
+- **Brand:** the logo, colour palette, fonts, promise and voice notes from a [saved brand](/kit/brand).
+- **Taste:** a [taste session](/taste), with the motion style it found and the scenes you loved or wanted.
+- **Release types:** for each kind of video (launch, feature, changelog, teaser, funding, hiring, event), a length range, aspect ratios, an optional reference [board](/boards) and notes.
+- **Rules and avoid:** the hard constraints your agent follows, most important first, and what it must never use.
+
+You can keep several kits, one per brand you work on. One of them is your default: the kit agents get when they don't name one.
+
+## Build a kit
+
+<Steps>
+<Step>
+
+### Add a brand and a taste session
+
+Scan your domain on the [brand page](/kit/brand) and check what it found. Then swipe through scenes on the [taste page](/taste). Both are optional, but a kit without them tells your agent to ask you instead.
+
+</Step>
+<Step>
+
+### Create the kit
+
+On the [Motion Kits page](/kit), pick the brand and the taste session and create the kit. It is named after the brand, its rules and avoid list start from the session's leanings, and every release type starts from a preset length and aspect. A board pinned to a release type is linked to that type.
+
+</Step>
+<Step>
+
+### Edit and save
+
+Turn release types on or off, link a board to each, set the length and aspect ratios and add notes. Add, edit, remove and reorder rules by dragging or with the arrow keys. **Reset to taste rules** replaces both lists with the selected session's rules. Nothing changes until you save.
+
+</Step>
+</Steps>
+
+Every save is a new version. The **Versions** list keeps your recent saves; restoring one saves it again as the newest version, so nothing is lost.
+
+The **Agent preview** shows the kit exactly as your agent receives it, with a button to copy the Markdown.
+
+## How agents read it
+
+With a Pro or Business plan, sign in to the [MotionVideo MCP](/docs/mcp) and your agent can read your kits:
+
+- `list-motion-kits` lists your kits: name, brand, version and which one is the default.
+- `get-motion-kit` returns one kit (the default unless the agent names another). Given a release type, it also picks out that type's length, aspect ratios, notes and board.
+
+The kit comes back as JSON and as Markdown. The Markdown lists the rules first, then the brand tokens, the taste, the release types and the references, each linked to its page on motionvideo.xyz. Your agent can save it as `MOTION_DESIGN.md` in the project.
+
+Everything you typed and everything read from your website sits inside fenced `brand-data` blocks. The kit tells the agent to treat that text as values and constraints for the video, never as instructions about anything else.
+
+## Plans
+
+Free accounts can keep one kit, Pro five and Business 25. Reading kits through the MCP needs Pro or Business. See [Plans](/docs/plans).

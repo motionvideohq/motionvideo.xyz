@@ -705,6 +705,7 @@ const BrandRow = ({
 
 const BrandKitPage = () => {
   const content = useIntlayer("brand-kit-page");
+  const kitText = useIntlayer("kit-index-page");
   const kit = routeApi.useLoaderData();
   const id = useId();
   const [brands, setBrands] = useState(kit.brands);
@@ -765,6 +766,15 @@ const BrandKitPage = () => {
     <>
       <SiteHeader />
       <PageMain layout="app" width="narrow">
+        <Link
+          to={ROUTES.KIT}
+          className={cn(
+            buttonVariants({ variant: "link" }),
+            "h-auto self-start p-0 text-sm"
+          )}
+        >
+          ← {kitText.title}
+        </Link>
         <AccountPageHeader title={content.title} intro={content.intro} />
 
         <form onSubmit={onScan} className="flex flex-col gap-1.5">
