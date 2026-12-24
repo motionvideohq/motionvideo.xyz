@@ -109,6 +109,8 @@ const PAGES: { lastmod?: string; path: string }[] = [
     : []),
   { path: ROUTES.TEMPLATES },
   ...PROMPT_TEMPLATES.map((template) => ({ path: templatePath(template) })),
+  // The taste session; each profile's share page (/taste/$id) is personal.
+  { path: ROUTES.TASTE },
   // Docs pages (content/docs/*.mdx) and the API reference generated from
   // src/server/openapi.ts.
   ...[
