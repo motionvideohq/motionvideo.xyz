@@ -26,7 +26,7 @@ The site runs at [http://localhost:3000](http://localhost:3000). `pnpm install` 
 
 Most integrations are optional in development:
 
-- An empty `RESEND_API_KEY` prints emails to the dev server console.
+- An empty `RESEND_API_KEY` prints emails to the dev server console, and empty `GMAIL_USER` and `GMAIL_APP_PASSWORD` do the same for contact form messages.
 - Empty payment, Turnstile, Google, and PostHog keys disable those features.
 - `apps/web/cloudflare.config.ts` holds the non-secret production defaults; `.env` overrides them locally.
 

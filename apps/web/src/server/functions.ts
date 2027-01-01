@@ -3,13 +3,12 @@ import { getRequest } from "@tanstack/react-start/server";
 import { env } from "cloudflare:workers";
 import { z } from "zod";
 
-import { LINK } from "@/constants/links";
 import { SITE } from "@/constants/site";
 import { contactSchema } from "@/lib/contact";
 
 import { getCurrentSession } from "./auth";
 import { completedCheckout } from "./dodo";
-import { sendEmail } from "./email";
+import { sendToInbox } from "./email";
 import { planAccessFor } from "./plans";
 import { liveSponsors } from "./sponsorships";
 
@@ -65,11 +64,17 @@ export const sendContactMessage = createServerFn({ method: "POST" })
     if (!success) {
       return { error: "Too many messages. Try again in a minute.", ok: false };
     }
-    await sendEmail({
-      replyTo: data.email,
-      subject: `${SITE.NAME} [${data.inquiry}]: ${data.subject}`,
-      text: `From: ${data.name} <${data.email}>\nInquiry: ${data.inquiry}\n\n${data.message}`,
-      to: LINK.EMAIL,
-    });
+    try {
+      await sendToInbox({
+        email: data.email,
+        name: data.name,
+        subject: `${SITE.NAME} [${data.inquiry}]: ${data.subject}`,
+        text: `From: ${data.name} <${data.email}>\nInquiry: ${data.inquiry}\n\n${data.message}`,
+      });
+    } catch (error) {
+      // Gmail's reply can name our account, so it stays in the logs.
+      console.error("Contact message failed", error);
+      return { error: "The message could not be sent.", ok: false };
+    }
     return { ok: true };
   });

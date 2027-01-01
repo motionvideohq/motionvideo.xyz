@@ -8,8 +8,9 @@ How MotionVideo sends email: which provider sends what, from which address, whic
 | --- | --- |
 | Provider | Resend, one team shared with shadcn-labs.com (Free plan) |
 | Resend domains | `shadcn-labs.com`, `motionvideo.xyz` (2 of the 3 the Free plan allows) |
-| Sender | Every app email goes out as `"Aniket @ MotionVideo" <hello@motionvideo.xyz>` (`EMAIL_FROM` in `apps/web/cloudflare.config.ts`) |
-| Code | One seam, `sendEmail()` in `apps/web/src/server/email.ts`; React Email templates in `apps/web/src/emails` (`_layout.tsx`, `sign-in.tsx`, `welcome.tsx`, `pro-launch.tsx`) |
+| Contact form | Sent over Gmail SMTP from and to our Gmail account, visitor in Reply-To: `sendToInbox()` in `apps/web/src/server/email.ts` (`GMAIL_USER`, `GMAIL_APP_PASSWORD`) |
+| Sender | Every other app email goes out as `"Aniket @ MotionVideo" <hello@motionvideo.xyz>` (`EMAIL_FROM` in `apps/web/cloudflare.config.ts`) |
+| Code | One seam for email to users, `sendEmail()` in `apps/web/src/server/email.ts`; React Email templates in `apps/web/src/emails` (`_layout.tsx`, `sign-in.tsx`, `welcome.tsx`, `pro-launch.tsx`) |
 | Inbound | `hello@motionvideo.xyz` (Cloudflare Email Routing to the personal inbox) |
 | Contacts | Every account synced into the Resend segment "MotionVideo users" by `pnpm resend:setup` (2026-11-12). Disclosed under "Product emails" on the privacy page; every marketing email carries the unsubscribe link |
 | Settings toggle | "MotionVideo updates" on `/dashboard/settings` is a stub: `useEmailUpdates` keeps it in `localStorage` only |

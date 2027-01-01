@@ -36,6 +36,8 @@ const RUN_WORKER_FIRST = [
 const secretBindings = {
   BETTER_AUTH_SECRET: bindings.secret(),
   RESEND_API_KEY: bindings.secret(),
+  GMAIL_USER: bindings.secret(),
+  GMAIL_APP_PASSWORD: bindings.secret(),
   DODO_PAYMENTS_API_KEY: bindings.secret(),
   DODO_PAYMENTS_WEBHOOK_KEY: bindings.secret(),
   POSTHOG_PERSONAL_API_KEY: bindings.secret(),
