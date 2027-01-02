@@ -159,7 +159,8 @@ const users = () => {
     ],
     { encoding: "utf-8" }
   );
-  return JSON.parse(out);
+  const [{ results }] = JSON.parse(out);
+  return results;
 };
 
 const syncContacts = async () => {
