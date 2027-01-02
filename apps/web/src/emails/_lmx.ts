@@ -10,6 +10,11 @@ import { SITE_ORIGIN } from "../constants/url.ts";
 const INK = "#111111";
 const MUTED = "#6b6b6b";
 
+// Loops only shows images it hosts. This is logo.png, uploaded through its
+// uploads API; to change it, upload the new file and put its URL here.
+const LOGO_URL =
+  "https://images.vialoops.com/cmy1au17h08o60kx24hgas6qf/cmyehbswvily50kwx3hxl7ty6.png";
+
 export interface EmailTemplate {
   /** Name in Loops; the setup script finds the email by it. */
   name: string;
@@ -29,42 +34,68 @@ const escape = (value: string) =>
     .replaceAll('"', "&quot;");
 
 // `content` below is LMX: plain text there must already be escaped.
-export const paragraph = (content: string) =>
-  `<Paragraph paddingBottom="16">${content}</Paragraph>`;
+export const paragraph = (content: string, { spaceAfter = 16 } = {}) =>
+  `<Paragraph paddingBottom="${spaceAfter}">${content}</Paragraph>`;
 
-export const link = (href: string, content: string) =>
-  `<Link href="${escape(href)}">${content}</Link>`;
+export const link = (href: string, label: string, color = INK) =>
+  `<Underline textColor="${color}"><Link href="${escape(href)}">${label}</Link></Underline>`;
+
+export const siteLink = (route: keyof typeof ROUTES, label: string) =>
+  link(`${SITE_ORIGIN}${ROUTES[route]}`, label);
 
 export const list = (items: readonly string[]) =>
-  `<UnorderedList>${items.map((item) => `<ListItem paddingBottom="8">${item}</ListItem>`).join("")}</UnorderedList>`;
+  `<UnorderedList>${items.map((item, index) => `<ListItem paddingLeft="-12" paddingBottom="${index === items.length - 1 ? 16 : 8}">${item}</ListItem>`).join("")}</UnorderedList>`;
 
 /** The email's one call to action, as a dark button. */
 export const button = (href: string, label: string) =>
   `<Button href="${escape(href)}" paddingTop="16" paddingBottom="32">${escape(label)}</Button>`;
 
-/** A one-time sign-in code, shown large and easy to copy. */
-export const codeBox = (variable: string) =>
-  `<H2 align="center" blockColor="#f5f5f5" blockBorderRadius="16" paddingTop="20" paddingBottom="20">${variable}</H2>`;
+/**
+ * The six digits of a sign-in code, large and spaced. Loops ignores letter
+ * spacing on headings, so each digit is its own `<Code>`, which has side
+ * padding; copying still gives the digits without gaps.
+ */
+export const CODE_BOX = `<H2 align="center" fontSize="36" lineHeight="100" blockColor="#f5f5f5" blockBorderRadius="16" paddingTop="14" paddingBottom="14">${[1, 2, 3, 4, 5, 6].map((digit) => `<Code textColor="${INK}"><Strong>{data.digit${digit}}</Strong></Code>`).join("")}</H2>`;
 
-/** Wordmark, heading, copy, and a last line on why the email was sent. */
+// Empty, and as low as Loops allows: on phones it sits above and below the text.
+const SIDE = `<ColumnItem><Paragraph fontSize="12" lineHeight="100"></Paragraph></ColumnItem>`;
+
+// The narrow side columns center the text at about 460px. They stack away on
+// phones, where padding of that size would squeeze the text.
+const column = (blocks: readonly string[]) =>
+  `<Columns widths="10,80,10" gap="12" stackOnMobile="true">
+${SIDE}
+<ColumnItem>
+${blocks.join("\n")}
+</ColumnItem>
+${SIDE}
+</Columns>`;
+
+/** Logo, heading, copy, and a last line on why the email was sent. */
 export const layout = ({
   heading,
   reason,
   blocks,
+  dividerSpace = 24,
+  unsubscribe = false,
 }: {
   heading: string;
   /** Why the recipient got this email; the domain link is appended. */
   reason: string;
   blocks: readonly string[];
+  /** Space above the divider, on top of what the last block leaves. */
+  dividerSpace?: number;
+  /** Adds an unsubscribe link, which only works in campaigns. */
+  unsubscribe?: boolean;
 }) =>
   [
-    `<Style backgroundColor="#ffffff" bodyColor="#ffffff" bodyXPadding="24" bodyYPadding="48" borderWidth="0" textBaseColor="${MUTED}" textBaseFontSize="17" textBaseLineHeight="160" textLinkColor="${INK}" heading1Color="${INK}" heading1FontSize="30" heading1LineHeight="120" heading2Color="${INK}" heading2FontSize="36" heading2LetterSpacing="10" heading3Color="${INK}" heading3FontSize="20" buttonBodyColor="${INK}" buttonTextColor="#ffffff" buttonTextFontSize="16" buttonTextFormat="1" buttonBodyXPadding="24" buttonBodyYPadding="14" buttonBorderRadius="8" dividerColor="#e5e5e5" dividerBorderWidth="1" />`,
-    `<Paragraph fontSize="20" paddingBottom="40">${link(SITE_ORIGIN, `<Strong>${SITE.NAME}</Strong>`)}</Paragraph>`,
-    `<H1 paddingBottom="16">${heading}</H1>`,
-    ...blocks,
-    `<Divider paddingTop="40" paddingBottom="24" />`,
-    `<Paragraph fontSize="13">${reason} ${link(SITE_ORIGIN, new URL(SITE_ORIGIN).host)}.</Paragraph>`,
+    // No font family and "sans-serif": the reader's system font.
+    `<Style bodyFontFamily="" bodyFontCategory="sans-serif" backgroundColor="#ffffff" bodyColor="#ffffff" bodyXPadding="12" bodyYPadding="48" borderWidth="0" textBaseColor="${MUTED}" textBaseFontSize="17" textBaseLineHeight="160" textLinkColor="${INK}" heading1Color="${INK}" heading1FontSize="30" heading1LineHeight="120" heading2Color="${INK}" heading3Color="${INK}" heading3FontSize="20" heading3LineHeight="120" buttonBodyColor="${INK}" buttonTextColor="#ffffff" buttonTextFontSize="16" buttonTextFormat="1" buttonBodyXPadding="24" buttonBodyYPadding="15.5" buttonBorderRadius="8" dividerColor="#eaeaea" dividerBorderWidth="1" />`,
+    column([
+      `<Image src="${LOGO_URL}" alt="${SITE.NAME}" href="${SITE_ORIGIN}" width="160" paddingTop="0" paddingBottom="40" />`,
+      `<H1 paddingTop="0" paddingBottom="16"><Strong>${heading}</Strong></H1>`,
+      ...blocks,
+      `<Divider paddingTop="${dividerSpace}" paddingBottom="24" />`,
+      `<Paragraph fontSize="13">${reason} ${link(SITE_ORIGIN, new URL(SITE_ORIGIN).host, MUTED)}.${unsubscribe ? ` ${link("{system.unsubscribe_link}", "Unsubscribe", MUTED)}` : ""}</Paragraph>`,
+    ]),
   ].join("\n");
-
-export const siteLink = (route: keyof typeof ROUTES, label: string) =>
-  link(`${SITE_ORIGIN}${ROUTES[route]}`, label);

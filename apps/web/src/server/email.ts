@@ -10,9 +10,12 @@ const MAX_LINES = 100;
 /** Data variables per email; the emails are in src/emails/transactional.ts. */
 interface TemplateVariables {
   notice: { lines: { text: string }[]; replyTo: string; subject: string };
-  signIn: { code: string };
-  welcome: { code: string; greeting: string; thanks: string };
+  signIn: CodeVariables;
+  welcome: CodeVariables & { greeting: string; thanks: string };
 }
+
+/** `code` is for the subject; `digit1` to `digit6` are the code box. */
+type CodeVariables = Record<"code" | `digit${number}`, string>;
 
 // Written by `pnpm loops:setup`.
 const TEMPLATE_IDS: Record<keyof TemplateVariables, string> = {
@@ -42,6 +45,13 @@ export const escapeHtml = (text: string) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
+export const codeVariables = (code: string): CodeVariables => ({
+  code,
+  ...Object.fromEntries(
+    Array.from(code, (digit, index) => [`digit${index + 1}`, digit])
+  ),
+});
+
 /** Sends one of the emails set up in Loops. */
 export const sendTemplate = async <T extends keyof TemplateVariables>(
   template: T,
@@ -69,16 +79,14 @@ export const sendTemplate = async <T extends keyof TemplateVariables>(
 };
 
 // Loops collapses line breaks inside a variable, so each line is its own
-// paragraph. Lines past the array limit are joined into the last one.
+// paragraph, and a blank one needs a space to keep its height. Lines past the
+// array limit are joined into the last one.
 const toLines = (text: string) => {
-  const lines = text
-    .split("\n")
-    .map((line) => line.trim())
-    .filter(Boolean);
+  const lines = text.split("\n").map((line) => line.trim());
   const kept = lines.slice(0, MAX_LINES - 1);
   const rest = lines.slice(MAX_LINES - 1).join(" ");
   return (rest ? [...kept, rest] : kept).map((line) => ({
-    text: escapeHtml(line),
+    text: escapeHtml(line) || "&nbsp;",
   }));
 };
 
