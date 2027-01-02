@@ -88,6 +88,14 @@ This targets preview only. If the preview already hit a database error during Be
 
 `pnpm deploy` and the remote database commands touch production Cloudflare resources. Maintainers run them; contributors should not need them. GitHub Actions only runs checks; it does not deploy.
 
+Merging to `main` deploys through Cloudflare Workers Builds. Its production deploy command (set in the Cloudflare dashboard) applies pending D1 migrations first, and a failed migration stops the deploy:
+
+```bash
+pnpm run db:migrate:remote && npx cf deploy --prebuilt --mode production
+```
+
+The live version keeps serving while the migration runs, and stays up if the deploy then fails. Write migrations it can run against: add columns and tables first, and drop or rename them in a later pull request once nothing uses them. D1 ignores `PRAGMA foreign_keys=OFF`, so review generated table rebuilds: dropping a parent table deletes the rows that cascade from it.
+
 ### Email templates
 
 React Email components live in `apps/web/src/emails`. Preview them with:
