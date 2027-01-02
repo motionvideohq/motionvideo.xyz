@@ -28,11 +28,11 @@ CREATE TABLE `__new_sponsorship` (
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL,
 	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE set null,
-	CONSTRAINT "sponsorship_billing_check" CHECK("__new_sponsorship"."billing" in ('monthly', 'once')),
-	CONSTRAINT "sponsorship_tier_check" CHECK("__new_sponsorship"."tier" in ('diamond', 'gold', 'silver')),
-	CONSTRAINT "sponsorship_status_check" CHECK("__new_sponsorship"."status" in ('unpaid', 'pending', 'active', 'on_hold', 'paused', 'cancelled', 'failed', 'expired', 'past_due')),
-	CONSTRAINT "sponsorship_category_kind_check" CHECK("__new_sponsorship"."category_kind" in ('video', 'tool', 'studio', 'skill', 'extra')),
-	CONSTRAINT "sponsorship_review_check" CHECK("__new_sponsorship"."review" in ('draft', 'pending', 'approved', 'rejected'))
+	CONSTRAINT "sponsorship_billing_check" CHECK("billing" in ('monthly', 'once')),
+	CONSTRAINT "sponsorship_tier_check" CHECK("tier" in ('diamond', 'gold', 'silver')),
+	CONSTRAINT "sponsorship_status_check" CHECK("status" in ('unpaid', 'pending', 'active', 'on_hold', 'paused', 'cancelled', 'failed', 'expired', 'past_due')),
+	CONSTRAINT "sponsorship_category_kind_check" CHECK("category_kind" in ('video', 'tool', 'studio', 'skill', 'extra')),
+	CONSTRAINT "sponsorship_review_check" CHECK("review" in ('draft', 'pending', 'approved', 'rejected'))
 );
 --> statement-breakpoint
 INSERT INTO `__new_sponsorship`("id", "user_id", "billing", "subscription_id", "payment_id", "customer_id", "email", "tier", "status", "cancel_at_period_end", "next_billing_at", "ends_at", "name", "url", "tagline", "logo", "cover", "dark_invert", "category_kind", "category", "review", "review_note", "created_at", "updated_at") SELECT "id", "user_id", "billing", "subscription_id", "payment_id", "customer_id", "email", "tier", "status", "cancel_at_period_end", "next_billing_at", "ends_at", "name", "url", "tagline", "logo", "cover", "dark_invert", "category_kind", "category", "review", "review_note", "created_at", "updated_at" FROM `sponsorship`;--> statement-breakpoint
@@ -67,9 +67,9 @@ CREATE TABLE `__new_plan_subscription` (
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL,
 	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE set null,
-	CONSTRAINT "plan_subscription_plan_check" CHECK("__new_plan_subscription"."plan" in ('pro', 'business')),
-	CONSTRAINT "plan_subscription_billing_check" CHECK("__new_plan_subscription"."billing" in ('monthly', 'annual', 'lifetime')),
-	CONSTRAINT "plan_subscription_status_check" CHECK("__new_plan_subscription"."status" in ('pending', 'active', 'on_hold', 'paused', 'cancelled', 'failed', 'expired', 'past_due', 'paid', 'refunded'))
+	CONSTRAINT "plan_subscription_plan_check" CHECK("plan" in ('pro', 'business')),
+	CONSTRAINT "plan_subscription_billing_check" CHECK("billing" in ('monthly', 'annual', 'lifetime')),
+	CONSTRAINT "plan_subscription_status_check" CHECK("status" in ('pending', 'active', 'on_hold', 'paused', 'cancelled', 'failed', 'expired', 'past_due', 'paid', 'refunded'))
 );
 --> statement-breakpoint
 INSERT INTO `__new_plan_subscription`("id", "user_id", "email", "plan", "billing", "status", "subscription_id", "payment_id", "customer_id", "period_end", "cancel_at_period_end", "created_at", "updated_at") SELECT "id", "user_id", "email", "plan", "billing", "status", "subscription_id", "payment_id", "customer_id", "period_end", "cancel_at_period_end", "created_at", "updated_at" FROM `plan_subscription`;--> statement-breakpoint
@@ -112,8 +112,8 @@ CREATE TABLE `__new_community_submission` (
 	`status` text DEFAULT 'pending' NOT NULL,
 	`featured_item_id` text,
 	`reviewed_at` integer,
-	CONSTRAINT "community_submission_kind_check" CHECK("__new_community_submission"."kind" in ('video', 'tool', 'studio', 'skill', 'extra')),
-	CONSTRAINT "community_submission_status_check" CHECK("__new_community_submission"."status" in ('pending', 'featured', 'declined'))
+	CONSTRAINT "community_submission_kind_check" CHECK("kind" in ('video', 'tool', 'studio', 'skill', 'extra')),
+	CONSTRAINT "community_submission_status_check" CHECK("status" in ('pending', 'featured', 'declined'))
 );
 --> statement-breakpoint
 INSERT INTO `__new_community_submission`("id", "kind", "category", "name", "email", "title", "url", "description", "prompt", "attribution_consent_at", "created_at", "status", "featured_item_id", "reviewed_at") SELECT "id", "kind", "category", "name", "email", "title", "url", "description", "prompt", "attribution_consent_at", "created_at", "status", "featured_item_id", "reviewed_at" FROM `community_submission`;--> statement-breakpoint
@@ -131,7 +131,7 @@ CREATE TABLE `__new_feedback` (
 	`created_at` integer NOT NULL,
 	`resolved_at` integer,
 	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE set null,
-	CONSTRAINT "feedback_mood_check" CHECK("__new_feedback"."mood" in ('love', 'okay', 'bad'))
+	CONSTRAINT "feedback_mood_check" CHECK("mood" in ('love', 'okay', 'bad'))
 );
 --> statement-breakpoint
 INSERT INTO `__new_feedback`("id", "mood", "message", "page", "email", "user_id", "created_at", "resolved_at") SELECT "id", "mood", "message", "page", lower("email"), "user_id", "created_at", "resolved_at" FROM `feedback`;--> statement-breakpoint
@@ -146,7 +146,7 @@ CREATE TABLE `__new_bookmarks` (
 	`created_at` integer NOT NULL,
 	PRIMARY KEY(`user_id`, `kind`, `item_id`),
 	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade,
-	CONSTRAINT "bookmarks_kind_check" CHECK("__new_bookmarks"."kind" in ('video', 'tool', 'studio', 'skill', 'extra'))
+	CONSTRAINT "bookmarks_kind_check" CHECK("kind" in ('video', 'tool', 'studio', 'skill', 'extra'))
 );
 --> statement-breakpoint
 INSERT INTO `__new_bookmarks`("user_id", "kind", "item_id", "created_at") SELECT "user_id", "kind", "item_id", "created_at" FROM `bookmarks`;--> statement-breakpoint
@@ -174,9 +174,9 @@ CREATE TABLE `__new_job_post` (
 	`created_at` integer NOT NULL,
 	`updated_at` integer NOT NULL,
 	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade,
-	CONSTRAINT "job_post_plan_check" CHECK("__new_job_post"."plan" in ('standard', 'featured')),
-	CONSTRAINT "job_post_status_check" CHECK("__new_job_post"."status" in ('draft', 'pending', 'approved', 'rejected', 'refunded')),
-	CONSTRAINT "job_post_type_check" CHECK("__new_job_post"."type" in ('full-time', 'part-time', 'contract', 'freelance'))
+	CONSTRAINT "job_post_plan_check" CHECK("plan" in ('standard', 'featured')),
+	CONSTRAINT "job_post_status_check" CHECK("status" in ('draft', 'pending', 'approved', 'rejected', 'refunded')),
+	CONSTRAINT "job_post_type_check" CHECK("type" in ('full-time', 'part-time', 'contract', 'freelance'))
 );
 --> statement-breakpoint
 INSERT INTO `__new_job_post`("id", "user_id", "plan", "status", "title", "company", "location", "remote", "type", "salary", "description", "apply_url", "logo", "payment_id", "paid_at", "published_at", "expires_at", "review_note", "created_at", "updated_at") SELECT "id", "user_id", "plan", "status", "title", "company", "location", "remote", "type", "salary", "description", "apply_url", "logo", "payment_id", "paid_at", "published_at", "expires_at", "review_note", "created_at", "updated_at" FROM `job_post`;--> statement-breakpoint
