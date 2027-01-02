@@ -6,6 +6,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 
+import { enumCheck } from "./enum-check";
 import { user } from "./schema";
 
 // One row per sponsorship. The sponsor fills in the creative first (an
@@ -56,6 +57,11 @@ export const sponsorships = sqliteTable(
     nextBillingAt: integer("next_billing_at", { mode: "timestamp_ms" }),
     // One-off runs: 30 days from first approval; null until then.
     endsAt: integer("ends_at", { mode: "timestamp_ms" }),
+    // Unpaid drafts in checkout: the tier's seat is held until then.
+    heldUntil: integer("held_until", { mode: "timestamp_ms" }),
+    // When the read from Dodo behind the subscription state started; an older
+    // read never overwrites a newer one.
+    syncedAt: integer("synced_at", { mode: "timestamp_ms" }),
     // Creative, set by the sponsor.
     name: text("name"),
     url: text("url"),
@@ -86,5 +92,11 @@ export const sponsorships = sqliteTable(
     index("sponsorship_email_idx").on(table.email),
     uniqueIndex("sponsorship_subscription_idx").on(table.subscriptionId),
     uniqueIndex("sponsorship_payment_idx").on(table.paymentId),
+    index("sponsorship_live_idx").on(table.status, table.review),
+    enumCheck("sponsorship_billing_check", table.billing),
+    enumCheck("sponsorship_tier_check", table.tier),
+    enumCheck("sponsorship_status_check", table.status),
+    enumCheck("sponsorship_category_kind_check", table.categoryKind),
+    enumCheck("sponsorship_review_check", table.review),
   ]
 );

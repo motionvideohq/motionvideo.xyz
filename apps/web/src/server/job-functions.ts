@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
-import { and, count, desc, eq, gt, inArray, ne, sql } from "drizzle-orm";
+import { and, desc, eq, gt, inArray, ne, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { z } from "zod";
 
@@ -19,6 +19,7 @@ import { syncJobPayment } from "./jobs";
 
 const DAY = 24 * 60 * 60 * 1000;
 const MAX_DRAFTS = 10;
+const ADMIN_LIST_LIMIT = 200;
 const idSchema = z.string().min(1).max(100);
 
 const listingColumns = {
@@ -147,30 +148,40 @@ export const saveJobPost = createServerFn({ method: "POST" })
       updatedAt: now,
     };
     if (!data.id) {
-      // Unpaid drafts cost nothing to make; cap them per account.
-      const [drafts] = await db
-        .select({ total: count() })
-        .from(jobPosts)
-        .where(
-          and(
-            eq(jobPosts.userId, session.user.id),
-            eq(jobPosts.status, "draft")
-          )
-        );
-      if ((drafts?.total ?? 0) >= MAX_DRAFTS) {
-        throw new Error("Too many unpaid drafts; pay for or edit one first");
-      }
+      // Unpaid drafts cost nothing to make; cap them per account. The batch
+      // is one transaction: the draft is counted after it is added, so
+      // parallel saves can't exceed the cap.
       const id = crypto.randomUUID();
-      await db
-        .insert(jobPosts)
-        .values({
+      const [, removed] = await db.batch([
+        db.insert(jobPosts).values({
           ...fields,
           id,
           userId: session.user.id,
           plan: data.plan,
           createdAt: now,
-        })
-        .run();
+        }),
+        db
+          .delete(jobPosts)
+          .where(
+            and(
+              eq(jobPosts.id, id),
+              gt(
+                db.$count(
+                  jobPosts,
+                  and(
+                    eq(jobPosts.userId, session.user.id),
+                    eq(jobPosts.status, "draft")
+                  )
+                ),
+                MAX_DRAFTS
+              )
+            )
+          )
+          .returning({ id: jobPosts.id }),
+      ]);
+      if (removed.length > 0) {
+        throw new Error("Too many unpaid drafts; pay for or edit one first");
+      }
       return { id, status: "draft" };
     }
     const [row] = await db
@@ -193,7 +204,22 @@ export const saveJobPost = createServerFn({ method: "POST" })
     if (row.status === "draft") {
       update.plan = data.plan;
     }
-    await db.update(jobPosts).set(update).where(eq(jobPosts.id, data.id)).run();
+    // Only if it is still in the state read above: a payment landing in
+    // between must not be turned back into an unpaid draft.
+    const saved = await db
+      .update(jobPosts)
+      .set(update)
+      .where(
+        and(
+          eq(jobPosts.id, data.id),
+          eq(jobPosts.userId, session.user.id),
+          eq(jobPosts.status, row.status)
+        )
+      )
+      .returning({ id: jobPosts.id });
+    if (saved.length === 0) {
+      throw new Error("This post can't be edited");
+    }
     return { id: data.id, status };
   });
 
@@ -230,7 +256,7 @@ export interface AdminJobPost extends OwnerJobPost {
   updatedAt: Date;
 }
 
-/** Every paid post for /admin/jobs, waiting for review first. */
+/** The latest paid posts for /admin/jobs, waiting for review first. */
 export const listJobPosts = createServerFn({ method: "GET" }).handler(
   async (): Promise<AdminJobPost[]> => {
     await requireAdmin();
@@ -246,18 +272,25 @@ export const listJobPosts = createServerFn({ method: "GET" }).handler(
       .where(ne(jobPosts.status, "draft"))
       .orderBy(
         sql`case when ${jobPosts.status} = 'pending' then 0 else 1 end`,
-        desc(jobPosts.updatedAt)
-      );
+        desc(jobPosts.updatedAt),
+        desc(jobPosts.id)
+      )
+      .limit(ADMIN_LIST_LIMIT);
   }
 );
 
-/** Approves (listing it for JOB_LISTING_DAYS) or rejects a paid post. */
+/**
+ * Approves (listing it for JOB_LISTING_DAYS) or rejects a paid post.
+ * `updatedAt` is the version the admin saw: a post edited or refunded since is
+ * refused.
+ */
 export const reviewJobPost = createServerFn({ method: "POST" })
   .validator(
     z
       .object({
         id: idSchema,
         action: z.enum(["approve", "reject"]),
+        updatedAt: z.date(),
         note: z.string().trim().max(1000).optional(),
       })
       // Employers need to know what to change.
@@ -291,7 +324,7 @@ export const reviewJobPost = createServerFn({ method: "POST" })
     const publishedAt = found.row.publishedAt ?? now;
     const expiresAt =
       found.row.expiresAt ?? new Date(now.getTime() + JOB_LISTING_DAYS * DAY);
-    await db
+    const reviewed = await db
       .update(jobPosts)
       .set(
         approved
@@ -304,8 +337,13 @@ export const reviewJobPost = createServerFn({ method: "POST" })
             }
           : { status: "rejected", reviewNote: note, updatedAt: now }
       )
-      .where(eq(jobPosts.id, data.id))
-      .run();
+      .where(
+        and(eq(jobPosts.id, data.id), eq(jobPosts.updatedAt, data.updatedAt))
+      )
+      .returning({ id: jobPosts.id });
+    if (reviewed.length === 0) {
+      throw new Error("This post changed. Reload and review it again.");
+    }
     const manage = `${env.BETTER_AUTH_URL}${ROUTES.DASHBOARD_JOBS_POST}`;
     const noteBlock = note ? `\n\nNote from the reviewer:\n${note}` : "";
     const role = `${found.row.title} at ${found.row.company}`;

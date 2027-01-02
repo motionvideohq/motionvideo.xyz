@@ -71,6 +71,13 @@
       "when": 1792779230035,
       "tag": "0009_oauth_provider",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798870884498,
+      "tag": "0010_billing_integrity",
+      "breakpoints": true
     }
   ]
 }

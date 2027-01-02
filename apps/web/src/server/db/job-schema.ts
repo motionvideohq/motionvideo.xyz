@@ -1,5 +1,6 @@
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
+import { enumCheck } from "./enum-check";
 import { user } from "./schema";
 
 // One row per job listing on /jobs. The employer fills it in first ("draft"),
@@ -43,5 +44,8 @@ export const jobPosts = sqliteTable(
   (table) => [
     index("job_post_user_idx").on(table.userId),
     index("job_post_live_idx").on(table.status, table.expiresAt),
+    enumCheck("job_post_plan_check", table.plan),
+    enumCheck("job_post_status_check", table.status),
+    enumCheck("job_post_type_check", table.type),
   ]
 );

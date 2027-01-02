@@ -67,6 +67,32 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+  migrations:
+    name: Migrations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Create local env file
+        run: cp apps/web/.env.example apps/web/.env
+
+      # Replays every migration, from empty, on the local D1 simulator.
+      - name: Apply to an empty database
+        run: pnpm --filter @motionvideo/web db:migrate:local
+
+      - name: Schema matches the migrations
+        run: |
+          pnpm --filter @motionvideo/web db:generate
+          changed=$(git status --porcelain apps/web/drizzle)
+          if [ -n "$changed" ]; then
+            echo "::error::The Drizzle schema changed without a migration. Run db:generate and commit it:"
+            echo "$changed"
+            exit 1
+          fi
+
   build:
     name: Build
     runs-on: ubuntu-latest

@@ -44,6 +44,7 @@ const SponsorshipReview = ({
         data: {
           id: sponsorship.id,
           action,
+          updatedAt: sponsorship.updatedAt,
           note: note.trim() || undefined,
         },
       });
