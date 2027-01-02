@@ -92,7 +92,7 @@ const subprocessorsContent = {
       pt: "Todo o mundo",
       ru: "По всему миру",
     }),
-    resendPurpose: t({
+    loopsPurpose: t({
       en: "Sending email, and the contact list for product emails",
       es: "Envío de correos electrónicos y lista de contactos para los correos sobre el producto",
       fr: "Envoi d’e-mails et liste de contacts pour les e-mails produit",
@@ -103,7 +103,7 @@ const subprocessorsContent = {
       pt: "Envio de emails e lista de contactos para emails sobre o produto",
       ru: "Отправка писем и список контактов для писем о продукте",
     }),
-    resendLocation: t({
+    loopsLocation: t({
       en: "United States",
       es: "Estados Unidos",
       fr: "États-Unis",

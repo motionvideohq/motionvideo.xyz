@@ -35,7 +35,7 @@ const RUN_WORKER_FIRST = [
 // local values in `.env`/`.dev.vars` for `cf dev`.
 const secretBindings = {
   BETTER_AUTH_SECRET: bindings.secret(),
-  RESEND_API_KEY: bindings.secret(),
+  LOOPS_API_KEY: bindings.secret(),
   DODO_PAYMENTS_API_KEY: bindings.secret(),
   DODO_PAYMENTS_WEBHOOK_KEY: bindings.secret(),
   POSTHOG_PERSONAL_API_KEY: bindings.secret(),
@@ -48,7 +48,10 @@ const secretBindings = {
 // values. `pnpm dodo:setup --live` writes the live Dodo IDs below.
 const productionVars = {
   BETTER_AUTH_URL: bindings.text("https://motionvideo.xyz"),
-  EMAIL_FROM: bindings.text('"Aniket @ MotionVideo" <hello@motionvideo.xyz>'),
+  // Emails in Loops. `pnpm loops:setup` writes these IDs, here and below.
+  LOOPS_SIGN_IN_ID: bindings.text(""),
+  LOOPS_WELCOME_ID: bindings.text(""),
+  LOOPS_NOTICE_ID: bindings.text(""),
   ADMIN_EMAILS: bindings.text("hello@motionvideo.xyz,pawaraniket508@gmail.com"),
   DODO_PAYMENTS_ENVIRONMENT: bindings.text("live_mode"),
   // Retired Skill Bundle: no longer sold; identifies its buyers.
@@ -77,7 +80,9 @@ const previewVars = {
   BETTER_AUTH_URL: bindings.text(
     "https://feat-motionvideo-v2-motionvideo.pawaraniket508.workers.dev"
   ),
-  EMAIL_FROM: bindings.text('"MotionVideo Preview" <hello@motionvideo.xyz>'),
+  LOOPS_SIGN_IN_ID: bindings.text(""),
+  LOOPS_WELCOME_ID: bindings.text(""),
+  LOOPS_NOTICE_ID: bindings.text(""),
   ADMIN_EMAILS: bindings.text("hello@motionvideo.xyz,pawaraniket508@gmail.com"),
   DODO_PAYMENTS_ENVIRONMENT: bindings.text("test_mode"),
   DODO_PRODUCT_SKILL: bindings.text("pdt_0NpNXXE9rdItzg65RmPaw"),

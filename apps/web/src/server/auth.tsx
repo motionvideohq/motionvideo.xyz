@@ -2,14 +2,11 @@ import { getRequest } from "@tanstack/react-start/server";
 import { env } from "cloudflare:workers";
 import { drizzle } from "drizzle-orm/d1";
 
-import { renderEmail } from "../emails/_render";
-import SignInEmail, { signInSubject } from "../emails/sign-in";
-import WelcomeEmail, { welcomeSubject } from "../emails/welcome";
 import { createAuth } from "./auth-config";
 import type { Auth } from "./auth-config";
 import * as schema from "./db/schema";
 import { purchaseStatus } from "./dodo";
-import { sendEmail } from "./email";
+import { sendTemplate } from "./email";
 
 const buildAuth = (): Auth =>
   createAuth(drizzle(env.DB, { schema }), {
@@ -30,20 +27,18 @@ const buildAuth = (): Auth =>
     sendSignInCode: async (email, code, { welcome }) => {
       const purchase = welcome ? await purchaseStatus(email) : null;
       if (purchase?.purchased) {
+        // Null when the buyer left the name blank at checkout.
         const firstName = purchase.name?.trim().split(/\s+/u)[0] || null;
-        const props = { firstName, code };
-        await sendEmail({
-          subject: welcomeSubject(props),
-          to: email,
-          ...(await renderEmail(<WelcomeEmail {...props} />)),
+        await sendTemplate("welcome", email, {
+          code,
+          greeting: firstName
+            ? `Welcome aboard, ${firstName}`
+            : "Welcome aboard",
+          thanks: firstName ? `${firstName}, thanks` : "Thanks",
         });
         return;
       }
-      await sendEmail({
-        subject: signInSubject(code),
-        to: email,
-        ...(await renderEmail(<SignInEmail code={code} />)),
-      });
+      await sendTemplate("signIn", email, { code });
     },
   });
 

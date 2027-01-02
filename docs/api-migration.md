@@ -25,7 +25,7 @@ One Worker, `motionvideo` (`apps/web/cloudflare.config.ts`), on `motionvideo.xyz
 | Durable Object | `Presence` (live visitors, one instance named `site`) |
 | Bindings | `DB` (D1), `UPLOADS` (R2), `PRESENCE` (DO), `CONTACT_LIMITER`, `UPLOAD_LIMITER` (rate limits), `ASSETS`; preview env mirrors them |
 | Data | Drizzle schemas in `src/server/db/*`, migrations in `apps/web/drizzle`, applied with `cf d1 migrations apply --dir drizzle` |
-| Email | React Email templates in `src/emails`, sent through Resend from `src/server/email.ts` |
+| Email | Templates in `src/emails`, sent through Loops from `src/server/email.ts` |
 
 Server functions by file:
 
@@ -57,7 +57,7 @@ flowchart LR
 
 1. **The browser only ever talks to `motionvideo.xyz`.** `apps/web` stays the front door and forwards `/api/*`, upload reads, and `/api/presence` to the API through a service binding. Auth cookies stay first-party on one origin, `BETTER_AUTH_URL` doesn't change, and no CORS is needed. The forward costs one in-process call.
 2. **Machines go straight to `api.motionvideo.xyz`.** MCP, Dodo webhooks, and catalog consumers hit the API Worker directly (custom domain on `apps/api`) and never boot the SSR bundle. `motionvideo.xyz/api/catalog` keeps working through the forward, so existing consumers don't break.
-3. **The API owns every stateful binding.** `DB`, `UPLOADS`, `PRESENCE`, both rate limiters, all secrets (Better Auth, Dodo, Resend, Turnstile, Google). When the migration is done, `apps/web` has only `ASSETS`, an `API` service binding, and public vars.
+3. **The API owns every stateful binding.** `DB`, `UPLOADS`, `PRESENCE`, both rate limiters, all secrets (Better Auth, Dodo, Loops, Turnstile, Google). When the migration is done, `apps/web` has only `ASSETS`, an `API` service binding, and public vars.
 4. **The contract is Hono RPC.** `apps/api` exports `type AppType`; `apps/web` builds a typed client with `hc<AppType>()` whose `fetch` is the service binding. External clients use the same routes over HTTPS. Input validation uses the zod schemas we already have, via `@hono/zod-validator`.
 5. **One Cloudflare config per Worker.** `apps/web/cloudflare.config.ts` and `apps/api/cloudflare.config.ts`. Root scripts orchestrate both; there is no root config (one config describes one Worker, and paths resolve relative to it).
 

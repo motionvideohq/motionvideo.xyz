@@ -20,7 +20,7 @@ const Subprocessors = () => {
   const providers = [
     ["Cloudflare", copy.cloudflarePurpose, copy.cloudflareLocation],
     ["Dodo Payments", copy.dodoPurpose, copy.dodoLocation],
-    ["Resend", copy.resendPurpose, copy.resendLocation],
+    ["Loops", copy.loopsPurpose, copy.loopsLocation],
     ["PostHog", copy.posthogPurpose, copy.posthogLocation],
     ["GitHub", copy.githubPurpose, copy.githubLocation],
   ] as const;

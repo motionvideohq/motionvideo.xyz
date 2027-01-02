@@ -29,7 +29,7 @@ export const SITE = {
   LEGAL: {
     JURISDICTION: USER.address.country,
     OPERATOR: NAME,
-    UPDATED_AT: "2026-11-12",
+    UPDATED_AT: "2027-01-02",
   },
   NAME: "MotionVideo",
   TAGLINE: "Motion design, written in code.",
