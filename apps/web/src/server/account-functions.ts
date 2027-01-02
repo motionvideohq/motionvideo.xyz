@@ -87,10 +87,7 @@ export const deleteMyAccount = createServerFn({ method: "POST" }).handler(
       await deleteContact(email);
     } catch (error) {
       // The account is gone; the Contact can be removed from the dashboard.
-      console.error(
-        `Removing Resend contact for deleted account failed`,
-        error
-      );
+      console.error(`Removing Loops contact for deleted account failed`, error);
     }
     return { ok: true };
   }

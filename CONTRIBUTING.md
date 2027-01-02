@@ -26,7 +26,7 @@ The site runs at [http://localhost:3000](http://localhost:3000). `pnpm install` 
 
 Most integrations are optional in development:
 
-- An empty `RESEND_API_KEY` prints emails to the dev server console.
+- An empty `LOOPS_API_KEY` prints emails to the dev server console.
 - Empty payment, Turnstile, Google, and PostHog keys disable those features.
 - `apps/web/cloudflare.config.ts` holds the non-secret production defaults; `.env` overrides them locally.
 
@@ -76,27 +76,26 @@ This targets preview only. If the preview already hit a database error during Be
 
 ### Commands
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Start the site on port 3000 |
-| `pnpm build` | Production build of the site |
-| `pnpm typecheck` | `cf workers types` + `tsc --noEmit` |
-| `pnpm check` | Lint and format check (Ultracite) |
-| `pnpm fix` | Auto-fix lint and format issues |
-| `pnpm --filter @motionvideo/web email:dev` | Preview React Email templates on port 3001 |
-| `pnpm deploy` | Build, migrate the remote D1 database, and deploy with cf |
+| Command          | What it does                                              |
+| ---------------- | --------------------------------------------------------- |
+| `pnpm dev`       | Start the site on port 3000                               |
+| `pnpm build`     | Production build of the site                              |
+| `pnpm typecheck` | `cf workers types` + `tsc --noEmit`                       |
+| `pnpm check`     | Lint and format check (Ultracite)                         |
+| `pnpm fix`       | Auto-fix lint and format issues                           |
+| `pnpm deploy`    | Build, migrate the remote D1 database, and deploy with cf |
 
 `pnpm deploy` and the remote database commands touch production Cloudflare resources. Maintainers run them; contributors should not need them. GitHub Actions only runs checks; it does not deploy.
 
 ### Email templates
 
-React Email components live in `apps/web/src/emails`. Preview them with:
+Emails live in `apps/web/src/emails`, written in [LMX](https://loops.so/docs/creating-emails/lmx), Loops' markup. Maintainers upload them to Loops, where they can be previewed:
 
 ```bash
-pnpm --filter @motionvideo/web email:dev
+pnpm --filter @motionvideo/web loops:setup
 ```
 
-The preview server runs on port 3001.
+This publishes the emails the app sends and writes their IDs to `apps/web/cloudflare.config.ts`; commit that change. See [`docs/email.md`](./docs/email.md) for contacts and campaigns.
 
 ### Changelog entries
 

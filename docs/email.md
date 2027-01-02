@@ -1,67 +1,43 @@
 # Email at MotionVideo
 
-How MotionVideo sends email: which provider sends what, from which address, which emails are transactional and which are marketing, the automated sequences, and the rollout. Decisions made so far are marked **Decided**; open ones are listed at the end.
+How MotionVideo sends email: what sends it, from which address, which emails are transactional and which are marketing, the automated sequences, and the rollout. Decisions made so far are marked **Decided**; open ones are listed at the end.
 
 ## Where we are
 
+**Decided:** Loops sends everything, transactional and marketing. MotionVideo is in Loops' open-source program.
+
 | Piece | Today |
 | --- | --- |
-| Provider | Resend, one team shared with shadcn-labs.com (Free plan) |
-| Resend domains | `shadcn-labs.com`, `motionvideo.xyz` (2 of the 3 the Free plan allows) |
-| Sender | Every app email goes out as `"Aniket @ MotionVideo" <hello@motionvideo.xyz>` (`EMAIL_FROM` in `apps/web/cloudflare.config.ts`) |
-| Code | One seam, `sendEmail()` in `apps/web/src/server/email.ts`; React Email templates in `apps/web/src/emails` (`_layout.tsx`, `sign-in.tsx`, `welcome.tsx`, `pro-launch.tsx`) |
+| Provider | Loops, in a team of its own |
+| Sender | `Aniket @ MotionVideo`, `hello@` the sending domain set in Loops. Replies go to `hello@motionvideo.xyz` |
+| Code | `sendTemplate()` and `sendEmail()` in `apps/web/src/server/email.ts`; the emails, in LMX, in `apps/web/src/emails` |
 | Inbound | `hello@motionvideo.xyz` (Cloudflare Email Routing to the personal inbox) |
-| Contacts | Every account synced into the Resend segment "MotionVideo users" by `pnpm resend:setup` (2026-11-12). Disclosed under "Product emails" on the privacy page; every marketing email carries the unsubscribe link |
+| Contacts | Accounts are added to the Loops audience by `pnpm loops:setup --contacts`; rerun it to add new ones. Disclosed under "Product emails" on the privacy page |
 | Settings toggle | "MotionVideo updates" on `/dashboard/settings` is a stub: `useEmailUpdates` keeps it in `localStorage` only |
 | Scheduled work | Daily Cron Trigger (`0 3 * * *`, `apps/web/cloudflare.config.ts`) runs `scheduled()` in `src/server.ts`, which deletes expired sessions and sign-in codes (`src/server/cleanup.ts`) |
-| Pro launch | `pnpm resend:setup` (`apps/web/scripts/setup-resend.mjs`) syncs accounts into the Resend segment "MotionVideo users", uploads `pro-launch.tsx` as the template "MotionVideo Pro launch", and creates a draft Broadcast (not sent). Run 2026-11-12; rerun to add new accounts |
-| Account deletion | Self-serve from Settings (`src/server/account-functions.ts`); also deletes the Resend Contact |
+| Account deletion | Self-serve from Settings (`src/server/account-functions.ts`); also deletes the Loops contact |
 
-## The split
+## Setting up Loops
 
-**Decided:** Cloudflare Email Service sends transactional email; Resend sends marketing. Cloudflare can't take everything: its FAQ states Email Service is for transactional email only, no marketing.
+1. In Loops, add the sending domain (Settings → Domain) and its DNS records in Cloudflare, with the CNAME records set to DNS only. Done for `motionvideo.xyz` on 2027-01-02.
+2. Add the company address (used in the campaign footer; still Loops' default), create an API key, and put it in `apps/web/.env` as `LOOPS_API_KEY`.
+3. Run `pnpm --filter @motionvideo/web loops:setup`. It publishes the three emails the app sends and writes their IDs to `cloudflare.config.ts`. Commit the change.
+4. Set `LOOPS_API_KEY` on the Worker, for production and previews.
+5. Deploy, then test a sign-in code and the contact form.
+6. Run `pnpm --filter @motionvideo/web loops:setup --contacts` once the updated privacy page is live.
 
-|  | Cloudflare Email Service | Resend |
-| --- | --- | --- |
-| Sends | Everything a user triggers or needs to use their account (see [Transactional](#transactional-emails)) | Everything that is news, promotion, or nurture (see [Marketing](#marketing-emails)) |
-| Domain | `motionvideo.xyz` (zone already on Cloudflare) | `updates.motionvideo.xyz` only |
-| How the app sends | `send_email` Workers binding, no API key | Resend API (`RESEND_API_KEY`): Contacts, Events, Broadcasts |
-| Cost | Workers Paid (already on it): 3,000 emails/month included, then $0.35 per 1,000 | Free marketing plan: 1,000 Contacts (shared with shadcn-labs), 3 segments, 10,000 Automation runs/month |
-| What it lacks | Contacts, lists, unsubscribes, templates, campaigns, automations | Nothing needed here; the Free transactional cap (100/day) stops mattering once account email moves to Cloudflare |
-| Risk | Email Sending is in beta; new accounts start with a conservative daily quota that grows with good sending | Contact cap is shared with shadcn-labs |
+The repo is the source of the transactional emails: `loops:setup` overwrites edits made in the Loops editor. Change `src/emails/transactional.ts` and run it again.
 
-Why:
-
-- **Sign-in codes can never be blocked by marketing.** They leave Resend's 100/day Free cap, and a spam complaint on a promo only touches `updates.`.
-- **Domain slots.** Removing `motionvideo.xyz` from Resend leaves `shadcn-labs.com` + `updates.motionvideo.xyz`, one slot spare. Cloudflare allows 30 sending domains per zone.
-- **Small code change.** All app email already goes through `sendEmail()`; only its body changes.
-
-## Domains and senders
-
-Two sending domains, not one per email type. Reputation is built from volume and engagement; with ~400 contacts, splitting into four subdomains leaves each one cold. The subdomain protects reputation; the sender name and address carry the relationship. Both fit on one marketing subdomain.
-
-| Email | From | Domain / provider | Reply-to |
-| --- | --- | --- | --- |
-| Sign-in codes and account email | `MotionVideo <account@motionvideo.xyz>` | Apex, Cloudflare | `hello@motionvideo.xyz` |
-| Changelog | `MotionVideo <changelog@updates.motionvideo.xyz>` | `updates.`, Resend | `hello@motionvideo.xyz` |
-| Launches, promotions, newsletter, sequences | `Aniket from MotionVideo <aniket@updates.motionvideo.xyz>` | `updates.`, Resend | Aniket's real inbox (open question) |
-| Support and contact | `hello@motionvideo.xyz` | Inbound only (Cloudflare Email Routing) | — |
-
-Launches and offers come from Aniket, not from "updates": a person converts better than a brand for a pitch. The changelog comes from the brand because it is news.
-
-Domain settings:
-
-- Open and click tracking **off** on the apex (account email), **on** for `updates.` (marketing analytics).
-- DMARC on both. BIMI (logo next to the sender name) needs a paid Verified Mark Certificate; not worth it at this size.
+Loops has no endpoint for raw HTML or text. Every email is a published template with variables, so the plain-text emails share one template, "MotionVideo notice". Variables go into the body as raw HTML: escape anything a person typed (`escapeHtml()`).
 
 ## Transactional emails
 
-Sent through Cloudflare from `account@motionvideo.xyz`. No unsubscribe link (they are not marketing). Plain, branded `_layout.tsx`.
+No unsubscribe link (they are not marketing), and they reach people who unsubscribed from campaigns.
 
 | Email | Trigger | Code today |
 | --- | --- | --- |
-| Sign-in code | Email code requested | `src/emails/sign-in.tsx`, `src/server/auth.tsx` |
-| Purchase welcome + code | Code requested from `/welcome` after a paid order | `src/emails/welcome.tsx`, `src/server/auth.tsx` |
+| Sign-in code | Email code requested | `src/server/auth.tsx` |
+| Purchase welcome + code | Code requested from `/welcome` after a paid order | `src/server/auth.tsx` |
 | Business seat invite | Owner invites an email | `src/server/plan-functions.ts` (`inviteSeat`) |
 | Job post live / needs changes | Admin review | `src/server/job-functions.ts` (`reviewJobPost`) |
 | Sponsorship live / needs changes | Admin review | `src/server/sponsorship-functions.ts` (`reviewSponsorship`) |
@@ -72,34 +48,29 @@ Sent through Cloudflare from `account@motionvideo.xyz`. No unsubscribe link (the
 | **New:** Payment failed | Plan or sponsorship subscription goes `on_hold` | Day 0 and day 3, link to the billing portal (`/dashboard/billing`) |
 | **New:** Job post ending | Daily cron, 3 days before `job_post.expires_at` | Renew link |
 
-Plain-text-only notifications (seat invite, reviews, featured) move to React Email templates over time so they share the layout.
-
 ## Marketing emails
 
-Sent through Resend from `updates.motionvideo.xyz`. Always include `{{{RESEND_UNSUBSCRIBE_URL}}}`. Authored as React Email templates in `apps/web/src/emails`, uploaded to Resend into a **MotionVideo** template folder (folders are dashboard-only: drag templates in after upload), then edited visually in Resend.
+Sent as Loops campaigns or workflows, which add the footer with the unsubscribe link. `pnpm loops:setup --campaign=<key>` turns an email in `src/emails/campaigns.ts` into a draft campaign; review and send it from Loops.
 
-| Email | Sender | Audience | How it goes out |
-| --- | --- | --- | --- |
-| Changelog | `changelog@` | Topic _Product updates_ | Automatic (see [Changelog](#changelog-automation)) |
-| Pro launch | `aniket@` | Segment "MotionVideo free" | One-off Broadcast (`pro-launch.tsx`) |
-| Promotion (1–2 a month) | `aniket@` | Segment "MotionVideo free", topic _Tips & offers_ | 3-email sequence (see [Promotions](#promotions)) |
-| Newsletter | `aniket@` | Topic _Tips & offers_ | Broadcast, written in the Resend editor |
-| Lifecycle sequences | `aniket@` | Triggered per contact | Resend Automations (see [Sequences](#automated-sequences)) |
+| Email | Audience | How it goes out |
+| --- | --- | --- |
+| Changelog | Mailing list _Product updates_ | Automatic (see [Changelog](#changelog-automation)) |
+| Pro launch | Accounts without a plan | `--campaign=pro-launch` |
+| Black Friday (4 emails) | Accounts without a plan | `--campaign=black-friday-teaser`, `-launch`, `-reminder`, `-last-call` |
+| Promotion (1–2 a month) | Accounts without a plan, mailing list _Tips & offers_ | 3-email sequence (see [Promotions](#promotions)) |
+| Newsletter | Mailing list _Tips & offers_ | Campaign, written in the Loops editor |
+| Lifecycle sequences | Triggered per contact | Loops workflows (see [Sequences](#automated-sequences)) |
 
-## Contacts, segments, topics
+## Contacts, segments, mailing lists
 
-- **Sync.** Every new account becomes a Resend Contact (on `user.create`, a Better Auth database hook). Account deletion already removes the Contact (`deleteContact()` in `src/server/email.ts`).
-- **Segments** (the Free plan allows 3, shadcn-labs uses "General"):
-  - "MotionVideo free": accounts without a live plan.
-  - "MotionVideo paid": accounts with a live Pro or Business plan or a Business seat.
-  - Membership moves when a plan syncs from the Dodo webhook (`src/server/plans.ts`), so buyers never get Pro promos.
-  - This replaces the "MotionVideo users" segment `setup-resend.mjs` creates today.
-- **Topics** (granular unsubscribe):
+- **Sync.** Planned: every new account becomes a contact (on `user.create`, a Better Auth database hook). Account deletion already removes the contact (`deleteContact()` in `src/server/email.ts`).
+- **Segments.** Planned: a contact property for the plan, updated when a plan syncs from the Dodo webhook (`src/server/plans.ts`), so buyers never get Pro promos.
+- **Mailing lists** (granular unsubscribe, in the Loops preference center):
   - _Product updates_ (changelog).
   - _Tips & offers_ (newsletter, promos, launches).
   - _Getting started_ (welcome and lifecycle sequences).
-- **Settings toggle.** Replaced by the full [notification settings](#notification-settings); topic switches read and write the contact's topic subscriptions in Resend instead of `localStorage`.
-- **D1.** `newsletter_subscriber` is unused (no code reads or writes it). Resend Contacts replace it; drop the table and update the privacy page wording.
+- **Settings toggle.** Replaced by the full [notification settings](#notification-settings); its switches read and write the contact's mailing lists in Loops instead of `localStorage`.
+- **D1.** `newsletter_subscriber` is unused (account deletion only clears it). Loops contacts replace it; drop the table.
 
 ## Notification settings
 
@@ -107,19 +78,18 @@ Sent through Resend from `updates.motionvideo.xyz`. Always include `{{{RESEND_UN
 
 | Section | Row | Covers | Default | Stored in |
 | --- | --- | --- | --- | --- |
-| **From MotionVideo** | Product updates | Changelog emails | On | Resend topic _Product updates_ |
-|  | Tips & offers | Newsletter, launches, promotions | New accounts: the sign-up checkbox (unchecked). Existing accounts: on, announced with an opt-out in the first send | Resend topic _Tips & offers_ |
-|  | Getting started | Welcome, Pro onboarding, checkout reminder, win-back sequences | On | Resend topic _Getting started_ (each Automation checks it with a condition step before every send) |
+| **From MotionVideo** | Product updates | Changelog emails | On | Loops mailing list _Product updates_ |
+|  | Tips & offers | Newsletter, launches, promotions | New accounts: the sign-up checkbox (unchecked). Existing accounts: on, announced with an opt-out in the first send | Loops mailing list _Tips & offers_ |
+|  | Getting started | Welcome, Pro onboarding, checkout reminder, win-back sequences | On | Loops mailing list _Getting started_ (set as the mailing list of each workflow) |
 | **Your activity** | Submission updates | Your submission was featured or declined, with the reviewer's note | On | D1 |
 |  | Renewal reminders | Your job post or sponsorship ends in 3 days | On | D1 |
 | **Account emails** (always on, no switch) | — | Sign-in codes, purchase welcome, Business seat invites, job post and sponsorship review results, failed payments, replies to your feedback or messages, changes to the Terms or Privacy Policy | — | — |
 
 How it works:
 
-- **Two stores, one page.** Marketing preferences live in Resend topics, because the unsubscribe link in every marketing email changes them there too; storing them in D1 as well would drift. Activity preferences live in a new D1 table `email_preference` (`user_id` → `user.id` on delete cascade, `key`, `enabled`, `updated_at`; no row means the default). The settings page reads both in one server function and writes each to its own store.
+- **Two stores, one page.** Marketing preferences live in Loops mailing lists, because the unsubscribe link in every marketing email changes them there too; storing them in D1 as well would drift. Activity preferences live in a new D1 table `email_preference` (`user_id` → `user.id` on delete cascade, `key`, `enabled`, `updated_at`; no row means the default). The settings page reads both in one server function and writes each to its own store.
 - **Checked at send time.** Every optional transactional email goes through one helper (`wantsEmail(userId, key)`) before `sendEmail()`; account emails skip it.
-- **Every optional email links back.** The footer of activity emails gets "Manage email settings" (`/dashboard/settings#notifications`); marketing emails keep Resend's unsubscribe link and add the same settings link.
-- **Resend Free plan:** topics don't count against the 3 segments.
+- **Every optional email links back.** The footer of activity emails gets "Manage email settings" (`/dashboard/settings#notifications`); campaigns keep the Loops unsubscribe link and add the same settings link.
 
 ## Conversations: replying from /admin
 
@@ -150,9 +120,9 @@ sequenceDiagram
   - Feedback rows link to their conversation; the contact form starts storing messages for the first time.
 - **Replying from `/admin`.**
   - Each conversation gets a thread view and a reply box.
-  - The reply goes out through Cloudflare from `"Aniket from MotionVideo" <hello@motionvideo.xyz>`. It's a direct reply to something the user sent, so it is transactional.
-  - It sets `In-Reply-To` and `References` to the previous message's `Message-ID`, so it threads in the user's client and in Aniket's.
-  - A Bcc to `hello@` keeps Aniket's inbox complete.
+  - The reply goes out through Loops, like every other email. It's a direct reply to something the user sent, so it is transactional.
+  - Open: Loops' API documents no way to set `In-Reply-To` and `References`, so threading relies on keeping the subject the same.
+  - A Bcc to `hello@` keeps Aniket's inbox complete (Loops enables Bcc per team).
   - "Reply and resolve" sends and closes in one click.
   - Submissions: "Feature" and "Decline" take an optional note, sent as a reply in the submission's conversation. Today a decline sends nothing.
 - **Replies coming back.**
@@ -172,14 +142,14 @@ No extra builds, no CI job:
 
 1. A new entry lands in `apps/web/content/changelog/*.mdx` and ships with the normal deploy.
 2. The existing daily Cron Trigger checks the newest entry.
-3. If Resend has no Broadcast named `Changelog: <slug>`, it renders the changelog React Email template from the entry (title, cover, body, link to `/changelog`) and creates that Broadcast to topic _Product updates_.
-4. It is scheduled 24 hours ahead (open question: or left as a draft), leaving time to cancel from the Resend dashboard.
+3. If Loops has no campaign named `Changelog: <slug>`, it builds the email from the entry (title, cover, body, link to `/changelog`) and creates that campaign for the mailing list _Product updates_.
+4. It is scheduled 24 hours ahead (open question: or left as a draft), leaving time to cancel from the Loops dashboard.
 
-The Broadcast name is the idempotency key, so reruns never send twice and no D1 table is needed.
+The campaign name is the idempotency key, so reruns never send twice and no D1 table is needed.
 
 ## Automated sequences
 
-The app sends **events** to Resend; the sequences (emails, delays, conditions) live in Resend Automations and are edited visually there.
+The app sends **events** to Loops; the sequences (emails, delays, conditions) live in Loops workflows and are edited visually there.
 
 | Event | Sent from |
 | --- | --- |
@@ -199,11 +169,11 @@ Later: re-engagement for accounts inactive 60+ days (needs a last-active signal;
 
 ## Promotions
 
-A reusable 3-email waterfall, run once or twice a month, to "MotionVideo free" subscribed to _Tips & offers_:
+A reusable 3-email waterfall, run once or twice a month, to accounts without a plan, subscribed to _Tips & offers_:
 
 1. **Day 0, announce:** what it is, why now, the deadline.
 2. **Day 2–3, value and proof:** one concrete example or customer quote.
-3. **Day 5–6, last chance:** the real deadline, skipped for anyone who bought in between (they moved to "MotionVideo paid").
+3. **Day 5–6, last chance:** the real deadline, skipped for anyone who bought in between (they now have a plan).
 
 Discounts come from Dodo discount codes (`dodo:setup` already manages products).
 
@@ -219,14 +189,14 @@ From the `coreyhaines31/marketingskills` `email-sequence` skill and standard del
 - **Real deadlines only.** No fake urgency.
 - **Segment by plan.** Paying customers never get Pro promos.
 - **List hygiene:**
-  - Resend suppresses hard bounces automatically.
+  - Loops suppresses hard bounces automatically.
   - Stop mailing contacts with no opens in 90 days.
-  - Warm `updates.` by sending its first Broadcasts to the most recently active accounts.
+  - Warm the sending domain by sending the first campaigns to the most recently active accounts.
 - **Cadence:** changelog when it ships, newsletter at most monthly, promos at most twice a month, never two marketing emails on the same day.
 
 ## Trust
 
-- **Signature on Aniket's emails:** round photo, name, "Founder, MotionVideo", X handle. A shared `_signature.tsx` for React Email.
+- **Signature on Aniket's emails:** round photo, name, "Founder, MotionVideo", X handle. A shared block in `src/emails/_lmx.ts`.
 - **Testimonials over review sites:**
   - The Pro onboarding D14 email asks for a reply.
   - Happy replies get asked for permission to quote.
@@ -247,19 +217,13 @@ From the `coreyhaines31/marketingskills` `email-sequence` skill and standard del
   - An unchecked opt-in for _Tips & offers_ at sign-up.
   - _Product updates_ on by default, with opt-out in Settings.
 - **Privacy page** (`src/routes/{-$locale}/_pages/privacy.content.ts`):
-  - Describe Resend Contacts and topics.
-  - Describe Cloudflare as a sending processor.
+  - Describe Loops mailing lists once they exist.
   - Remove the newsletter-table wording.
-- **Account deletion** removes the Resend Contact; Cloudflare keeps no contact list.
+- **Account deletion** removes the Loops contact.
 
 ## Limits
 
-|  | Limit | Matters when |
-| --- | --- | --- |
-| Cloudflare sending | 3,000/month included (Workers Paid), then $0.35 per 1,000; beta daily quota grows with reputation | Launch days; watch Email Sending logs |
-| Resend Free transactional | 100/day | Only until account email moves to Cloudflare. Automation emails likely count here [INFERENCE] |
-| Resend Free marketing | 1,000 Contacts across the team, 3 segments | Contacts approaching 1,000 (incl. shadcn-labs): Pro marketing is $40/month for 5,000 |
-| Resend Automations | 10,000 runs/month on Free | Not close |
+On the Loops free plan: 1,000 subscribed contacts, 4,000 emails in any 30 days (all types combined), and Loops branding in every email. Paid plans lift the last two. Check what the open-source program includes. The API takes 10 requests per second.
 
 ## Rollout
 
@@ -268,52 +232,46 @@ Each phase ships on its own.
 **Phase 0: done**
 
 - [x] Daily cron cleanup of expired sessions and codes.
-- [x] Self-serve account deletion (incl. Resend Contact).
-- [x] `pro-launch.tsx` and `pnpm resend:setup`.
+- [x] Self-serve account deletion (incl. Loops contact).
 
-**Phase 1: domains and transactional on Cloudflare**
+**Phase 1: move to Loops**
 
-- [ ] Onboard `motionvideo.xyz` for Email Sending in Cloudflare (same zone, DNS added automatically).
-- [ ] Add the `sendEmail` binding in `cloudflare.config.ts` (prod and preview), and switch `sendEmail()` to it.
-- [ ] Change the sender to `account@motionvideo.xyz`.
-- [ ] Switch on a quiet day; watch sending logs for 24h.
-- [ ] Add `updates.motionvideo.xyz` in Resend (tracking on, DMARC).
-- [ ] Remove `motionvideo.xyz` from Resend once Phase 1 is stable.
+- [x] Code and emails.
+- [ ] Everything in [Setting up Loops](#setting-up-loops).
+- [ ] Remove `motionvideo.xyz`, its contacts and the `RESEND_API_KEY` secret from Resend and the Worker.
 
 **Phase 2: contacts, consent, notification settings**
 
-- [ ] Segments "MotionVideo free" / "MotionVideo paid".
-- [ ] Topics _Product updates_ / _Tips & offers_.
+- [ ] Plan property on contacts, and a segment for accounts without a plan.
+- [ ] Mailing lists _Product updates_, _Tips & offers_ and _Getting started_.
 - [ ] Contact sync on sign-up and on plan changes.
-- [ ] One-time backfill of existing accounts (rework `setup-resend.mjs`).
-- [ ] Settings toggle backed by Resend topics.
+- [ ] Settings toggle backed by Loops mailing lists.
 - [ ] Opt-in checkbox at sign-up.
 - [ ] Privacy page update; drop `newsletter_subscriber`.
-- [ ] Topic _Getting started_.
 - [ ] `email_preference` table, `wantsEmail()` checks, the Notifications card in Settings, "Manage email settings" footers.
 
 **Phase 3: Pro launch**
 
-- [ ] `pro-launch.tsx` from `aniket@updates.motionvideo.xyz` with the signature.
-- [ ] Send to "MotionVideo free".
+- [ ] Create it with `loops:setup --campaign=pro-launch`.
+- [ ] Send to accounts without a plan.
 
 **Phase 4: changelog automation**
 
-- [ ] Changelog React Email template.
-- [ ] Cron step that creates `Changelog: <slug>` Broadcasts.
+- [ ] Changelog email.
+- [ ] Cron step that creates `Changelog: <slug>` campaigns.
 
 **Phase 5: sequences**
 
 - [ ] Events from the app.
-- [ ] React Email templates for every step, uploaded to the MotionVideo folder.
-- [ ] Automations built in Resend.
-- [ ] Payment-failed and job-ending transactional emails on Cloudflare.
+- [ ] An email for every step.
+- [ ] Workflows built in Loops.
+- [ ] Payment-failed and job-ending transactional emails.
 
 **Phase 5b: conversations**
 
 - [ ] `conversation` and `conversation_message` tables; feedback and contact form write to them.
 - [ ] Thread view and reply box in `/admin`, with "Reply and resolve"; notes on submission feature and decline.
-- [ ] Threaded outbound replies through Cloudflare (`In-Reply-To`, `References`, Bcc `hello@`).
+- [ ] Outbound replies through Loops.
 - [ ] Email Routing rule `reply+*` → Worker `email()` handler with signed addresses.
 
 **Phase 6: promotions and trust**
@@ -328,4 +286,4 @@ Each phase ships on its own.
 2. A square photo (≥256×256) and the X handle for the signature.
 3. Changelog emails: scheduled 24h ahead automatically, or created as drafts to send by hand?
 4. Replies from `/admin`: send as `hello@` with Aniket's name (proposed), or from `aniket@` once that inbox exists?
-5. Confirm turning on Cloudflare Email Sending for `motionvideo.xyz` and adding `updates.motionvideo.xyz` in Resend.
+5. Which plan and limits does the Loops open-source program give us?

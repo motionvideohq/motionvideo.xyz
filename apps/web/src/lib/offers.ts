@@ -4,7 +4,7 @@ import { thanksgivingDay } from "./seasons.ts";
 // Time-limited sales on the plans, recurring every year. One definition feeds
 // the site banner (src/server.ts marks the page with the offer and its phase),
 // the sale prices on /pro, checkout (which applies the code), the email drafts
-// (src/emails/black-friday-*.tsx), and the Dodo setup script, which creates
+// (src/emails/campaigns.ts), and the Dodo setup script, which creates
 // each year's discount code for exactly the sale's window, so Dodo itself
 // refuses the code outside it. Node runs this file directly in that script,
 // hence the relative `.ts` imports.
