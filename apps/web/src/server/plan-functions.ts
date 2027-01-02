@@ -4,12 +4,7 @@ import { env } from "cloudflare:workers";
 import { z } from "zod";
 
 import { DEFAULT_LOCALE, isLocale, localizedPath } from "@/constants/locales";
-import {
-  BUSINESS_SEATS,
-  PLAN_BILLINGS,
-  PLANS,
-  planOffers,
-} from "@/constants/plans";
+import { PLAN_BILLINGS, PLANS, planOffers } from "@/constants/plans";
 import type { LocalPrices, PlanAccess } from "@/constants/plans";
 import { ROUTES } from "@/constants/routes";
 import { SITE } from "@/constants/site";
@@ -27,6 +22,7 @@ import {
   deleteSeat,
   liveOwnedRow,
   planAccessFor,
+  portalRow,
   seatsOf,
   syncPlanPayment,
   syncPlanSubscription,
@@ -145,7 +141,7 @@ export const getPlanPortalUrl = createServerFn({ method: "POST" })
   .validator(z.object({ locale: z.string().optional() }).optional())
   .handler(async ({ data }) => {
     const session = await requireSession();
-    const row = await liveOwnedRow(session.user);
+    const row = await portalRow(session.user);
     if (row) {
       return planPortalUrl(row.customerId, data?.locale);
     }
@@ -199,14 +195,10 @@ export const inviteSeat = createServerFn({ method: "POST" })
     if (email === session.user.email.toLowerCase()) {
       return { ok: false, error: "self" };
     }
-    const seats = await seatsOf(row.id);
-    if (seats.some((seat) => seat.email === email)) {
-      return { ok: false, error: "duplicate" };
+    const result = await addSeat(row.id, email);
+    if (result !== "added") {
+      return { ok: false, error: result };
     }
-    if (seats.length + 1 >= BUSINESS_SEATS) {
-      return { ok: false, error: "full" };
-    }
-    await addSeat(row.id, email);
     const locale = isLocale(data.locale) ? data.locale : DEFAULT_LOCALE;
     const signIn = `${env.BETTER_AUTH_URL}${localizedPath(ROUTES.SIGN_IN, locale)}?redirect=${encodeURIComponent(localizedPath(ROUTES.DASHBOARD_BILLING, locale))}`;
     try {

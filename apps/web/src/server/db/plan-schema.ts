@@ -6,6 +6,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 
+import { enumCheck } from "./enum-check";
 import { user } from "./schema";
 
 // One row per MotionVideo Pro or Business purchase: a Dodo subscription
@@ -54,6 +55,9 @@ export const planSubscriptions = sqliteTable(
     cancelAtPeriodEnd: integer("cancel_at_period_end", { mode: "boolean" })
       .notNull()
       .default(false),
+    // When the read from Dodo behind this state started; an older read never
+    // overwrites a newer one.
+    syncedAt: integer("synced_at", { mode: "timestamp_ms" }),
     createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
     updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
   },
@@ -62,6 +66,9 @@ export const planSubscriptions = sqliteTable(
     index("plan_subscription_email_idx").on(table.email),
     uniqueIndex("plan_subscription_subscription_idx").on(table.subscriptionId),
     uniqueIndex("plan_subscription_payment_idx").on(table.paymentId),
+    enumCheck("plan_subscription_plan_check", table.plan),
+    enumCheck("plan_subscription_billing_check", table.billing),
+    enumCheck("plan_subscription_status_check", table.status),
   ]
 );
 

@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
-import { and, count, desc, eq, ne, sql } from "drizzle-orm";
+import { and, desc, eq, gt, ne, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { z } from "zod";
 
@@ -18,6 +18,7 @@ import { sponsorships } from "./db/sponsorship-schema";
 import { createSponsorCheckoutUrl, sponsorPortalUrl } from "./dodo";
 import { sendEmail } from "./email";
 import {
+  holdSponsorSeat,
   soldOutTiers,
   syncSponsorPayment,
   syncSponsorship,
@@ -28,6 +29,7 @@ type SponsorshipRow = typeof sponsorships.$inferSelect;
 const DAY = 24 * 60 * 60 * 1000;
 /** Unpaid drafts cost nothing to make; capped per account. */
 const MAX_DRAFTS = 10;
+const ADMIN_LIST_LIMIT = 200;
 const idSchema = z.string().min(1).max(100);
 
 /** Tiers whose seats (SPONSOR_SLOTS each) are all taken. */
@@ -149,6 +151,8 @@ export const saveSponsorDraft = createServerFn({ method: "POST" })
       logo: data.logo,
       cover: data.cover,
       darkInvert: data.darkInvert,
+      // A seat is held for the tier that was checked out, not the new one.
+      heldUntil: null,
       updatedAt: now,
     };
     if (data.id) {
@@ -168,31 +172,40 @@ export const saveSponsorDraft = createServerFn({ method: "POST" })
       }
       return { ok: true, id: data.id };
     }
-    const [drafts] = await db
-      .select({ total: count() })
-      .from(sponsorships)
-      .where(
-        and(
-          eq(sponsorships.userId, session.user.id),
-          eq(sponsorships.status, "unpaid")
-        )
-      );
-    if ((drafts?.total ?? 0) >= MAX_DRAFTS) {
-      return { ok: false, error: "drafts" };
-    }
+    // The batch is one transaction: the draft is counted after it is added,
+    // so parallel saves can't exceed the cap.
     const id = crypto.randomUUID();
-    await db
-      .insert(sponsorships)
-      .values({
+    const [, removed] = await db.batch([
+      db.insert(sponsorships).values({
         ...fields,
         id,
         userId: session.user.id,
         email: session.user.email,
         status: "unpaid",
         createdAt: now,
-      })
-      .run();
-    return { ok: true, id };
+      }),
+      db
+        .delete(sponsorships)
+        .where(
+          and(
+            eq(sponsorships.id, id),
+            gt(
+              db.$count(
+                sponsorships,
+                and(
+                  eq(sponsorships.userId, session.user.id),
+                  eq(sponsorships.status, "unpaid")
+                )
+              ),
+              MAX_DRAFTS
+            )
+          )
+        )
+        .returning({ id: sponsorships.id }),
+    ]);
+    return removed.length > 0
+      ? { ok: false, error: "drafts" }
+      : { ok: true, id };
   });
 
 /** Starting checkout can fail when the draft's tier filled up meanwhile. */
@@ -201,8 +214,9 @@ export type StartCheckoutResult =
   | { ok: false; error: "sold-out" };
 
 /**
- * Dodo checkout for one of the user's unpaid drafts. Re-checks the seats: a
- * draft saved earlier must not pay into a tier that has since sold out.
+ * Dodo checkout for one of the user's unpaid drafts. Holds a seat of its tier
+ * first: a draft must not pay into a tier that has sold out since it was
+ * saved, or whose last seat someone else is paying for.
  */
 export const startSponsorCheckout = createServerFn({ method: "POST" })
   .validator(z.object({ id: idSchema, locale: z.string().optional() }))
@@ -225,8 +239,11 @@ export const startSponsorCheckout = createServerFn({ method: "POST" })
     if (!row || row.status !== "unpaid") {
       throw new Error("Not an unpaid draft");
     }
-    const soldOut = await soldOutTiers();
-    if (soldOut.includes(row.tier)) {
+    const held = await holdSponsorSeat(
+      { id: data.id, tier: row.tier },
+      session.user.id
+    );
+    if (!held) {
       return { ok: false, error: "sold-out" };
     }
     const url = await createSponsorCheckoutUrl(
@@ -321,7 +338,7 @@ export type AdminSponsorship = MySponsorship & {
   updatedAt: Date;
 };
 
-/** Every paid sponsorship for /admin/sponsorships, pending review first. */
+/** The latest paid sponsorships for /admin/sponsorships, pending first. */
 export const listSponsorships = createServerFn({ method: "GET" }).handler(
   async (): Promise<AdminSponsorship[]> => {
     await requireAdmin();
@@ -337,8 +354,10 @@ export const listSponsorships = createServerFn({ method: "GET" }).handler(
       .where(ne(sponsorships.status, "unpaid"))
       .orderBy(
         sql`case when ${sponsorships.review} = 'pending' then 0 else 1 end`,
-        desc(sponsorships.updatedAt)
-      );
+        desc(sponsorships.updatedAt),
+        desc(sponsorships.id)
+      )
+      .limit(ADMIN_LIST_LIMIT);
     return rows.map(withRunStatus);
   }
 );
@@ -374,7 +393,8 @@ const reviewEmail = (
 
 /**
  * Approves or rejects a submitted creative and emails the sponsor. A one-off
- * run's 30 days start at its first approval.
+ * run's 30 days start at its first approval. `updatedAt` is the version the
+ * admin saw: a placement changed since is refused, never approved unseen.
  */
 export const reviewSponsorship = createServerFn({ method: "POST" })
   .validator(
@@ -382,6 +402,7 @@ export const reviewSponsorship = createServerFn({ method: "POST" })
       .object({
         id: idSchema,
         action: z.enum(["approve", "reject"]),
+        updatedAt: z.date(),
         note: z.string().trim().max(1000).optional(),
       })
       // Sponsors need to know what to change.
@@ -412,7 +433,7 @@ export const reviewSponsorship = createServerFn({ method: "POST" })
     const endsAt = startsRun
       ? new Date(Date.now() + SPONSOR_ONCE_DAYS * DAY)
       : found.row.endsAt;
-    await db
+    const reviewed = await db
       .update(sponsorships)
       .set({
         review: approved ? "approved" : "rejected",
@@ -420,8 +441,16 @@ export const reviewSponsorship = createServerFn({ method: "POST" })
         endsAt,
         updatedAt: new Date(),
       })
-      .where(eq(sponsorships.id, data.id))
-      .run();
+      .where(
+        and(
+          eq(sponsorships.id, data.id),
+          eq(sponsorships.updatedAt, data.updatedAt)
+        )
+      )
+      .returning({ id: sponsorships.id });
+    if (reviewed.length === 0) {
+      throw new Error("This sponsorship changed. Reload and review it again.");
+    }
     try {
       await sendEmail({
         to: found.ownerEmail ?? found.row.email,

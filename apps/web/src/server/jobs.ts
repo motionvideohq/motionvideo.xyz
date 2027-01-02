@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
 import { jobPosts } from "./db/job-schema";
@@ -11,7 +11,8 @@ import { getDodo, jobPlanOf } from "./dodo";
 /**
  * Applies one Dodo payment to the job post named in its metadata. State comes
  * from the API, not a webhook payload, so redeliveries and out-of-order events
- * converge. A paid draft moves to review; a fully refunded post is pulled.
+ * converge. A paid draft moves to review; a post whose own payment is fully
+ * refunded is pulled. A second payment for the same post is only logged.
  * Payments for other products (the webhook is business-wide) are ignored.
  */
 export const syncJobPayment = async (paymentId: string) => {
@@ -24,35 +25,41 @@ export const syncJobPayment = async (paymentId: string) => {
     return;
   }
   const db = drizzle(env.DB);
-  const [row] = await db
-    .select({ status: jobPosts.status })
-    .from(jobPosts)
-    .where(eq(jobPosts.id, jobId))
-    .limit(1);
-  if (!row) {
-    return;
-  }
   const now = new Date();
   if (payment.refund_status === "full") {
     await db
       .update(jobPosts)
       .set({ status: "refunded", updatedAt: now })
-      .where(eq(jobPosts.id, jobId))
+      .where(and(eq(jobPosts.id, jobId), eq(jobPosts.paymentId, paymentId)))
       .run();
     return;
   }
-  if (payment.status === "succeeded" && row.status === "draft") {
-    await db
+  if (payment.status === "succeeded") {
+    const paid = await db
       .update(jobPosts)
       .set({
         // The plan actually paid for, whatever the draft said.
         plan,
         status: "pending",
-        paymentId: payment.payment_id,
+        paymentId,
         paidAt: now,
         updatedAt: now,
       })
+      .where(and(eq(jobPosts.id, jobId), eq(jobPosts.status, "draft")))
+      .returning({ id: jobPosts.id });
+    if (paid.length > 0) {
+      return;
+    }
+    const [row] = await db
+      .select({ paymentId: jobPosts.paymentId })
+      .from(jobPosts)
       .where(eq(jobPosts.id, jobId))
-      .run();
+      .limit(1);
+    if (row?.paymentId !== paymentId) {
+      // Paid twice, or the draft is gone; it needs a manual refund.
+      console.error(
+        `Payment ${paymentId} has no unpaid job post ${jobId} (paid by ${row?.paymentId ?? "none"})`
+      );
+    }
   }
 };

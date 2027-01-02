@@ -13,7 +13,7 @@ import { planSeats } from "./db/plan-schema";
 import { user } from "./db/schema";
 import { sponsorships } from "./db/sponsorship-schema";
 import { deleteContact } from "./email";
-import { liveOwnedRow } from "./plans";
+import { isRenewing, ownedPlanRows } from "./plans";
 
 export type DeleteAccountResult =
   | { ok: true }
@@ -26,8 +26,9 @@ export type DeleteAccountResult =
  *
  * Deleting the user cascades to sessions, sign-in accounts, bookmarks, job
  * posts and OAuth grants. Rows keyed by email (submissions, feedback, seat
- * invites, newsletter) are deleted here. Paid plan and sponsorship records
- * stay for accounting with `user_id` cleared (foreign key `set null`).
+ * invites, newsletter) and unpaid sponsorship drafts are deleted here. Paid
+ * plan and sponsorship records stay for accounting with `user_id` cleared
+ * (foreign key `set null`).
  */
 export const deleteMyAccount = createServerFn({ method: "POST" }).handler(
   async (): Promise<DeleteAccountResult> => {
@@ -38,9 +39,10 @@ export const deleteMyAccount = createServerFn({ method: "POST" }).handler(
     const { id, email } = session.user;
     const db = drizzle(env.DB);
 
-    const plan = await liveOwnedRow(session.user);
-    const renewingPlan =
-      plan !== null && plan.billing !== "lifetime" && !plan.cancelAtPeriodEnd;
+    // Every plan row, not just the best one: a lifetime owner can still have
+    // an older subscription renewing.
+    const plans = await ownedPlanRows(session.user);
+    const renewingPlan = plans.some((row) => isRenewing(row));
     const [renewingSponsorship] = await db
       .select({ id: sponsorships.id })
       .from(sponsorships)
@@ -48,7 +50,12 @@ export const deleteMyAccount = createServerFn({ method: "POST" }).handler(
         and(
           eq(sponsorships.userId, id),
           isNotNull(sponsorships.subscriptionId),
-          inArray(sponsorships.status, ["active", "on_hold"]),
+          inArray(sponsorships.status, [
+            "active",
+            "on_hold",
+            "past_due",
+            "paused",
+          ]),
           eq(sponsorships.cancelAtPeriodEnd, false)
         )
       )
@@ -64,7 +71,12 @@ export const deleteMyAccount = createServerFn({ method: "POST" }).handler(
         .where(eq(communitySubmissions.email, email)),
       db
         .delete(feedback)
-        .where(or(eq(feedback.userId, id), eq(feedback.email, email))),
+        .where(or(eq(feedback.userId, id), eq(feedback.email, lower))),
+      db
+        .delete(sponsorships)
+        .where(
+          and(eq(sponsorships.userId, id), eq(sponsorships.status, "unpaid"))
+        ),
       db.delete(planSeats).where(eq(planSeats.email, lower)),
       db
         .delete(newsletterSubscribers)

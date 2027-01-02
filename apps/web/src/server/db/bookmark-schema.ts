@@ -5,6 +5,7 @@ import {
   text,
 } from "drizzle-orm/sqlite-core";
 
+import { enumCheck } from "./enum-check";
 import { user } from "./schema";
 
 // One row per saved item. Items come from the static catalogs (gallery
@@ -24,5 +25,8 @@ export const bookmarks = sqliteTable(
     itemId: text("item_id").notNull(),
     createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
   },
-  (table) => [primaryKey({ columns: [table.userId, table.kind, table.itemId] })]
+  (table) => [
+    primaryKey({ columns: [table.userId, table.kind, table.itemId] }),
+    enumCheck("bookmarks_kind_check", table.kind),
+  ]
 );

@@ -33,7 +33,12 @@ const JobReview = ({ post }: { post: AdminJobPost }) => {
     setError(null);
     try {
       await reviewJobPost({
-        data: { id: post.id, action, note: note.trim() || undefined },
+        data: {
+          id: post.id,
+          action,
+          updatedAt: post.updatedAt,
+          note: note.trim() || undefined,
+        },
       });
       await router.invalidate();
     } catch (reviewError) {

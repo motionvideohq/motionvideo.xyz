@@ -39,6 +39,11 @@ export interface PlanAccess {
   /** Renewal or end date (ms) for subscriptions; null for lifetime. */
   periodEnd: number | null;
   cancelAtPeriodEnd: boolean;
+  /**
+   * Owns a subscription Dodo can still charge for, even one that gives no
+   * access now (paused, past due). It has to be cancelled in the portal.
+   */
+  renewing: boolean;
   /** Owned the retired Skill Bundle: keeps skill repo access, not Pro. */
   legacySkill: boolean;
 }
@@ -87,6 +92,7 @@ export const NO_ACCESS: PlanAccess = {
   status: null,
   periodEnd: null,
   cancelAtPeriodEnd: false,
+  renewing: false,
   legacySkill: false,
 };
 

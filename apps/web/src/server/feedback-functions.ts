@@ -28,7 +28,7 @@ export const sendFeedback = createServerFn({ method: "POST" })
       return { ok: false, error: "rate-limit" };
     }
     const session = await getCurrentSession();
-    const email = session?.user.email ?? data.email ?? null;
+    const email = (session?.user.email ?? data.email)?.toLowerCase() ?? null;
     try {
       await drizzle(env.DB)
         .insert(feedback)

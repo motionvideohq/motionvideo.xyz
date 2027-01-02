@@ -103,7 +103,7 @@ const PlanCard = ({ access }: { access: PlanAccess }) => {
           </p>
         </CardContent>
       )}
-      {access.role === "owner" && (
+      {(access.role === "owner" || access.renewing) && (
         <CardFooter className="flex flex-col items-start gap-2">
           <PortalButton />
           <p className="text-muted-foreground text-xs">{content.manageNote}</p>
@@ -315,7 +315,7 @@ const Billing = () => {
             <Link to={ROUTES.PRO} className={buttonVariants({ size: "lg" })}>
               {content.seePlans}
             </Link>
-            {access.legacySkill && <PortalButton />}
+            {(access.legacySkill || access.renewing) && <PortalButton />}
           </CardFooter>
         </Card>
       )}

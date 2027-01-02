@@ -1,11 +1,17 @@
 import { env } from "cloudflare:workers";
-import { and, eq, isNull, or } from "drizzle-orm";
+import { and, eq, gt, isNull, lte, or, sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 
-import { NO_ACCESS, PLAN_BILLINGS, PLANS } from "@/constants/plans";
+import {
+  BUSINESS_SEATS,
+  NO_ACCESS,
+  PLAN_BILLINGS,
+  PLANS,
+} from "@/constants/plans";
 import type { Plan, PlanAccess, PlanBilling } from "@/constants/plans";
 
 import { planSeats, planSubscriptions } from "./db/plan-schema";
+import { user as users } from "./db/schema";
 import { getDodo, hasPurchased, planProductId } from "./dodo";
 
 // Server-only plan logic shared by the webhook, /checkout and the server
@@ -30,12 +36,31 @@ export const planProductOf = (
 };
 
 /**
+ * The account our checkout put in the metadata, or null once it is deleted:
+ * Dodo keeps sending the old id, which the foreign key would reject.
+ */
+const existingUserId = (id: string | undefined) =>
+  id
+    ? sql<
+        string | null
+      >`(select ${users.id} from ${users} where ${users.id} = ${id})`
+    : null;
+
+/** Skips the write when the row already holds a later read from Dodo. */
+const notStale = (startedAt: Date) =>
+  or(
+    isNull(planSubscriptions.syncedAt),
+    lte(planSubscriptions.syncedAt, startedAt)
+  );
+
+/**
  * Mirrors one Dodo subscription (Pro or Business, monthly or annual) into
  * `plan_subscription`, keyed by subscription id. State is re-read from the
  * API, so duplicate or out-of-order deliveries converge on Dodo's current
  * state. Other products (the webhook is business-wide) are ignored.
  */
 export const syncPlanSubscription = async (subscriptionId: string) => {
+  const startedAt = new Date();
   const subscription = await getDodo().subscriptions.retrieve(subscriptionId);
   const product = planProductOf(subscription.product_id);
   if (!product || product.billing === "lifetime") {
@@ -43,8 +68,7 @@ export const syncPlanSubscription = async (subscriptionId: string) => {
   }
   const now = new Date();
   const fields = {
-    // The account our checkout put in the metadata, if any.
-    userId: subscription.metadata.user_id?.toString() || null,
+    userId: existingUserId(subscription.metadata.user_id?.toString()),
     email: subscription.customer.email.toLowerCase(),
     plan: product.plan,
     billing: product.billing,
@@ -52,6 +76,7 @@ export const syncPlanSubscription = async (subscriptionId: string) => {
     customerId: subscription.customer.customer_id,
     periodEnd: new Date(subscription.next_billing_date),
     cancelAtPeriodEnd: subscription.cancel_at_next_billing_date,
+    syncedAt: startedAt,
     updatedAt: now,
   };
   await drizzle(env.DB)
@@ -65,6 +90,7 @@ export const syncPlanSubscription = async (subscriptionId: string) => {
     .onConflictDoUpdate({
       target: planSubscriptions.subscriptionId,
       set: fields,
+      setWhere: notStale(startedAt),
     })
     .run();
 };
@@ -75,6 +101,7 @@ export const syncPlanSubscription = async (subscriptionId: string) => {
  * are ignored (subscriptions sync through their own events).
  */
 export const syncPlanPayment = async (paymentId: string) => {
+  const startedAt = new Date();
   const payment = await getDodo().payments.retrieve(paymentId);
   const product = payment.product_cart
     ?.map((item) => planProductOf(item.product_id))
@@ -93,7 +120,7 @@ export const syncPlanPayment = async (paymentId: string) => {
   }
   const now = new Date();
   const fields = {
-    userId: payment.metadata.user_id?.toString() || null,
+    userId: existingUserId(payment.metadata.user_id?.toString()),
     email: payment.customer.email.toLowerCase(),
     plan: product.plan,
     billing: product.billing,
@@ -101,12 +128,17 @@ export const syncPlanPayment = async (paymentId: string) => {
     customerId: payment.customer.customer_id,
     periodEnd: null,
     cancelAtPeriodEnd: false,
+    syncedAt: startedAt,
     updatedAt: now,
   };
   await drizzle(env.DB)
     .insert(planSubscriptions)
     .values({ id: crypto.randomUUID(), paymentId, createdAt: now, ...fields })
-    .onConflictDoUpdate({ target: planSubscriptions.paymentId, set: fields })
+    .onConflictDoUpdate({
+      target: planSubscriptions.paymentId,
+      set: fields,
+      setWhere: notStale(startedAt),
+    })
     .run();
 };
 
@@ -125,6 +157,18 @@ export const isLive = (row: PlanRow, now = Date.now()): boolean => {
   return !row.periodEnd || row.periodEnd.getTime() > now;
 };
 
+/**
+ * Whether Dodo can still charge for a row, with or without access: paused and
+ * past-due subscriptions resume billing unless they are cancelled.
+ */
+export const isRenewing = (row: PlanRow): boolean =>
+  row.billing !== "lifetime" &&
+  !row.cancelAtPeriodEnd &&
+  (row.status === "active" ||
+    row.status === "on_hold" ||
+    row.status === "past_due" ||
+    row.status === "paused");
+
 // Business beats Pro; among equals, lifetime beats a renewing plan.
 const rank = (row: PlanRow) =>
   (row.plan === "business" ? 2 : 0) + (row.billing === "lifetime" ? 1 : 0);
@@ -136,6 +180,7 @@ const accessOf = (row: PlanRow, role: "owner" | "seat"): PlanAccess => ({
   status: row.status,
   periodEnd: row.periodEnd?.getTime() ?? null,
   cancelAtPeriodEnd: row.cancelAtPeriodEnd,
+  renewing: false,
   legacySkill: false,
 });
 
@@ -154,11 +199,22 @@ export const ownedPlanRows = (user: { id: string; email: string }) =>
       )
     );
 
-/** The account's best live plan row as owner, if any. */
-export const liveOwnedRow = async (user: { id: string; email: string }) => {
-  const owned = await ownedPlanRows(user);
+const bestLive = (owned: PlanRow[]) => {
   const rows = owned.filter((row) => isLive(row));
   return rows.toSorted((a, b) => rank(b) - rank(a))[0] ?? null;
+};
+
+/** The account's best live plan row as owner, if any. */
+export const liveOwnedRow = async (user: { id: string; email: string }) =>
+  bestLive(await ownedPlanRows(user));
+
+/**
+ * The row whose Dodo customer the billing portal opens for: one that can still
+ * charge first (it may need cancelling), else the live plan.
+ */
+export const portalRow = async (user: { id: string; email: string }) => {
+  const owned = await ownedPlanRows(user);
+  return owned.find((row) => isRenewing(row)) ?? bestLive(owned);
 };
 
 /**
@@ -200,15 +256,17 @@ export const planAccessFor = async (user: {
   email: string;
 }): Promise<PlanAccess> => {
   const legacySkill = await hasPurchased(user.email).catch(() => false);
-  const owned = await liveOwnedRow(user);
+  const rows = await ownedPlanRows(user);
+  const renewing = rows.some((row) => isRenewing(row));
+  const owned = bestLive(rows);
   if (owned) {
-    return { ...accessOf(owned, "owner"), legacySkill };
+    return { ...accessOf(owned, "owner"), renewing, legacySkill };
   }
   const seat = await liveSeatRow(user);
   if (!seat) {
-    return { ...NO_ACCESS, legacySkill };
+    return { ...NO_ACCESS, renewing, legacySkill };
   }
-  return { ...accessOf(seat, "seat"), legacySkill };
+  return { ...accessOf(seat, "seat"), renewing, legacySkill };
 };
 
 /**
@@ -227,17 +285,45 @@ export const seatsOf = (rowId: string) =>
     .where(eq(planSeats.subscriptionRowId, rowId))
     .orderBy(planSeats.invitedAt);
 
-export const addSeat = async (rowId: string, email: string) => {
-  await drizzle(env.DB)
-    .insert(planSeats)
-    .values({
-      id: crypto.randomUUID(),
-      subscriptionRowId: rowId,
-      email,
-      invitedAt: new Date(),
-    })
-    .onConflictDoNothing()
-    .run();
+/**
+ * Adds a seat unless the email has one or the plan is full (the owner counts
+ * toward BUSINESS_SEATS). The batch is one transaction, so the seat is counted
+ * after it is added and parallel invites can't exceed the limit.
+ */
+export const addSeat = async (
+  rowId: string,
+  email: string
+): Promise<"added" | "duplicate" | "full"> => {
+  const db = drizzle(env.DB);
+  const id = crypto.randomUUID();
+  const [added, removed] = await db.batch([
+    db
+      .insert(planSeats)
+      .values({
+        id,
+        subscriptionRowId: rowId,
+        email,
+        invitedAt: new Date(),
+      })
+      .onConflictDoNothing()
+      .returning({ id: planSeats.id }),
+    db
+      .delete(planSeats)
+      .where(
+        and(
+          eq(planSeats.id, id),
+          gt(
+            db.$count(planSeats, eq(planSeats.subscriptionRowId, rowId)),
+            BUSINESS_SEATS - 1
+          )
+        )
+      )
+      .returning({ id: planSeats.id }),
+  ]);
+  if (added.length === 0) {
+    return "duplicate";
+  }
+  return removed.length > 0 ? "full" : "added";
 };
 
 export const deleteSeat = async (rowId: string, seatId: string) => {

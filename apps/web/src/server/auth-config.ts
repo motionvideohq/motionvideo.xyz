@@ -44,6 +44,8 @@ export const createAuth = (
     // Google only hands out verified emails, so signing in with Google
     // reaches the same account as an email code for that address.
     account: {
+      // Tokens stored before this was on are still read as they are.
+      encryptOAuthTokens: true,
       accountLinking: {
         enabled: true,
         trustedProviders: ["google"],

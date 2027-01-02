@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { env } from "cloudflare:workers";
-import { count, desc, eq } from "drizzle-orm";
+import { and, count, desc, eq, lt, or } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { z } from "zod";
 
@@ -49,28 +49,66 @@ const adminColumns = {
   reviewedAt: communitySubmissions.reviewedAt,
 };
 
-/** Submissions with `status`, newest first, plus the count per status. */
+const PAGE_SIZE = 50;
+
+// The last submission of a page, `<created_at ms>_<id>`: the next page starts
+// after it. The id breaks ties within a millisecond.
+const cursorSchema = z
+  .string()
+  .max(120)
+  .regex(/^\d{1,15}_.+$/u)
+  .transform((value) => {
+    const split = value.indexOf("_");
+    return {
+      createdAt: new Date(Number(value.slice(0, split))),
+      id: value.slice(split + 1),
+    };
+  });
+
+/**
+ * One page of submissions with `status`, newest first, plus the count per
+ * status. `next` is the `before` of the following page, if there is one.
+ */
 export const listSubmissions = createServerFn({ method: "GET" })
-  .validator(z.object({ status: z.enum(SUBMISSION_STATUSES).optional() }))
+  .validator(
+    z.object({
+      status: z.enum(SUBMISSION_STATUSES),
+      before: cursorSchema.optional(),
+    })
+  )
   .handler(
     async ({
       data,
     }): Promise<{
       submissions: AdminSubmission[];
       counts: Record<SubmissionStatus, number>;
+      next: string | null;
     }> => {
       await requireAdmin();
       const db = drizzle(env.DB);
-      const [submissions, totals] = await Promise.all([
+      const [rows, totals] = await Promise.all([
         db
           .select(adminColumns)
           .from(communitySubmissions)
           .where(
-            data.status
-              ? eq(communitySubmissions.status, data.status)
-              : undefined
+            and(
+              eq(communitySubmissions.status, data.status),
+              data.before &&
+                or(
+                  lt(communitySubmissions.createdAt, data.before.createdAt),
+                  and(
+                    eq(communitySubmissions.createdAt, data.before.createdAt),
+                    lt(communitySubmissions.id, data.before.id)
+                  )
+                )
+            )
           )
-          .orderBy(desc(communitySubmissions.createdAt)),
+          .orderBy(
+            desc(communitySubmissions.createdAt),
+            desc(communitySubmissions.id)
+          )
+          // One extra row tells whether another page follows.
+          .limit(PAGE_SIZE + 1),
         db
           .select({ status: communitySubmissions.status, total: count() })
           .from(communitySubmissions)
@@ -84,7 +122,13 @@ export const listSubmissions = createServerFn({ method: "GET" })
       for (const { status, total } of totals) {
         counts[status] = total;
       }
-      return { submissions, counts };
+      const submissions = rows.slice(0, PAGE_SIZE);
+      const last = submissions.at(-1);
+      const next =
+        rows.length > PAGE_SIZE && last
+          ? `${last.createdAt.getTime()}_${last.id}`
+          : null;
+      return { submissions, counts, next };
     }
   );
 

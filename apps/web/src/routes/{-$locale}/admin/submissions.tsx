@@ -7,6 +7,7 @@ import { useState } from "react";
 import { ArrowRightUp } from "reicon-react/icons/ArrowRightUp";
 import { Check } from "reicon-react/icons/Check";
 import { Xmark } from "reicon-react/icons/Xmark";
+import { z } from "zod";
 
 import { Badge } from "@/components/ui/badge";
 import {
@@ -37,7 +38,14 @@ const routeApi = getRouteApi("/{-$locale}/admin/submissions");
 interface SubmissionsSearch {
   /** Omitted for the default, pending. */
   status?: Exclude<SubmissionStatus, "pending">;
+  /** Where an older page starts (`next` of the one before); omitted first. */
+  before?: string;
 }
+
+const cursorSchema = z
+  .string()
+  .max(120)
+  .regex(/^\d{1,15}_.+$/u);
 
 const STATUS_LABELS: Record<SubmissionStatus, string> = {
   pending: "Pending",
@@ -248,8 +256,9 @@ const SubmissionReview = ({ submission }: { submission: AdminSubmission }) => {
 
 const AdminSubmissions = () => {
   const navigate = useNavigate();
-  const { submissions, counts } = routeApi.useLoaderData();
-  const { status = "pending" } = routeApi.useSearch();
+  const { submissions, counts, next } = routeApi.useLoaderData();
+  const { status: shown, before } = routeApi.useSearch();
+  const status = shown ?? "pending";
 
   return (
     <section className="flex flex-1 flex-col gap-4">
@@ -257,10 +266,10 @@ const AdminSubmissions = () => {
         value={status}
         onValueChange={(value) => {
           // SAFETY: the tab list only holds submission statuses.
-          const next = value as SubmissionStatus;
+          const tab = value as SubmissionStatus;
           void navigate({
             to: ROUTES.ADMIN_SUBMISSIONS,
-            search: next === "pending" ? {} : { status: next },
+            search: tab === "pending" ? {} : { status: tab },
           });
         }}
       >
@@ -290,6 +299,40 @@ const AdminSubmissions = () => {
           No {STATUS_LABELS[status].toLowerCase()} submissions.
         </p>
       )}
+      {(before || next) && (
+        <div className="flex gap-2">
+          {before && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                navigate({
+                  to: ROUTES.ADMIN_SUBMISSIONS,
+                  search: { status: shown },
+                })
+              }
+            >
+              Newest
+            </Button>
+          )}
+          {next && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                navigate({
+                  to: ROUTES.ADMIN_SUBMISSIONS,
+                  search: { status: shown, before: next },
+                })
+              }
+            >
+              Older
+            </Button>
+          )}
+        </div>
+      )}
     </section>
   );
 };
@@ -301,8 +344,14 @@ export const Route = createFileRoute("/{-$locale}/admin/submissions")({
       search.status === "featured" || search.status === "declined"
         ? search.status
         : undefined,
+    before: cursorSchema.safeParse(search.before).data,
   }),
-  loaderDeps: ({ search }) => ({ status: search.status }),
+  loaderDeps: ({ search }) => ({
+    status: search.status,
+    before: search.before,
+  }),
   loader: ({ deps }) =>
-    listSubmissions({ data: { status: deps.status ?? "pending" } }),
+    listSubmissions({
+      data: { status: deps.status ?? "pending", before: deps.before },
+    }),
 });
