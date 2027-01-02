@@ -31,6 +31,17 @@ const post = (path: string, body: string) =>
     method: "POST",
   });
 
+/**
+ * Loops inserts variables into an email's body as raw HTML, so anything a
+ * person typed must be escaped first. Not for the subject, which is plain text.
+ */
+export const escapeHtml = (text: string) =>
+  text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+
 /** Sends one of the emails set up in Loops. */
 export const sendTemplate = async <T extends keyof TemplateVariables>(
   template: T,
@@ -66,7 +77,9 @@ const toLines = (text: string) => {
     .filter(Boolean);
   const kept = lines.slice(0, MAX_LINES - 1);
   const rest = lines.slice(MAX_LINES - 1).join(" ");
-  return (rest ? [...kept, rest] : kept).map((line) => ({ text: line }));
+  return (rest ? [...kept, rest] : kept).map((line) => ({
+    text: escapeHtml(line),
+  }));
 };
 
 /** Sends a plain-text email. Replies go to our inbox unless `replyTo` is set. */

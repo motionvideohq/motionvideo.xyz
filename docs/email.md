@@ -19,8 +19,8 @@ How MotionVideo sends email: what sends it, from which address, which emails are
 
 ## Setting up Loops
 
-1. In Loops, add the sending domain (Settings → Domain) and its DNS records in Cloudflare, with the CNAME records set to DNS only. Loops recommends a subdomain, such as `mail.motionvideo.xyz`.
-2. Add the company address (used in the campaign footer), create an API key, and put it in `apps/web/.env` as `LOOPS_API_KEY`.
+1. In Loops, add the sending domain (Settings → Domain) and its DNS records in Cloudflare, with the CNAME records set to DNS only. Done for `motionvideo.xyz` on 2027-01-02.
+2. Add the company address (used in the campaign footer; still Loops' default), create an API key, and put it in `apps/web/.env` as `LOOPS_API_KEY`.
 3. Run `pnpm --filter @motionvideo/web loops:setup`. It publishes the three emails the app sends and writes their IDs to `cloudflare.config.ts`. Commit the change.
 4. Set `LOOPS_API_KEY` on the Worker, for production and previews.
 5. Deploy, then test a sign-in code and the contact form.
@@ -28,7 +28,7 @@ How MotionVideo sends email: what sends it, from which address, which emails are
 
 The repo is the source of the transactional emails: `loops:setup` overwrites edits made in the Loops editor. Change `src/emails/transactional.ts` and run it again.
 
-Loops has no endpoint for raw HTML or text. Every email is a published template with variables, so the plain-text emails share one template, "MotionVideo notice".
+Loops has no endpoint for raw HTML or text. Every email is a published template with variables, so the plain-text emails share one template, "MotionVideo notice". Variables go into the body as raw HTML: escape anything a person typed (`escapeHtml()`).
 
 ## Transactional emails
 

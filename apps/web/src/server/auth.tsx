@@ -6,7 +6,7 @@ import { createAuth } from "./auth-config";
 import type { Auth } from "./auth-config";
 import * as schema from "./db/schema";
 import { purchaseStatus } from "./dodo";
-import { sendTemplate } from "./email";
+import { escapeHtml, sendTemplate } from "./email";
 
 const buildAuth = (): Auth =>
   createAuth(drizzle(env.DB, { schema }), {
@@ -32,7 +32,7 @@ const buildAuth = (): Auth =>
         await sendTemplate("welcome", email, {
           code,
           greeting: firstName
-            ? `Welcome aboard, ${firstName}`
+            ? `Welcome aboard, ${escapeHtml(firstName)}`
             : "Welcome aboard",
           thanks: firstName ? `${firstName}, thanks` : "Thanks",
         });
