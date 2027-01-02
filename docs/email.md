@@ -28,6 +28,8 @@ How MotionVideo sends email: what sends it, from which address, which emails are
 
 The repo is the source of the transactional emails: `loops:setup` overwrites edits made in the Loops editor. Change `src/emails/transactional.ts` and run it again.
 
+When a template gets a new variable, deploy the app that sends it before running `loops:setup`: Loops rejects sends that miss a variable, sign-in codes included.
+
 Loops has no endpoint for raw HTML or text. Every email is a published template with variables, so the plain-text emails share one template, "MotionVideo notice". Variables go into the body as raw HTML: escape anything a person typed (`escapeHtml()`).
 
 ## Transactional emails

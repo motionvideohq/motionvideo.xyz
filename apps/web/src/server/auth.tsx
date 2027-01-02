@@ -6,7 +6,7 @@ import { createAuth } from "./auth-config";
 import type { Auth } from "./auth-config";
 import * as schema from "./db/schema";
 import { purchaseStatus } from "./dodo";
-import { escapeHtml, sendTemplate } from "./email";
+import { codeVariables, escapeHtml, sendTemplate } from "./email";
 
 const buildAuth = (): Auth =>
   createAuth(drizzle(env.DB, { schema }), {
@@ -30,7 +30,7 @@ const buildAuth = (): Auth =>
         // Null when the buyer left the name blank at checkout.
         const firstName = purchase.name?.trim().split(/\s+/u)[0] || null;
         await sendTemplate("welcome", email, {
-          code,
+          ...codeVariables(code),
           greeting: firstName
             ? `Welcome aboard, ${escapeHtml(firstName)}`
             : "Welcome aboard",
@@ -38,7 +38,7 @@ const buildAuth = (): Auth =>
         });
         return;
       }
-      await sendTemplate("signIn", email, { code });
+      await sendTemplate("signIn", email, codeVariables(code));
     },
   });
 

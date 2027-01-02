@@ -10,7 +10,7 @@ import type { EmailTemplate } from "./_lmx.ts";
 // Announcement emails. The app never sends them: `pnpm loops:setup
 // --campaign=<key>` creates one as a draft campaign in Loops, to review and
 // send from there. Loops fills in the first name ("there" when it has none) and
-// adds the footer with the unsubscribe link.
+// adds a footer with the company address and another unsubscribe link.
 
 const HI = paragraph("Hi {contact.firstName},");
 const SIGNATURE = paragraph("— Aniket");
@@ -29,6 +29,7 @@ const campaign = ({
     blocks: [HI, ...blocks, SIGNATURE],
     heading,
     reason: "You received this because you have an account on",
+    unsubscribe: true,
   }),
 });
 
@@ -178,7 +179,7 @@ export const CAMPAIGNS = {
         "Monthly, annual and lifetime plans, and a Business plan with seats for teams."
       ),
       button(`${SITE_ORIGIN}${ROUTES.PRO}`, `See ${SITE.NAME} Pro`),
-      `<H3 paddingTop="16" paddingBottom="16">Also new</H3>`,
+      `<H3 paddingTop="0" paddingBottom="16"><Strong>Also new</Strong></H3>`,
       list([
         "A page for every model and for prompt or skill videos",
         "One filter control for the gallery, a drawer on phones",

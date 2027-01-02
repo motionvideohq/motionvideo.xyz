@@ -1,5 +1,5 @@
 import { SITE } from "../constants/site.ts";
-import { codeBox, layout, paragraph } from "./_lmx.ts";
+import { CODE_BOX, layout, paragraph } from "./_lmx.ts";
 import type { EmailTemplate } from "./_lmx.ts";
 
 // Emails the app sends (src/server/email.ts). `{data.*}` variables are filled
@@ -21,9 +21,12 @@ export const TRANSACTIONAL: readonly TransactionalTemplate[] = [
         paragraph(
           `Enter this code on ${SITE.NAME} to sign in. It expires in 10 minutes.`
         ),
-        paragraph("If you didn’t ask to sign in, you can ignore this email."),
-        codeBox("{data.code}"),
+        paragraph("If you didn’t ask to sign in, you can ignore this email.", {
+          spaceAfter: 24,
+        }),
+        CODE_BOX,
       ],
+      dividerSpace: 64,
       heading: `Sign in to ${SITE.NAME}`,
       reason: "You received this because this address was used to sign in on",
     }),
@@ -45,9 +48,10 @@ export const TRANSACTIONAL: readonly TransactionalTemplate[] = [
         paragraph(
           "Enter the code below on the page you just paid on; it expires in 10 minutes. Questions or ideas? Just reply, it comes straight to me."
         ),
-        paragraph("— Aniket"),
-        codeBox("{data.code}"),
+        paragraph("— Aniket", { spaceAfter: 24 }),
+        CODE_BOX,
       ],
+      dividerSpace: 64,
       heading: "{data.greeting}!",
       reason: `You received this because you bought ${SITE.NAME} on`,
     }),
